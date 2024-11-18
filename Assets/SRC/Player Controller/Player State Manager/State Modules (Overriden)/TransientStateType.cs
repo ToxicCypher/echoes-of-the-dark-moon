@@ -1,0 +1,4 @@
+public enum TransientStateType
+{
+    SceneTransition
+}
