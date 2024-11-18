@@ -1,0 +1,43 @@
+namespace VDM.Types
+{
+    public enum VaultType
+    {
+        Bool,
+        Bounds,
+        BoundsInt,
+        Byte, 
+        Char,
+        Color,
+        Color32,
+        CustomObject,
+        DateTime,
+        Decimal,
+        Double,
+        Float,
+        Guid,
+        Int,
+        Long,
+        Matrix4x4,
+        Plane,
+        Quaternion,
+        Ray,
+        RaycastHit,
+        Ray2D,
+        Rect,
+        RectInt,
+        SByte,
+        ScriptableObject,
+        Short,
+        String,
+        TimeSpan,
+        UInt,
+        ULong,
+        Uri,
+        UShort,
+        Vector2,
+        Vector2Int,
+        Vector3,
+        Vector3Int,
+        Vector4
+    }
+}

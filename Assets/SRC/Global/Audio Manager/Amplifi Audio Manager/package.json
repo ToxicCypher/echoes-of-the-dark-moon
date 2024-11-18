@@ -1,0 +1,18 @@
+{
+    "name": "com.toxiccyphergames.amplifi",
+    "version": "1.0.0",
+    "displayName": "Amplifi",
+    "description": "The Amplifi package for Unity is a framework designed to manage Audio behavior.",
+    "unity": "2020.3",
+    "author": {
+        "name": "Toxic Cypher Games",
+        "email": "toxiccyphergames@gmail.com"
+    },
+    "keywords": [
+        "tool",
+        "audio"
+    ],
+    "dependencies": {
+
+    }
+}

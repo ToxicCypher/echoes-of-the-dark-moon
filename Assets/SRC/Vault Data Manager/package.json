@@ -1,0 +1,30 @@
+{
+    "name": "com.toxiccyphergames.vdm",
+    "version": "1.0.0",
+    "displayName": "Vault Data Manager",
+    "description": "The Vault package for Unity is a framework designed to manage and store data efficiently within Unity projects. It provides tools for persistent data storage, making it easier to save and load game states, player preferences, or other custom data structures.",
+    "unity": "2020.3",
+    "author": {
+        "name": "Toxic Cypher Games",
+        "email": "toxiccyphergames@gmail.com"
+    },
+    "keywords": [
+        "tool",
+        "editor",
+        "data",
+        "manager",
+        "runtime",
+        "save",
+        "load",
+        "database",
+        "files",
+        "visual",
+        "json",
+        "compression",
+        "obfuscation",
+        "odbc"
+    ],
+    "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.0.1"
+    }
+}

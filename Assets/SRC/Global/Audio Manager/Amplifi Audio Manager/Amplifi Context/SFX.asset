@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa515ba9f3eb21847bb9f3cf6d25c6a2, type: 3}
+  m_Name: SFX
+  m_EditorClassIdentifier: 
+  type: 2
+  priority: 128
+  adjustablePitch: 0
+  minimumPitch: 1
+  maximumPitch: 1
+  ignoreDuplicateLimit: 0
+  scrub: 1
+  volume: 0.5
+  stereoPan: 0
+  spacialBlend: 0
+  reverbZoneMix: 1
+  loop: 0
+  dopplerLevel: 0
+  spread: 0
+  volumeRolloff: 2
+  minimumDistance: 10
+  maximumDistance: 50
+  mixerGroup: {fileID: -337687650971314469, guid: 66553cb51d65a854fab6a0282297164b, type: 2}
+  mute: 0
+  bypassEffects: 0
+  bypassListenerEffects: 0
+  bypassReverbZones: 0
+  ignoreListenerPause: 0
+  ignoreListenerVolume: 0
