@@ -1,0 +1,43 @@
+using Amplifi;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class ControlMappingMenuController : MonoBehaviour
+{
+    /* UI Focus Tracking */
+    private GameObject current;
+
+    private void OnEnable()
+    {
+        /* Comission UI Steps Here. */
+        EventSystemUtils.SetFirstFocus(gameObject.scene.name);
+
+        /* Initial tracking of current EventSystem focus. */
+        current = EventSystem.current.currentSelectedGameObject;
+    }
+
+    private void Update()
+    {
+        /* Check for input. */
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Dash))
+        {
+            UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+        }
+
+        /* Frame over frame tracking of current EventSystem focus. */
+        if (current != EventSystem.current.currentSelectedGameObject)
+        {
+            current = EventSystemUtils.SetNextFocus(current);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+        }
+
+    }
+
+    private void OnDisable()
+    {
+        /* Decomission UI Steps Here. */
+        UIRegisterData data = UIRegistry.GetRegisterData(gameObject.scene.name);
+        UIRegistry.SetRegisterData(scene: gameObject.scene.name);
+    }
+}

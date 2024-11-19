@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/MAP/01-stronghold/stronghold.unity
+    path: Assets/Scenes/stronghold.unity
     guid: 57f777d449b068e4d9436de8b500b8e8
   - enabled: 1
     path: Assets/UI/UI Scenes/Inventory Menu.unity

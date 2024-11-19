@@ -1,0 +1,128 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[System.Serializable]
+public class WalkingState : BaseState
+{
+    [Header("Movement Variables")]
+    [Tooltip("The movement speed applied in this state.")]
+    [Range(0.0f, 100.0f)]
+    [SerializeField] public float speed;
+
+    private Vector2 moveInput;
+    private bool jumpInput;
+
+    public override StateMetadata GetMetadata()
+    {
+        return new StateMetadata(
+            grounded: true,
+            animation: "Walking",
+            style: StateStyle.Grounded,
+            maxSpeed: speed,
+            inputThreshold: 0.2f,
+            transitionDurations: new Dictionary<State, float>
+            {
+                { State.Idle, 0.025f },
+                { State.Running, 0.5f },
+                { State.Falling, 0.1f },
+                { State.Jumping, 0.1f }
+            }
+        );
+    }
+
+    public override void EnterState(StateManagerCore core)
+    {
+        jumpInput = false;
+        AnimationManager.CrossfadeAnimation();
+        if (StateHistory.GetPreviousState() == core.Idle) {
+            SpeedManager.currentSpeed = speed * 0.5f;
+        }
+    }
+
+    public override void OnEnableState(StateManagerCore core)
+    {
+
+    }
+
+    public override void UpdateState(StateManagerCore core)
+    {
+        GetInput();
+        RotationManager.SetRotation(moveInput);
+        MovementManager.ApplyGravity();
+        DirectionManager.SetDirection(moveInput);
+        SpeedManager.SetSmoothSpeed(speed, moveInput);
+        SpeedManager.ApplySpeed();
+        MovementManager.ApplyMovement();
+        StateCheck(core);
+    }
+
+    public override void LateUpdateState(StateManagerCore core)
+    {
+
+    }
+
+    public override void FixedUpdateState(StateManagerCore core)
+    {
+
+    }
+
+    public override void OnDisableState(StateManagerCore core)
+    {
+
+    }
+
+    public override void ExitState(StateManagerCore core)
+    {
+        jumpInput = false;
+    }
+
+    public override void OnCollisionEnter(StateManagerCore core, Collision collision)
+    {
+
+    }
+
+    public override void OnTriggerEnter(StateManagerCore core, Collider other)
+    {
+
+    }
+
+    public override void OnTriggerExit(StateManagerCore core, Collider other)
+    {
+
+    }
+
+    private void StateCheck(StateManagerCore core)
+    {
+        if (jumpInput == true && core.controller.isGrounded == true)
+        {
+            core.SwitchState(core.Jumping);
+            return;
+        }
+
+        if (core.controller.isGrounded == false)
+        {
+            core.SwitchState(core.Falling);
+            return;
+        }
+
+        if (SpeedManager.currentSpeed <= core.Idle.speed)
+        {
+            core.SwitchState(core.Idle);
+            return;
+        }
+
+        if (moveInput.magnitude > StateMetadataInterface.GetStateInputThreshold(target: State.Running) && SpeedManager.currentSpeed >= speed)
+        {
+            core.SwitchState(core.Running);
+            return;
+        }
+    }
+
+    private void GetInput()
+    {
+        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.Move);
+        jumpInput = GlobalObjectController.InputManager.GetTriggerInput(InputType.Jump);
+        MoveInputTracker.RecordMoveInput(moveInput);
+    }
+}
