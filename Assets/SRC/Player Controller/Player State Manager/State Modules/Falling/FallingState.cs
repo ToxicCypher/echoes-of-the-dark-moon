@@ -61,14 +61,12 @@ public class FallingState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Enable();
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.performed += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.started += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.canceled += OnMove;
+
     }
 
     public override void UpdateState(StateManagerCore core)
     {
+        GetInput();
         RotationManager.SetRotation(moveInput);
         if (core.controller.velocity.y > 0.0f)
         {
@@ -97,7 +95,7 @@ public class FallingState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Disable();
+
     }
 
     public override void ExitState(StateManagerCore core)
@@ -142,9 +140,9 @@ public class FallingState : BaseState
         }
     }
 
-    public void OnMove(InputAction.CallbackContext context)
+    private void GetInput()
     {
-        moveInput = context.ReadValue<Vector2>();
+        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.MOVE);
         MoveInputTracker.RecordMoveInput(moveInput);
     }
 }

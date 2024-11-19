@@ -7,9 +7,6 @@ public class HUDController : MonoBehaviour
 {
     private void OnEnable()
     {   
-        /* Disable UI Controls */
-        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Disable();
-
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.pauseMenu)
         {
             StartCoroutine(UIScreenTransitions.Transition(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
@@ -24,28 +21,28 @@ public class HUDController : MonoBehaviour
     private void Update()
     {
         /* If not in HUD - Disregard Start/Select input. */
-        //if (UIRegistry.GetRegisterData(GlobalObjectController.UIManager.hud).active == false) { return; }
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.START))
-        //{
-        //    /* Can only "Pause" into menu. */
-        //    if (GlobalObjectController.GameManager.GetGameState() == GameState.PAUSED) { return; }
-        //    GlobalObjectController.GameManager.SetGameState(GameState.PAUSED);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
-        //    AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(GlobalObjectController.UIManager.menuAudio, GlobalObjectController.UIManager.menuTransitionDuration, false, GlobalObjectController.UIManager.musicContext);
-        //    AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetMenuingMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        //    StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-        //    {
-        //        UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
-        //    }
-        //    ));
-        //}
-        //else if (GlobalObjectController.InputManager.GetButtonInput(InputType.SELECT))
-        //{
-        //    /* Can only "Select" into menu. */
-        //    if (GlobalObjectController.GameManager.GetGameState() == GameState.VIEWING_INVENTORY) { return; }
-        //    GlobalObjectController.GameManager.SetGameState(GameState.VIEWING_INVENTORY);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
-        //    UIRegistry.Activate(GlobalObjectController.UIManager.inventoryMenu);
-        //}
+        if (UIRegistry.GetRegisterData(GlobalObjectController.UIManager.hud).active == false) { return; }
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.START))
+        {
+            /* Can only "Pause" into menu. */
+            if (GlobalObjectController.GameManager.GetGameState() == GameState.PAUSED) { return; }
+            GlobalObjectController.GameManager.SetGameState(GameState.PAUSED);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(GlobalObjectController.UIManager.menuAudio, GlobalObjectController.UIManager.menuTransitionDuration, false, GlobalObjectController.UIManager.musicContext);
+            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetMenuingMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            {
+                UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
+            }
+            ));
+        }
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.SELECT))
+        {
+            /* Can only "Select" into menu. */
+            if (GlobalObjectController.GameManager.GetGameState() == GameState.VIEWING_INVENTORY) { return; }
+            GlobalObjectController.GameManager.SetGameState(GameState.VIEWING_INVENTORY);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(GlobalObjectController.UIManager.inventoryMenu);
+        }
     }
 }

@@ -37,18 +37,18 @@ public class DebugMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.DASH))
-        //{
-        //    UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //}
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.DASH))
+        {
+            UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+        }
 
-        ///* Frame over frame tracking of current EventSystem focus. */
-        //if (current != EventSystem.current.currentSelectedGameObject)
-        //{
-        //    current = EventSystemUtils.SetNextFocus(current);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
-        //}
+        /* Frame over frame tracking of current EventSystem focus. */
+        if (current != EventSystem.current.currentSelectedGameObject)
+        {
+            current = EventSystemUtils.SetNextFocus(current);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+        }
 
     }
 

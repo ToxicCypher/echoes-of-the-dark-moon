@@ -45,16 +45,12 @@ public class IdleState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Enable();
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.performed += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.started += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.canceled += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Jump.started += OnJump;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Jump.canceled += OnJump;
+
     }
 
     public override void UpdateState(StateManagerCore core)
     {
+        GetInput();
         RotationManager.SetRotation(moveInput);
         MovementManager.ApplyGravity();
         DirectionManager.SetDirection(moveInput);
@@ -76,7 +72,7 @@ public class IdleState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Disable();
+
     }
 
     public override void ExitState(StateManagerCore core)
@@ -120,21 +116,10 @@ public class IdleState : BaseState
         }
     }
 
-    public void OnMove(InputAction.CallbackContext context)
+    private void GetInput()
     {
-        if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
-        {
-            moveInput = context.ReadValue<Vector2>();
-        }
-        else
-        {
-            moveInput = Vector2.zero;
-        }
+        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.MOVE);
+        jumpInput = GlobalObjectController.InputManager.GetTriggerInput(InputType.JUMP);
         MoveInputTracker.RecordMoveInput(moveInput);
-    }
-
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        jumpInput = context.ReadValueAsButton();
     }
 }

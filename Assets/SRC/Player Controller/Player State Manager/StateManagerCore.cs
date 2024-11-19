@@ -2,7 +2,6 @@ using Cinemachine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(StateManagerConfig))]
 [RequireComponent(typeof(CharacterController))]
@@ -31,12 +30,8 @@ public class StateManagerCore : MonoBehaviour
     [SerializeField] public JumpingState Jumping;
     [SerializeField] public FallingState Falling;
 
-    /* Private Members */
-    [HideInInspector] public PlayerInputSystem input;
-
     private void Awake()
     {
-        input = GlobalObjectController.InputManager.GetPlayerInputSystem();
         StateTranslator.DetermineStartingState(startingState);
     }
 
@@ -47,6 +42,9 @@ public class StateManagerCore : MonoBehaviour
 
     void Update()
     {
+        /* Refuse Update When GameState is not Correct. */
+        if (GlobalObjectController.GameManager.GetGameState() == GameState.PAUSED) { return; }
+        if (GlobalObjectController.GameManager.GetGameState() == GameState.VIEWING_INVENTORY) { return; }
         StateHistory.currentState.UpdateState(this);
     }
 

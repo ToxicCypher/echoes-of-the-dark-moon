@@ -77,8 +77,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03950616, y: 0.5186906, z: -0.024002803, w: 0.8537115}
-  m_LocalPosition: {x: -17.398891, y: 41.61002, z: 107.45499}
+  m_LocalRotation: {x: 0.12022963, y: 0.4765432, z: -0.0659781, w: 0.86838835}
+  m_LocalPosition: {x: -5.0610857, y: 4, z: -3.2226405}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -198,8 +198,8 @@ MonoBehaviour:
   m_StreamingVersion: 20170927
   m_Priority: 10
   m_StandbyUpdate: 2
-  m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 0}
+  m_LookAt: {fileID: 7502024919275330859}
+  m_Follow: {fileID: 7502024919275330859}
   m_CommonLens: 1
   m_Lens:
     FieldOfView: 50
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerIndex: -1
   AutoEnableInputs: 1
-  XYAxis: {fileID: -333658882191989951, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  XYAxis: {fileID: -8928016368844721275, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   ZAxis: {fileID: 0}
 --- !u!114 &1851577119683473911
 MonoBehaviour:
@@ -624,6 +624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 120d2ce8fcbee6c4c854873b98fd2879, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
 --- !u!1 &2929733528711955711
 GameObject:
   m_ObjectHideFlags: 3
@@ -649,8 +650,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2929733528711955711}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.000006390509, y: 0.0000029313378, z: 0.000010383244}
+  m_LocalRotation: {x: -0.023195816, y: 0.00000021147866, z: -0.000000048151477, w: 0.999731}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -728,8 +729,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2932930690000357457}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.000006390509, y: 0.0000029313378, z: 0.000010383244}
+  m_LocalRotation: {x: 0.023296295, y: 0.0000001960336, z: -0.00000005643825, w: 0.9997286}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1349,8 +1350,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5418286248587918849}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.000004134711, y: 0.0000007936713, z: 0.000008557086}
+  m_LocalRotation: {x: -0.000000114366586, y: 0.00000009505071, z: -0.000000026435783, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1603,6 +1604,18 @@ PrefabInstance:
       propertyPath: input
       value: 
       objectReference: {fileID: -944628639613478452, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+    - target: {fileID: 1557163997955627297, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 6662051254786896622}
+    - target: {fileID: 1557163997955627297, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
+      propertyPath: thirdPersonCamera
+      value: 
+      objectReference: {fileID: 7141900625729651686}
+    - target: {fileID: 2079949888697196087, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
+      propertyPath: m_StepOffset
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 3368410756673261268, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
       propertyPath: field of view
       value: 50
@@ -1700,7 +1713,9 @@ PrefabInstance:
       value: 0.0723093
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 856518536339716036, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
+    - {fileID: 7181508274676039815, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}

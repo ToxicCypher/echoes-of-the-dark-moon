@@ -46,16 +46,12 @@ public class RunningState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Enable();
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.performed += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.started += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.canceled += OnMove;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Jump.started += OnJump;
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Jump.canceled += OnJump;
+
     }
 
     public override void UpdateState(StateManagerCore core)
     {
+        GetInput();
         RotationManager.SetRotation(moveInput);
         MovementManager.ApplyGravity();
         DirectionManager.SetDirection(moveInput);
@@ -77,7 +73,7 @@ public class RunningState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Disable();
+
     }
 
     public override void ExitState(StateManagerCore core)
@@ -121,14 +117,10 @@ public class RunningState : BaseState
         }
     }
 
-    public void OnMove(InputAction.CallbackContext context)
+    private void GetInput()
     {
-        moveInput = context.ReadValue<Vector2>();
+        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.MOVE);
+        jumpInput = GlobalObjectController.InputManager.GetTriggerInput(InputType.JUMP);
         MoveInputTracker.RecordMoveInput(moveInput);
-    }
-
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        jumpInput = context.ReadValueAsButton();
     }
 }

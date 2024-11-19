@@ -13,8 +13,6 @@ public class PauseMenuController : MonoBehaviour
     private void OnEnable()
     {
         /* Enable UI Controls */
-        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Enable();
-
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
         {
             StartCoroutine(UIScreenTransitions.Transition(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
@@ -36,44 +34,44 @@ public class PauseMenuController : MonoBehaviour
     private void Update()
     {
         /* Block Update events during scene transition. */
-        //if (EventSystem.current.sendNavigationEvents == false) { return; }
+        if (EventSystem.current.sendNavigationEvents == false) { return; }
 
-        ///* Check for input. */
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.DASH))
-        //{
-        //    EventSystem.current.sendNavigationEvents = false;
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //    AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
-        //    AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        //    StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-        //    {
-        //        GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-        //        SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
-        //        UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-        //    }
-        //    ));
-        //}
-        //else if (GlobalObjectController.InputManager.GetButtonInput(InputType.START))
-        //{
-        //    EventSystem.current.sendNavigationEvents = false;
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //    AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
-        //    AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        //    StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-        //    {
-        //        GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-        //        SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
-        //        UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-        //    }
-        //    ));
-        //}
+        /* Check for input. */
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.DASH))
+        {
+            EventSystem.current.sendNavigationEvents = false;
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            {
+                GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
+                SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
+                UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            }
+            ));
+        }
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.START))
+        {
+            EventSystem.current.sendNavigationEvents = false;
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            {
+                GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
+                SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
+                UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            }
+            ));
+        }
 
-        ///* Frame over frame tracking of current EventSystem focus. */
-        //if (current != EventSystem.current.currentSelectedGameObject)
-        //{
-        //    current = EventSystemUtils.SetNextFocus(current);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
-        //}
+        /* Frame over frame tracking of current EventSystem focus. */
+        if (current != EventSystem.current.currentSelectedGameObject)
+        {
+            current = EventSystemUtils.SetNextFocus(current);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+        }
     }
 
     private void OnDisable()

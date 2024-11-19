@@ -237,10 +237,10 @@ PrefabInstance:
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Action
       value: 
-      objectReference: {fileID: 5046871246200240876, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+      objectReference: {fileID: -7785599326963369646, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_BindingId
-      value: 629f05b4-eccd-425f-917a-e762b086da81
+      value: 93190679-9a33-4772-a5d2-36bfef26472b
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_RebindText
@@ -316,7 +316,9 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5303260628538762778, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_text
-      value: INTERACT
+      value: 'Jump
+
+'
       objectReference: {fileID: 0}
     - target: {fileID: 6562243507651565417, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Enabled
@@ -324,7 +326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350822, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Name
-      value: INTERACT Rebind
+      value: JUMP Rebind
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350825, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Pivot.x
@@ -421,10 +423,10 @@ PrefabInstance:
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Action
       value: 
-      objectReference: {fileID: -8756941625006055572, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+      objectReference: {fileID: -5917480423325359436, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_BindingId
-      value: 1e29fe5d-cc14-4f50-bb64-41966000a624
+      value: 1f1f8345-bcd0-42e3-a425-99b7fa3bd9e4
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_RebindText
@@ -444,7 +446,7 @@ PrefabInstance:
       objectReference: {fileID: 1423279043}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_ActionLabelString
-      value: Interact
+      value: Jump
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_OverRideActionLabel
@@ -622,10 +624,10 @@ PrefabInstance:
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Action
       value: 
-      objectReference: {fileID: -1980629218022412078, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+      objectReference: {fileID: -718582972057470821, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_BindingId
-      value: 4ac55bba-fe27-4b7d-b9be-1122f0927d48
+      value: c9c1ef81-54bb-45d7-8a2e-f1ecabcbb1b7
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_RebindText
@@ -942,10 +944,10 @@ PrefabInstance:
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Action
       value: 
-      objectReference: {fileID: -2521868046793106150, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+      objectReference: {fileID: 6049434181294368677, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_BindingId
-      value: 5b0f97c4-b36f-4338-84c0-77cd8fe529f8
+      value: 22e75c8d-b9f1-421a-a4ee-35b6d52df0da
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_RebindText
@@ -1126,10 +1128,10 @@ PrefabInstance:
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_Action
       value: 
-      objectReference: {fileID: -3177813073276443291, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+      objectReference: {fileID: -8928016368844721275, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_BindingId
-      value: 1a02b34e-2666-4ded-ae7d-e0a2dcce157f
+      value: bcc94df9-3595-4377-b5c5-15a38ad94b0c
       objectReference: {fileID: 0}
     - target: {fileID: 6680292650503350826, guid: f25dcd618d3acd64795bf8bb32edb6c9, type: 3}
       propertyPath: m_RebindText
@@ -1390,7 +1392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b6c2da2db9374dada6761b5e35121c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actions: {fileID: -944628639613478452, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+  actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
 --- !u!1 &1423279043
 GameObject:
   m_ObjectHideFlags: 0

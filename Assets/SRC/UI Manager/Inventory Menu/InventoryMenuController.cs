@@ -23,9 +23,6 @@ public class InventoryMenuController : MonoBehaviour
 
     private void OnEnable()
     {
-        /* Enable UI Controls */
-        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Enable();
-
         PopulateInventory();
 
         /* Comission UI Steps Here. */
@@ -38,33 +35,33 @@ public class InventoryMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.DASH))
-        //{
-        //    UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //}
-        //else if (GlobalObjectController.InputManager.GetButtonInput(InputType.SELECT))
-        //{
-        //    UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //}
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.DASH))
+        {
+            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+        }
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.SELECT))
+        {
+            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+        }
 
-        ///* Frame over frame tracking of current EventSystem focus. */
-        //if (current != EventSystem.current.currentSelectedGameObject)
-        //{
-        //    current = EventSystemUtils.SetNextFocus(current);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
-        //}
+        /* Frame over frame tracking of current EventSystem focus. */
+        if (current != EventSystem.current.currentSelectedGameObject)
+        {
+            current = EventSystemUtils.SetNextFocus(current);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+        }
 
-        //cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
-        //cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
+        cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
+        cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.INTERACT))
-        //{
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
-        //    ItemDefinition item = GetItemDefinition();
-        //    output.text = item != null ? item.name : "";
-        //}
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.JUMP))
+        {
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
+            ItemDefinition item = GetItemDefinition();
+            output.text = item != null ? item.name : "";
+        }
     }
 
     private void OnDisable()

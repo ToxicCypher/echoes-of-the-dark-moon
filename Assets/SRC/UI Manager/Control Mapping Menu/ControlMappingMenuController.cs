@@ -4,8 +4,6 @@ using UnityEngine.EventSystems;
 
 public class ControlMappingMenuController : MonoBehaviour
 {
-    //[Header("Settings Components")]
-
     /* UI Focus Tracking */
     private GameObject current;
 
@@ -20,21 +18,19 @@ public class ControlMappingMenuController : MonoBehaviour
 
     private void Update()
     {
-        // all commented out for testing.
-
         /* Check for input. */
-        //if (GlobalObjectController.InputManager.GetButtonInput(InputType.DASH))
-        //{
-        //    UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        //}
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.DASH))
+        {
+            UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+        }
 
-        ///* Frame over frame tracking of current EventSystem focus. */
-        //if (current != EventSystem.current.currentSelectedGameObject)
-        //{
-        //    current = EventSystemUtils.SetNextFocus(current);
-        //    AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
-        //}
+        /* Frame over frame tracking of current EventSystem focus. */
+        if (current != EventSystem.current.currentSelectedGameObject)
+        {
+            current = EventSystemUtils.SetNextFocus(current);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+        }
 
     }
 
