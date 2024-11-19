@@ -50,12 +50,12 @@ public class WalkingState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        core.input.Walking.Enable();
-        core.input.Walking.Move.performed += OnMove;
-        core.input.Walking.Move.started += OnMove;
-        core.input.Walking.Move.canceled += OnMove;
-        core.input.Walking.Jump.started += OnJump;
-        core.input.Walking.Jump.canceled += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Enable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Move.performed += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Move.started += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Move.canceled += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Jump.started += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Jump.canceled += OnJump;
     }
 
     public override void UpdateState(StateManagerCore core)
@@ -81,7 +81,7 @@ public class WalkingState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        core.input.Walking.Disable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Walking.Disable();
     }
 
     public override void ExitState(StateManagerCore core)

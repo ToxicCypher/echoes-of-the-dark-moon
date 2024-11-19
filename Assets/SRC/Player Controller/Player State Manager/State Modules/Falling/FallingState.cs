@@ -61,10 +61,10 @@ public class FallingState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        core.input.Falling.Enable();
-        core.input.Falling.Move.performed += OnMove;
-        core.input.Falling.Move.started += OnMove;
-        core.input.Falling.Move.canceled += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Enable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.performed += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.started += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Move.canceled += OnMove;
     }
 
     public override void UpdateState(StateManagerCore core)
@@ -97,7 +97,7 @@ public class FallingState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        core.input.Falling.Disable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Falling.Disable();
     }
 
     public override void ExitState(StateManagerCore core)

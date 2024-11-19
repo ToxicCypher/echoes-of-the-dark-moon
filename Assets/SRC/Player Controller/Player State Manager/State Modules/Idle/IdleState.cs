@@ -45,12 +45,12 @@ public class IdleState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        core.input.Idle.Enable();
-        core.input.Idle.Move.performed += OnMove;
-        core.input.Idle.Move.started += OnMove;
-        core.input.Idle.Move.canceled += OnMove;
-        core.input.Idle.Jump.started += OnJump;
-        core.input.Idle.Jump.canceled += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Enable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.performed += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.started += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Move.canceled += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Jump.started += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Jump.canceled += OnJump;
     }
 
     public override void UpdateState(StateManagerCore core)
@@ -76,7 +76,7 @@ public class IdleState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        core.input.Idle.Disable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Idle.Disable();
     }
 
     public override void ExitState(StateManagerCore core)

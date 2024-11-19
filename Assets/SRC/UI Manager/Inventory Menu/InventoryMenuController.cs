@@ -23,6 +23,9 @@ public class InventoryMenuController : MonoBehaviour
 
     private void OnEnable()
     {
+        /* Enable UI Controls */
+        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Enable();
+
         PopulateInventory();
 
         /* Comission UI Steps Here. */

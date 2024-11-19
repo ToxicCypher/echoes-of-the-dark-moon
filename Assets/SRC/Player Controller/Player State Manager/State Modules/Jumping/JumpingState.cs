@@ -51,12 +51,12 @@ public class JumpingState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        core.input.Jumping.Enable();
-        core.input.Jumping.Move.performed += OnMove;
-        core.input.Jumping.Move.started += OnMove;
-        core.input.Jumping.Move.canceled += OnMove;
-        core.input.Jumping.Jump.started += OnJump;
-        core.input.Jumping.Jump.canceled += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Enable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Move.performed += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Move.started += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Move.canceled += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Jump.started += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Jump.canceled += OnJump;
     }
 
     public override void UpdateState(StateManagerCore core)
@@ -83,7 +83,7 @@ public class JumpingState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        core.input.Jumping.Disable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Jumping.Disable();
     }
 
     public override void ExitState(StateManagerCore core)

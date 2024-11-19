@@ -6,7 +6,10 @@ using UnityEngine;
 public class HUDController : MonoBehaviour
 {
     private void OnEnable()
-    {
+    {   
+        /* Disable UI Controls */
+        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Disable();
+
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.pauseMenu)
         {
             StartCoroutine(UIScreenTransitions.Transition(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));

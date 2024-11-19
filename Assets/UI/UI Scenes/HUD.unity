@@ -391,7 +391,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4ebcb7a7e85ed64d8312391b385677e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  joystickIndicator: {fileID: 1205984738}
 --- !u!114 &1342301769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -464,17 +463,17 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_PointAction: {fileID: 0}
-  m_MoveAction: {fileID: 0}
-  m_SubmitAction: {fileID: 0}
-  m_CancelAction: {fileID: 0}
-  m_LeftClickAction: {fileID: 0}
-  m_MiddleClickAction: {fileID: 0}
-  m_RightClickAction: {fileID: 0}
-  m_ScrollWheelAction: {fileID: 0}
-  m_TrackedDevicePositionAction: {fileID: 0}
-  m_TrackedDeviceOrientationAction: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_PointAction: {fileID: 2326147126470482957, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_MoveAction: {fileID: -3198563013282639675, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_SubmitAction: {fileID: -3799401702749651264, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_CancelAction: {fileID: -4200292930791961784, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_LeftClickAction: {fileID: -7048459574410655019, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_MiddleClickAction: {fileID: 3884444907962596328, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_RightClickAction: {fileID: -4405295557860545776, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_ScrollWheelAction: {fileID: 1006026144552197178, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 4688740187917253189, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: -4969347486096910920, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0

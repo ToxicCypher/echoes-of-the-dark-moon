@@ -12,6 +12,8 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnEnable()
     {
+        /* Enable UI Controls */
+        GlobalObjectController.InputManager.GetPlayerInputSystem().UI.Enable();
 
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
         {

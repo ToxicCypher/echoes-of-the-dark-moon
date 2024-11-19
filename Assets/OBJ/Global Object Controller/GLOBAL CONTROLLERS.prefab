@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerIndex: -1
   AutoEnableInputs: 1
-  XYAxis: {fileID: -3177813073276443291, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+  XYAxis: {fileID: -333658882191989951, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   ZAxis: {fileID: 0}
 --- !u!114 &1851577119683473911
 MonoBehaviour:
@@ -624,7 +624,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 120d2ce8fcbee6c4c854873b98fd2879, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
 --- !u!1 &2929733528711955711
 GameObject:
   m_ObjectHideFlags: 3

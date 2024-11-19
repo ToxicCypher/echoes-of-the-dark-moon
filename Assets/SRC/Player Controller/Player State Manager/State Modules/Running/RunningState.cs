@@ -46,12 +46,12 @@ public class RunningState : BaseState
 
     public override void OnEnableState(StateManagerCore core)
     {
-        core.input.Running.Enable();
-        core.input.Running.Move.performed += OnMove;
-        core.input.Running.Move.started += OnMove;
-        core.input.Running.Move.canceled += OnMove;
-        core.input.Running.Jump.started += OnJump;
-        core.input.Running.Jump.canceled += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Enable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.performed += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.started += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Move.canceled += OnMove;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Jump.started += OnJump;
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Jump.canceled += OnJump;
     }
 
     public override void UpdateState(StateManagerCore core)
@@ -77,7 +77,7 @@ public class RunningState : BaseState
 
     public override void OnDisableState(StateManagerCore core)
     {
-        core.input.Running.Disable();
+        GlobalObjectController.InputManager.GetPlayerInputSystem().Running.Disable();
     }
 
     public override void ExitState(StateManagerCore core)

@@ -2982,17 +2982,17 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_PointAction: {fileID: 8186324144975567441, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_MoveAction: {fileID: 2080051511633361826, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_SubmitAction: {fileID: -4525769638349850917, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_CancelAction: {fileID: -5003697324196457720, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_LeftClickAction: {fileID: 89688213094369773, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_MiddleClickAction: {fileID: 4667067937758677362, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_RightClickAction: {fileID: -2945892915571934746, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_ScrollWheelAction: {fileID: -7573773089435605667, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_TrackedDevicePositionAction: {fileID: -8664139042153798532, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: -809259807784950637, guid: 24c3086fd96ec344a9453f3f672fc358, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_PointAction: {fileID: 2326147126470482957, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_MoveAction: {fileID: -3198563013282639675, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_SubmitAction: {fileID: -3799401702749651264, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_CancelAction: {fileID: -4200292930791961784, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_LeftClickAction: {fileID: -7048459574410655019, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_MiddleClickAction: {fileID: 3884444907962596328, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_RightClickAction: {fileID: -4405295557860545776, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_ScrollWheelAction: {fileID: 1006026144552197178, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 4688740187917253189, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: -4969347486096910920, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_DeselectOnBackgroundClick: 0
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
