@@ -14,10 +14,6 @@ public class MaterialManager : MonoBehaviour
     [Tooltip("Supply lava materials to this list that should be cached at run-time.")]
     [SerializeField] private List<Material> lavaMaterials;
 
-    [Header("Settings Material Configuration")]
-    [Tooltip("Material used to adjust the brightess of the game.")]
-    [SerializeField] private Material brightnessMaterial;
-
     public bool IsIceMaterial(Material material)
     {
         return iceMaterials.Contains(material) ? true : false;
@@ -38,8 +34,4 @@ public class MaterialManager : MonoBehaviour
         return lavaMaterials.Contains(material) ? true : false;
     }
 
-    public Material GetBrightnessMaterial()
-    {
-        return brightnessMaterial; 
-    }
 }

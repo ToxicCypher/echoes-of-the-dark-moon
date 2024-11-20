@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 using VDM;
 
 public class GraphicsManager : MonoBehaviour
@@ -6,6 +7,9 @@ public class GraphicsManager : MonoBehaviour
     /*
     2. Will want to create functionality for interpolating between displayed graphical values like Fog, Skybox, etc.
      */
+
+    [Header("Post Processing Configuration")]
+    [SerializeField] private PostProcessVolume ppv;
 
     [Header("Internal Settings")]
     [SerializeField] private int framerate;
@@ -27,14 +31,21 @@ public class GraphicsManager : MonoBehaviour
     public void UpdateScreenBrightness(float brightness, float contrast = 1.0f)
     {
         if (GetScreenBrightness() == brightness) { return; }
-        GlobalObjectController.MaterialManager.GetBrightnessMaterial().SetFloat("_Brightness", brightness);
+        ppv.profile.GetSetting<ColorGrading>().postExposure.value = brightness;
         Vault.Data().screenBrightness = brightness;
 
     }
 
     public float GetScreenBrightness()
     {
-        return GlobalObjectController.MaterialManager.GetBrightnessMaterial().GetFloat("_Brightness");
+        if (ppv.profile.TryGetSettings(out ColorGrading colorGrading))
+        {
+            return colorGrading.postExposure.value;
+        }
+        else
+        {
+            throw new System.Exception("ColorGrading effect is not present in the PostProcessVolume profile.");
+        }
     }
 
     public void UpdateScreenResolution(Vector2Int resolution)
