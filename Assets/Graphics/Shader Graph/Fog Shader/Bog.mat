@@ -46,12 +46,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BUILTIN_QueueControl: 0
+    - _BUILTIN_QueueControl: 1
     - _BUILTIN_QueueOffset: -1
     - _Distortion_Amount: 1.15
-    - _Flow_Speed: 0.15
+    - _Flow_Speed: 0.1
     m_Colors:
-    - _Color: {r: 0.254717, g: 0.21747063, b: 0.2458488, a: 0}
+    - _Color: {r: 0.17924526, g: 0.17924526, b: 0.17924526, a: 1}
     - _Flow_Direction: {r: 0.1, g: 0.1, b: 0, a: 0}
-    - _Scale: {r: 1, g: 1, b: 0, a: 0}
+    - _Scale: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []

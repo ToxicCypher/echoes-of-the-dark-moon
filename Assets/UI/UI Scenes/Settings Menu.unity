@@ -3316,7 +3316,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1280x720
+  m_text: 320x240
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 175fccb9f786cb740ac3042bca6feaeb, type: 2}
   m_sharedMaterial: {fileID: -3379057242930636339, guid: 175fccb9f786cb740ac3042bca6feaeb, type: 2}
@@ -3806,9 +3806,11 @@ MonoBehaviour:
   m_Placeholder: {fileID: 0}
   m_ItemText: {fileID: 240212570}
   m_ItemImage: {fileID: 0}
-  m_Value: 1
+  m_Value: 0
   m_Options:
     m_Options:
+    - m_Text: 320x240
+      m_Image: {fileID: 0}
     - m_Text: 640x480
       m_Image: {fileID: 0}
     - m_Text: 1280x720

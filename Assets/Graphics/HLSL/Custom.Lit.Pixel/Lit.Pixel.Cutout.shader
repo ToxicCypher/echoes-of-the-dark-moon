@@ -1,4 +1,4 @@
-Shader "Custom/Lit/N64Shader"
+Shader "Custom/Lit/Pixel/Cutout"
 {
     Properties
     {
@@ -11,7 +11,7 @@ Shader "Custom/Lit/N64Shader"
 
     SubShader
     {
-        Tags { "RenderType"="Transparent" "Queue"="Transparent+1" }
+        Tags { "RenderType"="TransparentCutout" "Queue"="Transparent+1" }
         LOD 200
 
         Blend SrcAlpha OneMinusSrcAlpha

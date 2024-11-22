@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SM_Mat
-  m_Shader: {fileID: 4800000, guid: 7217135fcbcd4bf48b0b4ad7efebb08f, type: 3}
+  m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -79,9 +79,9 @@ Material:
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
-    - _TextureBrightness: 0.66
+    - _TextureBrightness: 1.38
     - _UVSec: 0
-    - _VertexColorHueShift: 0
+    - _VertexColorHueShift: 360
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}

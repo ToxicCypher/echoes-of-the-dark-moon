@@ -7,6 +7,8 @@ public static class ResolutionUtils
     {
         switch (resolution)
         {
+            case Resolution._320x240:
+                return new Vector2Int(320, 240);
             case Resolution._640x480:
                 return new Vector2Int(640, 480);
             case Resolution._1280x720:
@@ -32,6 +34,8 @@ public static class ResolutionUtils
     {
         switch (resolution)
         {
+            case "320x240":
+                return new Vector2Int(320, 240);
             case "640x480":
                 return new Vector2Int(640, 480);
             case "1280x720":
@@ -58,20 +62,22 @@ public static class ResolutionUtils
         switch (index)
         {
             case 0:
-                return new Vector2Int(640, 480);
+                return new Vector2Int(320, 240);
             case 1:
-                return new Vector2Int(1280, 720);
+                return new Vector2Int(640, 480);
             case 2:
-                return new Vector2Int(1920, 1080);
+                return new Vector2Int(1280, 720);
             case 3:
-                return new Vector2Int(2560, 1440);
+                return new Vector2Int(1920, 1080);
             case 4:
-                return new Vector2Int(3840, 2160);
+                return new Vector2Int(2560, 1440);
             case 5:
-                return new Vector2Int(5120, 2880);
+                return new Vector2Int(3840, 2160);
             case 6:
-                return new Vector2Int(7680, 4320);
+                return new Vector2Int(5120, 2880);
             case 7:
+                return new Vector2Int(7680, 4320);
+            case 8:
                 return new Vector2Int(10240, 4320);
             default:
                 throw new System.Exception("Provided string is not a supported resolution.");
@@ -80,37 +86,41 @@ public static class ResolutionUtils
 
     public static int GetResolutionIndexFromVector2Int(Vector2Int resolution)
     {
-        if (resolution == new Vector2Int(640, 480))
+        if (resolution == new Vector2Int(320, 240))
         {
             return 0;
         }
-        else if (resolution == new Vector2Int(1280, 720))
+        else if (resolution == new Vector2Int(640, 480))
         {
             return 1;
         }
-        else if (resolution == new Vector2Int(1920, 1080))
+        else if (resolution == new Vector2Int(1280, 720))
         {
             return 2;
         }
-        else if (resolution == new Vector2Int(2560, 1440))
+        else if (resolution == new Vector2Int(1920, 1080))
         {
             return 3;
         }
-        else if (resolution == new Vector2Int(3840, 2160))
+        else if (resolution == new Vector2Int(2560, 1440))
         {
             return 4;
         }
-        else if (resolution == new Vector2Int(5120, 2880))
+        else if (resolution == new Vector2Int(3840, 2160))
         {
             return 5;
         }
-        else if (resolution == new Vector2Int(7680, 4320))
+        else if (resolution == new Vector2Int(5120, 2880))
         {
             return 6;
         }
-        else if (resolution == new Vector2Int(10240, 4320))
+        else if (resolution == new Vector2Int(7680, 4320))
         {
             return 7;
+        }
+        else if (resolution == new Vector2Int(10240, 4320))
+        {
+            return 8;
         }
         else
         {
