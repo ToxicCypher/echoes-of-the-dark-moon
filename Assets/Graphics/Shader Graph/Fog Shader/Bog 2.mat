@@ -63,8 +63,10 @@ Material:
     - _BlendIntensity: 1
     - _ColorShift: 0
     - _Distortion_Amount: 1.15
+    - _FlickerSpeed: 1
     - _Flow_Speed: 0.4
     - _LerpSpeed: 3.78
+    - _RandomFlickerScale: 0
     - _Rotation: 0.33
     - _Transparency: 0.047
     - _VertexColorHueShift: 0

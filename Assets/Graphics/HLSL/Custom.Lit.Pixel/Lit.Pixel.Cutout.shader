@@ -2,29 +2,40 @@ Shader "Custom/Lit/Pixel/Cutout"
 {
     Properties
     {
+        [Header(Base Texture Settings)]
         _MainTex ("Base Texture", 2D) = "white" {}
         _ScrollSpeed ("Base Texture Scroll", Vector) = (0, 0, 0, 0)
-        [HDR] _Color1 ("Base Color", Color) = (1, 1, 1, 1)
-        [HDR] _Color2 ("Secondary Color", Color) = (0, 0, 0, 1)
-        _LerpSpeed ("Color Lerp Speed", Range(0.0, 10.0)) = 1.0
+        _Transparency ("Base Texture Transparency", Range(0.0, 1.0)) = 1.0
+        [HDR] _Color1 ("Base Texture Color", Color) = (1, 1, 1, 1)
 
+        [Header(Color Settings)]
+        [HDR] _Color2 ("Interpolated Color", Color) = (0, 0, 0, 1)
+        _LerpSpeed ("Color Lerp Speed", Range(0.0, 20.0)) = 0.0
+
+        [Header(Color Flicker Settings)]
+        _RandomFlickerScale ("Flicker Intensity", Range(0.0, 2.0)) = 0.0
+        _FlickerSpeed ("Flicker Change Speed", Range(0.0, 10.0)) = 0.0
+
+        [Header(Caustic Texture Settings)]
         _CausticTex ("Caustic Texture", 2D) = "black" {}
         _CausticScrollSpeed ("Caustic Texture Scroll", Vector) = (0, 0, 0, 0)
         [HDR] _CausticColor ("Caustic Texture Color", Color) = (1, 1, 1, 1)
 
+        [Header(Vertex Color Settings)]
         _VertexColorHueShift ("Vertex Color Hue Shift", Range(0, 360)) = 0
-        _BlendIntensity ("Alpha Blend Intensity", Range(0.0, 1.0)) = 1.0
 
+        [Header(General Settings)]
+        _BlendIntensity ("Alpha Blend Intensity", Range(0.0, 1.0)) = 1.0
         _Rotation ("Texture Rotation", Range(0.0, 10.0)) = 0.0
     }
 
     SubShader
     {
         Tags { "RenderType"="TransparentCutout" "Queue"="Transparent+1" }
-        LOD 200
 
         Blend SrcAlpha OneMinusSrcAlpha
 
+        LOD 200
         CGPROGRAM
 
         #pragma surface surf Lambert alpha:fade
@@ -33,6 +44,7 @@ Shader "Custom/Lit/Pixel/Cutout"
         float4 _MainTex_TexelSize;
         float4 _Color1;
         float4 _Color2;
+        float _Transparency;
         float4 _ScrollSpeed;
         float _LerpSpeed;
         float _VertexColorHueShift;
@@ -42,6 +54,8 @@ Shader "Custom/Lit/Pixel/Cutout"
         float4 _CausticScrollSpeed;
         float4 _CausticColor;
         float _Rotation;
+        float _RandomFlickerScale;
+        float _FlickerSpeed;
 
         struct Input
         {
@@ -102,6 +116,12 @@ Shader "Custom/Lit/Pixel/Cutout"
             return uv;
         }
 
+        float GenerateFlicker(float time)
+        {
+            // A simple pseudo-random flicker generator based on time
+            return frac(sin(time * 12.9898) * 43758.5453);
+        }
+
         float4 ImprovedAlphaBlend(sampler2D tex, float2 uv, float2 texelSize)
         {
             float4 currentColor = tex2D(tex, uv);
@@ -134,7 +154,12 @@ Shader "Custom/Lit/Pixel/Cutout"
             float2 causticUV = IN.uv_MainTex * _CausticTex_ST.xy + _CausticTex_ST.zw + causticScrollOffset;
             causticUV = RotateUV(causticUV, rotation, float2(0.5, 0.5));
 
-            float t = 0.5 * (sin(_Time.y * _LerpSpeed) + 1);
+            // Flicker: randomize lerp speed over time
+            float flicker = GenerateFlicker(_Time.y * _FlickerSpeed);
+            float randomizedLerpSpeed = _LerpSpeed + flicker * _RandomFlickerScale;
+
+            // Lerp between colors with the randomized speed
+            float t = 0.5 * (sin(_Time.y * randomizedLerpSpeed) + 1);
             float4 dynamicColor = lerp(_Color1, _Color2, t);
 
             fixed4 mainTexColor = tex2D(_MainTex, mainUV);
@@ -151,6 +176,7 @@ Shader "Custom/Lit/Pixel/Cutout"
 
             o.Albedo = baseColor;
             o.Alpha = texColor.a * IN.color.a;
+            o.Alpha *= _Transparency;
         }
 
         ENDCG

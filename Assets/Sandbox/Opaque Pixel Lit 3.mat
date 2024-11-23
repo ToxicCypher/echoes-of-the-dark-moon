@@ -88,6 +88,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _EmissionPower: 1
+    - _FlickerSpeed: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.75
     - _GlossyReflections: 0
@@ -96,6 +97,7 @@ Material:
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _RandomFlickerScale: 0
     - _Rotation: 0
     - _RotationSpeed: 0
     - _Shininess: 0.01
@@ -103,6 +105,7 @@ Material:
     - _SpecularHighlights: 0
     - _SrcBlend: 1
     - _TextureBrightness: 0.98
+    - _Transparency: 1
     - _UVSec: 0
     - _VertexColorHueShift: 360
     - _VertexColorIntensity: 1.93
