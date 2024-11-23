@@ -51,7 +51,7 @@ Material:
     - _Distortion_Amount: 1.15
     - _Flow_Speed: 0.1
     m_Colors:
-    - _Color: {r: 0.17924526, g: 0.17924526, b: 0.17924526, a: 1}
+    - _Color: {r: 0.48055577, g: 0.735849, b: 0.3436276, a: 1}
     - _Flow_Direction: {r: 0.1, g: 0.1, b: 0, a: 0}
     - _Scale: {r: 0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []

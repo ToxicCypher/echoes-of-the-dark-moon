@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Cutout
+  m_Name: Cutout Pixel Lit
   m_Shader: {fileID: 4800000, guid: 66381167ba08f664b93fdfd1d6b6e049, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -30,6 +30,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _CausticTex:
+        m_Texture: {fileID: 2800000, guid: a5925e0357b929e44ad86330468bd0bb, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: -0.19}
     - _Cube:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -77,6 +81,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _BlendIntensity: 1
+    - _BrightnessLerpMax: 0.6
+    - _BrightnessLerpMin: 0.17
     - _BumpScale: 1
     - _ColorWeight: 1
     - _Cutoff: 0.5
@@ -86,24 +92,33 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.75
     - _GlossyReflections: 0
+    - _LerpSpeed: 6.35
     - _Metallic: 0
     - _Mode: 3
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _Rotation: 0
+    - _RotationSpeed: 1.16
     - _Shininess: 0.01
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 0
     - _SrcBlend: 1
-    - _TextureBrightness: 1
+    - _TextureBrightness: 0.5
     - _UVSec: 0
-    - _VertexColorHueShift: 360
+    - _VertexColorHueShift: 151
     - _VertexColorIntensity: 1.93
     - _ZWrite: 0
     m_Colors:
+    - _CausticColor: {r: 0.3235879, g: 0, b: 1, a: 1}
+    - _CausticOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _CausticScrollSpeed: {r: 0.1, g: 0, b: 0, a: 0}
+    - _CausticTiling: {r: 0.84, g: 1, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color1: {r: 1, g: 1, b: 1, a: 1}
+    - _Color2: {r: 0, g: 0.69133997, b: 1, a: 0}
     - _Emission: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectColor: {r: 0.043137256, g: 1, b: 0, a: 0}
-    - _ScrollSpeed: {r: 1, g: 1, b: 1, a: 1}
+    - _ScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0, g: 1, b: 0.6168549, a: 1}
   m_BuildTextureStacks: []
