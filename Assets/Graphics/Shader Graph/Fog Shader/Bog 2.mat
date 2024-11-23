@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Bog 2
-  m_Shader: {fileID: -6465566751694194690, guid: f58d4c536a6d84848bfe800417926cb7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0f8db3dcc04a15946aedba132572943b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -36,6 +36,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _CausticTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Color:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Fog:
         m_Texture: {fileID: 2800000, guid: ae9bafcd43d44e343a229bc5eaddfd62, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -44,14 +52,30 @@ Material:
         m_Texture: {fileID: 2800000, guid: 5b79de18a2f245d46aa04d8902fc88a7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 31f5a8611c4ed1245b18456206e798dc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BUILTIN_QueueControl: 0
     - _BUILTIN_QueueOffset: 0
+    - _BlendIntensity: 1
+    - _ColorShift: 0
     - _Distortion_Amount: 1.15
     - _Flow_Speed: 0.4
+    - _LerpSpeed: 3.78
+    - _Rotation: 0.33
+    - _Transparency: 0.047
+    - _VertexColorHueShift: 0
     m_Colors:
-    - _Color: {r: 0.3584906, g: 0.3500356, b: 0.3500356, a: 0}
+    - _CausticColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CausticScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _Color: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0}
+    - _Color1: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 1}
+    - _Color2: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 1}
     - _Flow_Direction: {r: 0.1, g: 0.1, b: 0, a: 0}
     - _Scale: {r: 1, g: 1, b: 0, a: 0}
+    - _ScrollSpeed: {r: 0.005, g: 0.005, b: 0, a: 0}
+    - _TintColor: {r: 0.6886792, g: 0.6886792, b: 0.6886792, a: 1}
   m_BuildTextureStacks: []
