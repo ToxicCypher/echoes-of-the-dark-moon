@@ -143,11 +143,13 @@ Shader "Custom/Lit/Pixel/Cutout"
             return currentColor;
         }
 
+
         void surf(Input IN, inout SurfaceOutput o)
         {
             float rotation = _Rotation * _Time.y;
             float2 mainScrollOffset = _ScrollSpeed.xy * _Time.y;
             float2 mainUV = IN.uv_MainTex + mainScrollOffset;
+
             mainUV = RotateUV(mainUV, rotation, float2(0.5, 0.5));
 
             float2 causticScrollOffset = _CausticScrollSpeed.xy * _Time.y;

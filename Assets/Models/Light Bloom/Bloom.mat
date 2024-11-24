@@ -29,7 +29,7 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 2999
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
@@ -41,7 +41,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 9454bd53c3ce94445b9326ef6f9fba39, type: 3}
+        m_Texture: {fileID: 2800000, guid: 79b02824d5bbc09479bcf9b48ddc6f79, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture:
@@ -55,19 +55,19 @@ Material:
     - _BlendIntensity: 1
     - _FlickerSpeed: 1.36
     - _Flicker_Speed: 1
-    - _LerpSpeed: 12.2
+    - _LerpSpeed: 14.7
     - _Property: 1
     - _RandomFlickerScale: 0.65
     - _Rotation: 2.04
     - _Scroll_Speed: 0.8
-    - _Transparency: 0.063
+    - _Transparency: 0.38
     - _VertexColorHueShift: 0
     m_Colors:
     - _Bloom_Color: {r: 0.7490196, g: 0.3647059, b: 0, a: 0}
     - _CausticColor: {r: 0, g: 0, b: 0, a: 1}
     - _CausticScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1.7824349, g: 1.0008391, b: 0, a: 0}
-    - _Color1: {r: 1, g: 0.38621807, b: 0.17647058, a: 1}
-    - _Color2: {r: 0.6132076, g: 0.08105029, b: 0, a: 1}
+    - _Color1: {r: 1, g: 0.11183071, b: 0, a: 1}
+    - _Color2: {r: 0.6981132, g: 0.09308176, b: 0, a: 1}
     - _ScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

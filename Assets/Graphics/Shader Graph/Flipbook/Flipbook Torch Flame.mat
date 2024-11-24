@@ -58,7 +58,7 @@ Material:
     - _Intensity: 1
     - _Rows: 1
     m_Colors:
-    - _Color: {r: 4, g: 0.8803223, b: 0, a: 0}
+    - _Color: {r: 95.11804, g: 9.283565, b: 0, a: 0}
     - _Direction: {r: 0, g: -0.25, b: 0, a: 0}
     - _PivotOffset: {r: -0.005, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

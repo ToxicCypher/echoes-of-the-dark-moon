@@ -80,6 +80,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AnimationSpeed: 0
     - _BlendIntensity: 1
     - _BrightnessLerpMax: 0.6
     - _BrightnessLerpMin: 0.17
@@ -89,6 +90,9 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
     - _EmissionPower: 1
+    - _FlickerSpeed: 0
+    - _FrameCountX: 1
+    - _FrameCountY: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.75
     - _GlossyReflections: 0
@@ -97,6 +101,7 @@ Material:
     - _Mode: 3
     - _OcclusionStrength: 1
     - _Parallax: 0.02
+    - _RandomFlickerScale: 0
     - _Rotation: 0
     - _RotationSpeed: 1.16
     - _Shininess: 0.01
@@ -104,6 +109,7 @@ Material:
     - _SpecularHighlights: 0
     - _SrcBlend: 1
     - _TextureBrightness: 0.5
+    - _Transparency: 1
     - _UVSec: 0
     - _VertexColorHueShift: 151
     - _VertexColorIntensity: 1.93

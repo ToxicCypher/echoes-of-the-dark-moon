@@ -41,7 +41,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 9454bd53c3ce94445b9326ef6f9fba39, type: 3}
+        m_Texture: {fileID: 2800000, guid: 79b02824d5bbc09479bcf9b48ddc6f79, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Texture:
@@ -50,13 +50,18 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AnimationSpeed: 0
     - _BUILTIN_QueueControl: 1
     - _BUILTIN_QueueOffset: 0
     - _BlendIntensity: 1
     - _BrightnessLerpMax: 1.81
     - _BrightnessLerpMin: 1.14
+    - _FlickerSpeed: 0
     - _Flicker_Speed: 1
+    - _FrameCountX: 1
+    - _FrameCountY: 1
     - _LerpSpeed: 1
+    - _RandomFlickerScale: 0
     - _Rotation: 0
     - _RotationSpeed: 0
     - _Scroll_Speed: 1
@@ -67,7 +72,7 @@ Material:
     - _CausticColor: {r: 1, g: 0, b: 0, a: 1}
     - _CausticScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 0, b: 0, a: 1}
-    - _Color1: {r: 0.5, g: 0, b: 0, a: 1}
-    - _Color2: {r: 4, g: 0.31593913, b: 0, a: 1}
+    - _Color1: {r: 2, g: 0, b: 0, a: 1}
+    - _Color2: {r: 16, g: 1.2637565, b: 0, a: 1}
     - _ScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
