@@ -48,7 +48,7 @@ public static class UIRegistry
         }
         else
         {
-            throw new System.Exception($"The '{scene}' scene already exists in the register.");
+            Debug.LogWarning($"The '{scene}' scene already exists in the register.");
         }
     }
 

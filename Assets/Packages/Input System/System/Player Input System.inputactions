@@ -258,11 +258,11 @@
                 },
                 {
                     "name": "",
-                    "id": "59c75ae2-aebb-44c9-a71f-c8661ca0a9d4",
+                    "id": "8092f2e2-9b72-441e-99a0-355f22b7849b",
                     "path": "<Mouse>/delta",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard",
+                    "groups": ";Keyboard",
                     "action": "Look",
                     "isComposite": false,
                     "isPartOfComposite": false

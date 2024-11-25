@@ -153,7 +153,7 @@ public class MotionHandler : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(TagMap.player))
         {
             if (isTriggerable == true)
             {
@@ -166,7 +166,7 @@ public class MotionHandler : MonoBehaviour
     {
         if (pauseOnExit == true)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag(TagMap.player))
             {
                 if (isTriggerable == true)
                 {

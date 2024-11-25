@@ -119,7 +119,7 @@ Shader "Custom/Lit/Pixel/Opaque"
         void surf(Input IN, inout SurfaceOutput o)
         {
             float rotation = _Rotation * _Time.y;
-            float2 mainScrollOffset = _ScrollSpeed.xy * _Time.y;
+            float2 mainScrollOffset = frac(_ScrollSpeed.xy * _Time.y);
             float2 mainUV = IN.uv_MainTex + mainScrollOffset;
             mainUV = RotateUV(mainUV, rotation, float2(0.5, 0.5));
 

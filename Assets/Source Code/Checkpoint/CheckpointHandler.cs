@@ -25,7 +25,7 @@ public class CheckpointHandler : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(TagMap.player))
         {
             if (ephemeral)
             {

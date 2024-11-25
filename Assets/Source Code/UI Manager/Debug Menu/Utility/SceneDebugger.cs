@@ -27,7 +27,7 @@ public class SceneDebugger: MonoBehaviour
         else
         {
             /* Being lazy and re-initializing UIManager. */
-            GlobalObjectController.UIManager.Restart();
+            //GlobalObjectController.UIManager.Restart();
         }
         controller = GlobalObjectController.Player.gameObject.GetComponent<CharacterController>();
         controller.enabled = false;

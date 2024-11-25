@@ -8,7 +8,7 @@ public class GlobalObjectController : MonoBehaviour
 
     [SerializeField] private GameManager GameManagerRef;
     [SerializeField] private UIManager UIManagerRef;
-    [SerializeField] private ScenesManager ScenesManagerRef;
+    [SerializeField] private AsyncScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
     [SerializeField] private InventoryManager InventoryManagerRef;
     [SerializeField] private GraphicsManager GraphicsManagerRef;
@@ -21,7 +21,7 @@ public class GlobalObjectController : MonoBehaviour
     /* Monobehaviour References. */
     public static GameManager GameManager;
     public static UIManager UIManager;
-    public static ScenesManager ScenesManager;
+    public static AsyncScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;

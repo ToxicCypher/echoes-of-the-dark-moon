@@ -40,7 +40,7 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        /* Build register when the game starts. */
+        /* Build register when the game starts. Now does not throw exception for duplicate registers, just ignores. */
         UIRegistry.Add(hud, new UIRegisterData(children: new List<string>() { pauseMenu, inventoryMenu }, parent: "", stopMovement: false));
         UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<string>() { settingsMenu, debugMenu }, parent: hud));
         UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<string>() { }, parent: hud));
@@ -52,18 +52,6 @@ public class UIManager : MonoBehaviour
     private void OnEnable()
     {
         /* Provision, initial UI. */
-        UIRegistry.Activate(hud);
-    }
-
-    public void Restart()
-    {
-        UIRegistry.Clear();
-        UIRegistry.Add(hud, new UIRegisterData(children: new List<string>() { pauseMenu, inventoryMenu }, parent: "", stopMovement: false));
-        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<string>() { settingsMenu, debugMenu }, parent: hud));
-        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<string>() { }, parent: hud));
-        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<string>() { controlMappingMenu }, parent: pauseMenu));
-        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<string>() { }, parent: settingsMenu));
-        UIRegistry.Add(debugMenu, new UIRegisterData(children: new List<string>() { }, parent: pauseMenu));
         UIRegistry.Activate(hud);
     }
 }

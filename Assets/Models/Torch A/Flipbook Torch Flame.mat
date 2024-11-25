@@ -20,8 +20,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Flame
-  m_Shader: {fileID: 4800000, guid: 66381167ba08f664b93fdfd1d6b6e049, type: 3}
+  m_Name: Flipbook Torch Flame
+  m_Shader: {fileID: -6465566751694194690, guid: a065a55d72fb3234eb1a347970790dca, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -29,23 +29,15 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _CausticTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _FlameShape:
         m_Texture: {fileID: 2800000, guid: 22c7c56f14c9d0149bc1401564a48930, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 8c9f08523da22494d9881250e417104e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_6c15387f70a848cbaab7efa06e41514a_Texture_1_Texture2D:
@@ -58,29 +50,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AnimationSpeed: 1.7
-    - _BUILTIN_QueueControl: 0
+    - _AnimationSpeed: 12
+    - _BUILTIN_QueueControl: 1
     - _BUILTIN_QueueOffset: 0
-    - _BlendIntensity: 1
     - _Columns: 8
     - _Distortion: 0.02
-    - _FlickerSpeed: 0.01
-    - _FrameCountX: 8
-    - _FrameCountY: 1
     - _Intensity: 1
-    - _LerpSpeed: 0
-    - _RandomFlickerScale: 0.01
-    - _Rotation: 0
     - _Rows: 1
-    - _Transparency: 1
-    - _VertexColorHueShift: 0
     m_Colors:
-    - _CausticColor: {r: 1, g: 1, b: 1, a: 1}
-    - _CausticScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
-    - _Color: {r: 0.45646185, g: 3.9999995, b: 0, a: 0}
-    - _Color1: {r: 63.999992, g: 4.5941677, b: 0, a: 1}
-    - _Color2: {r: 9.518762, g: 0.919662, b: 0, a: 1}
+    - _Color: {r: 95.11804, g: 9.283565, b: 0, a: 0}
     - _Direction: {r: 0, g: -0.25, b: 0, a: 0}
     - _PivotOffset: {r: -0.005, g: 0, b: 0, a: 0}
-    - _ScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

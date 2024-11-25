@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Security.Cryptography;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using VDM;
@@ -53,5 +56,78 @@ public class GraphicsManager : MonoBehaviour
         if (Vault.Data().resolution == resolution) { return; }
         Screen.SetResolution(resolution.x, resolution.y, true);
         Vault.Data().resolution = resolution;
+    }
+
+    public void UpdateCameraSkybox(Material target)
+    {
+        GlobalObjectController.Camera.clearFlags = CameraClearFlags.Skybox;
+        RenderSettings.skybox = target;
+    }
+
+    public IEnumerator UpdateCameraBackgroundColor(Color target, float duration)
+    {
+        GlobalObjectController.Camera.clearFlags = CameraClearFlags.Color;
+        Color current = GlobalObjectController.Camera.backgroundColor;
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            GlobalObjectController.Camera.backgroundColor = Color.Lerp(current, target, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        GlobalObjectController.Camera.backgroundColor = target;
+    }
+
+    public IEnumerator UpdateEnvironmentLighting(Color target, float duration)
+    {
+        Color current = RenderSettings.ambientLight;
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            RenderSettings.ambientLight = Color.Lerp(current, target, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        RenderSettings.ambientLight = target;
+    }
+
+    public IEnumerator UpdateEnvironmentFogColor(Color target, float duration)
+    {
+
+        Color current = RenderSettings.fogColor;
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            RenderSettings.fogColor = Color.Lerp(current, target, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        RenderSettings.fogColor = target;
+    }
+
+    public IEnumerator UpdateEnvironmentFogStartDistance(float target, float duration)
+    {
+        float current = RenderSettings.fogStartDistance;
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            RenderSettings.fogStartDistance = Mathf.Lerp(current, target, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        RenderSettings.fogStartDistance = target;
+    }
+
+    public IEnumerator UpdateEnvironmentFogEndDistance(float target, float duration)
+    {
+        float current = RenderSettings.fogEndDistance;
+        float elapsed = 0;
+        while (elapsed < duration)
+        {
+            RenderSettings.fogEndDistance = Mathf.Lerp(current, target, elapsed / duration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        RenderSettings.fogEndDistance = target;
     }
 }

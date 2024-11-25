@@ -6,7 +6,7 @@ using UnityEngine;
 /// enters a designated trigger zone. This is done using scene paths provided in
 /// a serialized list of target scenes.
 /// </summary>
-public class LoadingZone : MonoBehaviour
+public class AsyncSceneLoadingZone : MonoBehaviour
 {
 
     [Header("Scenes")]
@@ -21,7 +21,7 @@ public class LoadingZone : MonoBehaviour
     /// <param name="other">The Collider that has entered the trigger zone.</param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag(TagMap.player))
         {
             foreach (string scene in scenes)
             {
