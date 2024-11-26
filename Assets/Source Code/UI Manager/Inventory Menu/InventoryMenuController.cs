@@ -26,7 +26,7 @@ public class InventoryMenuController : MonoBehaviour
         PopulateInventory();
 
         /* Comission UI Steps Here. */
-        EventSystemUtils.SetFirstFocus(gameObject.scene.name);
+        EventSystemUtils.SetFirstFocus(gameObject);
 
         cursor.position = EventSystemUtils.GetFocusPosition();
                 
@@ -39,11 +39,13 @@ public class InventoryMenuController : MonoBehaviour
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            return;
         }
         else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            return;
         }
 
         /* Frame over frame tracking of current EventSystem focus. */
@@ -67,8 +69,8 @@ public class InventoryMenuController : MonoBehaviour
     private void OnDisable()
     {
         /* Decomission UI Steps Here. */
-        UIRegisterData data = UIRegistry.GetRegisterData(gameObject.scene.name);
-        UIRegistry.SetRegisterData(scene: gameObject.scene.name);
+        UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
+        UIRegistry.SetRegisterData(scene: gameObject);
         GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
     }
 

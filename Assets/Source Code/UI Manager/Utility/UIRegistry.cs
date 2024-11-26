@@ -6,10 +6,10 @@ public static class UIRegistry
 {
 
     /* The Register <scene name, active> */
-    private static Dictionary<string, UIRegisterData> register = new Dictionary<string, UIRegisterData>() { };
-    private static string previous = "";
+    private static Dictionary<GameObject, UIRegisterData> register = new Dictionary<GameObject, UIRegisterData>() { };
+    private static GameObject previous = null;
 
-    public static void SetRegisterData(string scene, List<string> children = null, string parent = null, string lastFocusedObject = null)
+    public static void SetRegisterData(GameObject scene, List<GameObject> children = null, GameObject parent = null, string lastFocusedObject = null)
     {
         if (register.ContainsKey(scene))
         {
@@ -23,12 +23,12 @@ public static class UIRegistry
         }
     }
 
-    public static string GetPreviousUIName()
+    public static GameObject GetPreviousUIName()
     {
         return previous;
     }
 
-    public static UIRegisterData GetRegisterData(string scene)
+    public static UIRegisterData GetRegisterData(GameObject scene)
     {
         if (register.ContainsKey(scene))
         {
@@ -40,7 +40,7 @@ public static class UIRegistry
         }
     }
 
-    public static void Add(string scene, UIRegisterData data)
+    public static void Add(GameObject scene, UIRegisterData data)
     {
         if (!register.ContainsKey(scene))
         {
@@ -52,7 +52,7 @@ public static class UIRegistry
         }
     }
 
-    public static List<string> IsActive(string scene = null, bool checkall = false)
+    public static List<GameObject> IsActive(GameObject scene = null, bool checkall = false)
     {
         if (scene == null && !checkall) {
             throw new System.Exception($"An entry must be provided if 'checkall' is not set to true.");
@@ -60,8 +60,8 @@ public static class UIRegistry
 
         if (checkall)
         {
-            List<string> list = new List<string>();
-            foreach (string key in register.Keys)
+            List<GameObject> list = new List<GameObject>();
+            foreach (GameObject key in register.Keys)
             {
                 if (register[key].active == true)
                 {
@@ -73,7 +73,7 @@ public static class UIRegistry
 
         if (register.ContainsKey(scene))
         {
-            return new List<string> { scene };
+            return new List<GameObject> { scene };
         }
         else
         {
@@ -81,20 +81,20 @@ public static class UIRegistry
         }
     }
 
-    public static void Activate(string scene)
+    public static void Activate(GameObject scene)
     {
         if (register.ContainsKey(scene))
         {
             if (register[scene].active == false)
             {
-                List<string> activeScenes = IsActive(checkall: true);
+                List<GameObject> activeScenes = IsActive(checkall: true);
                 if (activeScenes.Count > 0) {
-                    foreach (string key in activeScenes)
+                    foreach (GameObject key in activeScenes)
                     {
                         if (IsRelated(scene, key))
                         {
                             Deactivate(key);
-                            SceneManager.LoadScene(scene, LoadSceneMode.Additive);
+                            scene.SetActive(true);
                             register[scene].active = true;
                             if (register[scene].stopMovement)
                             {
@@ -105,7 +105,7 @@ public static class UIRegistry
                 }
                 else
                 {
-                    SceneManager.LoadScene(scene, LoadSceneMode.Additive);
+                    scene.SetActive(true);
                     register[scene].active = true;
                     if (register[scene].stopMovement)
                     {
@@ -124,14 +124,14 @@ public static class UIRegistry
         }
     }
 
-    public static void Deactivate(string scene)
+    public static void Deactivate(GameObject scene)
     {
         if (register.ContainsKey(scene))
         {
             if (register[scene].active == true)
             {
                 previous = scene;
-                SceneManager.UnloadSceneAsync(scene);
+                scene.SetActive(false);
                 register[scene].active = false;
                 if (register[scene].stopMovement)
                 {
@@ -149,7 +149,7 @@ public static class UIRegistry
         }
     }
 
-    public static bool IsRelated(string a, string b)
+    public static bool IsRelated(GameObject a, GameObject b)
     {
         if (register[a].parent == b)
         {
@@ -172,16 +172,15 @@ public static class UIRegistry
 
     public static void Clear()
     {
-        foreach (string activeScene in IsActive(checkall: true))
+        foreach (GameObject activeScene in IsActive(checkall: true))
         {
             try
             {
-                AsyncOperation operation = SceneManager.UnloadSceneAsync(activeScene);
-                while (!operation.isDone) { }
+                activeScene.SetActive(false);
             }
             catch (System.Exception exception)
             {
-                Debug.LogWarning($"Failed to deactivate scene {activeScene} for the following reason: {exception.Message}");
+                Debug.LogWarning($"Failed to deactivate UI {activeScene} for the following reason: {exception.Message}");
             }
         }
         register.Clear();

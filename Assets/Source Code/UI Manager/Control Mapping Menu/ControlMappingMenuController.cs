@@ -10,7 +10,7 @@ public class ControlMappingMenuController : MonoBehaviour
     private void OnEnable()
     {
         /* Comission UI Steps Here. */
-        EventSystemUtils.SetFirstFocus(gameObject.scene.name);
+        EventSystemUtils.SetFirstFocus(gameObject);
 
         /* Initial tracking of current EventSystem focus. */
         current = EventSystem.current.currentSelectedGameObject;
@@ -37,7 +37,7 @@ public class ControlMappingMenuController : MonoBehaviour
     private void OnDisable()
     {
         /* Decomission UI Steps Here. */
-        UIRegisterData data = UIRegistry.GetRegisterData(gameObject.scene.name);
-        UIRegistry.SetRegisterData(scene: gameObject.scene.name);
+        UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
+        UIRegistry.SetRegisterData(scene: gameObject);
     }
 }

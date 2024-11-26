@@ -1,17 +1,18 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class UIRegisterData
 {
 
     public bool active { get; set; }
-    public List<string> children { get; set; }
-    public string parent { get; set; }
+    public List<GameObject> children { get; set; }
+    public GameObject parent { get; set; }
     public bool stopMovement { get; set; }
     public string lastFocusedObject { get; set; }
 
     public UIRegisterData() { }
 
-    public UIRegisterData(List<string> children, string parent, bool stopMovement = true)
+    public UIRegisterData(List<GameObject> children, GameObject parent, bool stopMovement = true)
     {
         this.active = false;
         this.parent = parent;

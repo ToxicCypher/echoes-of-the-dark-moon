@@ -30,6 +30,7 @@ public static class SceneTransitions
         }
 
         /* Execute Callback. */
+        GameObject.Destroy(obj);
         callback();
     }
 

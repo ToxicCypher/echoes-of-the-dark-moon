@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 public static class EventSystemUtils
 {
 
-    public static void SetFirstFocus(string scene)
+    public static void SetFirstFocus(GameObject scene)
     {
         UIRegisterData data = UIRegistry.GetRegisterData(scene);
         if (data.lastFocusedObject != null)

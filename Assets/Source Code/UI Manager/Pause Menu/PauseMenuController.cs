@@ -2,11 +2,12 @@ using Amplifi;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
-using VDM;
 
 public class PauseMenuController : MonoBehaviour
 {
+    [Header("Pause Menu Configuration")]
+    [SerializeField] private GameObject debugMenuElement;
+
     /* UI Focus Tracking */
     private GameObject current;
 
@@ -16,19 +17,17 @@ public class PauseMenuController : MonoBehaviour
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
         {
             StartCoroutine(SceneTransitions.SimpleFade(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
-            SceneManager.LoadScene(GlobalObjectController.UIManager.scapeScene, LoadSceneMode.Additive);
+            GlobalObjectController.UIManager.scapeScene.SetActive(true);
         }
 
         /* Handle initial focus. (Set dynamically between UI scenes) */
-        EventSystemUtils.SetFirstFocus(gameObject.scene.name);
+        EventSystemUtils.SetFirstFocus(gameObject);
 
         /* Initial tracking of current EventSystem focus. */
         current = EventSystem.current.currentSelectedGameObject;
 
-        /* Blcok debug mode if toggled. */
-        if (GlobalObjectController.UIManager.debugMode == false) { 
-            GameObject.Find("Debug Menu").SetActive(false);
-        }
+        /* Toggle debug menu. */
+        debugMenuElement.SetActive(GlobalObjectController.UIManager.debugMode);
     }
 
     private void Update()
@@ -46,7 +45,8 @@ public class PauseMenuController : MonoBehaviour
             StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
             {
                 GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-                SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
+                GlobalObjectController.UIManager.scapeScene.SetActive(false);
+                EventSystem.current.sendNavigationEvents = true;
                 UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             }
             ));
@@ -60,7 +60,8 @@ public class PauseMenuController : MonoBehaviour
             StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
             {
                 GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-                SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
+                GlobalObjectController.UIManager.scapeScene.SetActive(false);
+                EventSystem.current.sendNavigationEvents = true;
                 UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             }
             ));
@@ -79,8 +80,8 @@ public class PauseMenuController : MonoBehaviour
         if (ApplicationUtils.isQuitting) { return; }
 
         /* Decomission UI Steps Here. */
-        UIRegisterData data = UIRegistry.GetRegisterData(gameObject.scene.name);
-        UIRegistry.SetRegisterData(scene: gameObject.scene.name);
+        UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
+        UIRegistry.SetRegisterData(scene: gameObject);
     }
 
     public void OnContinue()
@@ -92,7 +93,8 @@ public class PauseMenuController : MonoBehaviour
         StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
         {
             GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-            SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
+            GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            EventSystem.current.sendNavigationEvents = true;
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
         }
         ));

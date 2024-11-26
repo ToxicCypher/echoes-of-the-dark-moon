@@ -1,6 +1,4 @@
 using Amplifi;
-using TMPro;
-using UnityEditor;
 using UnityEngine;
 
 public class HUDController : MonoBehaviour

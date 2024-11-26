@@ -8,14 +8,14 @@ public class UIManager : MonoBehaviour
 
     /* Eventually, these scene names could be mapped to Enums. Until we have solidified UI plans, this will do. */
 	[Header("UI Scenes (UI Registry Managed)")]
-    [SerializeField] public string pauseMenu;
-    [SerializeField] public string inventoryMenu;
-    [SerializeField] public string settingsMenu;
-    [SerializeField] public string controlMappingMenu;
-    [SerializeField] public string hud;
+    [SerializeField] public GameObject pauseMenu;
+    [SerializeField] public GameObject inventoryMenu;
+    [SerializeField] public GameObject settingsMenu;
+    [SerializeField] public GameObject controlMappingMenu;
+    [SerializeField] public GameObject hud;
 
     [Header("UI Scenes (Not UI Registry Managed)")]
-    [SerializeField] public string scapeScene;
+    [SerializeField] public GameObject scapeScene;
 
     [Header("UI Audio")]
     [SerializeField] public AudioClip navigate;
@@ -35,18 +35,18 @@ public class UIManager : MonoBehaviour
     [SerializeField] public float exitGameTransitionDuration;
 
     [Header("Debug Option")]
-    [SerializeField] public string debugMenu;
+    [SerializeField] public GameObject debugMenu;
     [SerializeField] public bool debugMode;
 
     private void Awake()
     {
         /* Build register when the game starts. Now does not throw exception for duplicate registers, just ignores. */
-        UIRegistry.Add(hud, new UIRegisterData(children: new List<string>() { pauseMenu, inventoryMenu }, parent: "", stopMovement: false));
-        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<string>() { settingsMenu, debugMenu }, parent: hud));
-        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<string>() { }, parent: hud));
-        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<string>() { controlMappingMenu }, parent: pauseMenu));
-        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<string>() { }, parent: settingsMenu));
-        UIRegistry.Add(debugMenu, new UIRegisterData(children: new List<string>() { }, parent: pauseMenu));
+        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false));
+        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu, debugMenu }, parent: hud));
+        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud));
+        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu));
+        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu));
+        UIRegistry.Add(debugMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: pauseMenu));
     }
 
     private void OnEnable()
