@@ -1,17 +1,10 @@
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using UnityEngine;
 
-/// <summary>
-/// Provides utility methods for working with scenes in Unity, including retrieving scenes
-/// from the build settings and the entire project.
-/// </summary>
 public static class SceneUtils
 {
 
-    /// <summary>
-    /// Retrieves a list of all scenes that are included in the build settings.
-    /// </summary>
-    /// <returns>A list of scene names that are included in the build settings.</returns>
     public static List<string> GetScenesInBuild()
     {
         List<string> scenes = new List<string>();
@@ -21,5 +14,19 @@ public static class SceneUtils
             scenes.Add(System.IO.Path.GetFileNameWithoutExtension(path));
         }
         return scenes;
+    }
+
+    public static GameObject FindTargetLoadingZone()
+    {
+        SceneLoadingZone[] scripts = GameObject.FindObjectsOfType<SceneLoadingZone>();
+        foreach (SceneLoadingZone script in scripts)
+        {
+            string scene = script.GetSceneToLoad();
+            if (scene == "Placeholder => Previous Scene Name") //TODO
+            {
+                return script.gameObject;
+            }
+        }
+        return null;
     }
 }

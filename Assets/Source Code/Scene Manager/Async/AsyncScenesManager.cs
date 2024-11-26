@@ -54,7 +54,7 @@ public class AsyncScenesManager : MonoBehaviour
                 string unload = loadedScenes.Dequeue();
                 UnloadScene(unload);
             }
-            LoadScene(scene);
+            LoadScene(scene, mode: LoadSceneMode.Additive);
         }
     }
 
@@ -62,9 +62,9 @@ public class AsyncScenesManager : MonoBehaviour
     /// Loads a specified scene asynchronously using the additive mode, which does not unload the current scenes.
     /// </summary>
     /// <param name="scene">The name of the scene to load.</param>
-    public void LoadScene(string scene)
+    public void LoadScene(string scene, LoadSceneMode mode)
     {
-        SceneManager.LoadSceneAsync(scene, LoadSceneMode.Additive);
+        SceneManager.LoadSceneAsync(scene, mode);
     }
 
     /// <summary>

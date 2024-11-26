@@ -15,7 +15,7 @@ public class PauseMenuController : MonoBehaviour
         /* Enable UI Controls */
         if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
         {
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
+            StartCoroutine(SceneTransitions.SimpleFade(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
             SceneManager.LoadScene(GlobalObjectController.UIManager.scapeScene, LoadSceneMode.Additive);
         }
 
@@ -43,7 +43,7 @@ public class PauseMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
             {
                 GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
                 SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
@@ -57,7 +57,7 @@ public class PauseMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
             {
                 GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
                 SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
@@ -89,7 +89,7 @@ public class PauseMenuController : MonoBehaviour
         AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
         AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
         AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+        StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
         {
             GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
             SceneManager.UnloadSceneAsync(GlobalObjectController.UIManager.scapeScene);
@@ -110,7 +110,7 @@ public class PauseMenuController : MonoBehaviour
         EventSystem.current.sendNavigationEvents = false;
         AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
         AmplifiControlTower.Decommission(GlobalObjectController.UIManager.exitGameTransitionDuration);
-        StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.exitGameTransitionDuration, () =>
+        StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.exitGameTransitionDuration, () =>
         {
             if (Application.isEditor)
             {

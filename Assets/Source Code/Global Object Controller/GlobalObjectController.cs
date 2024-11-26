@@ -8,7 +8,8 @@ public class GlobalObjectController : MonoBehaviour
 
     [SerializeField] private GameManager GameManagerRef;
     [SerializeField] private UIManager UIManagerRef;
-    [SerializeField] private AsyncScenesManager ScenesManagerRef;
+    [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
+    [SerializeField] private ScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
     [SerializeField] private InventoryManager InventoryManagerRef;
     [SerializeField] private GraphicsManager GraphicsManagerRef;
@@ -21,7 +22,8 @@ public class GlobalObjectController : MonoBehaviour
     /* Monobehaviour References. */
     public static GameManager GameManager;
     public static UIManager UIManager;
-    public static AsyncScenesManager ScenesManager;
+    public static AsyncScenesManager AsyncScenesManager;
+    public static ScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;
@@ -52,6 +54,7 @@ public class GlobalObjectController : MonoBehaviour
 
         GameManager = GameManagerRef;
         UIManager = UIManagerRef;
+        AsyncScenesManager = AsyncScenesManagerRef;
         ScenesManager = ScenesManagerRef;
         MaterialManager = MaterialManagerRef;
         InventoryManager = InventoryManagerRef;
@@ -67,10 +70,5 @@ public class GlobalObjectController : MonoBehaviour
         /* This will initialize for us, so no need to call Vault.Initialize() here. */
         #endregion
         Vault.FileSelect(1);
-    }
-
-    void Start()
-    {
-        DontDestroyOnLoad(this.gameObject);
     }
 }

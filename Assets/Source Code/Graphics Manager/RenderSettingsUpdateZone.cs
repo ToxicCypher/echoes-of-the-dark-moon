@@ -1,9 +1,7 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public class GraphicsLoadingZone : MonoBehaviour
+public class RenderSettingsUpdateZone : MonoBehaviour
 {
 
     [Header("Target Camera Settings")]
