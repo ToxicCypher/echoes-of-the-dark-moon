@@ -8,25 +8,25 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Testing.unity
     guid: 57f777d449b068e4d9436de8b500b8e8
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/Inventory Menu.unity
     guid: 017608447934b83499283da9dae16791
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/Pause Menu.unity
     guid: 28a09363815269c4baaa7f0417d19505
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/Settings Menu.unity
     guid: e733a74eef651704cbf06957bdc6803d
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/Control Mapping Menu.unity
     guid: e842860903862c84b878646bb5e56492
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/HUD.unity
     guid: e9a685ac02da8834aab8d91b12f869cb
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/UI Scape.unity
     guid: da6f8d520fc78304a9b576ff88070681
-  - enabled: 0
+  - enabled: 1
     path: Assets/UI/UI Scenes/Debug Menu.unity
     guid: fb9e738d37d00e649ba4058a6a0a9aaa
   - enabled: 1

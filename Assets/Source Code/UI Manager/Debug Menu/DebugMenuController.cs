@@ -56,7 +56,7 @@ public class DebugMenuController : MonoBehaviour
     {
         /* Decomission UI Steps Here. */
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
-        UIRegistry.SetRegisterData(scene: gameObject);
+        UIRegistry.SetRegisterData(ui: gameObject);
     }
 
     public void OnCommit()

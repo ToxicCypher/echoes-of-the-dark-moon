@@ -5,21 +5,21 @@ using System.Collections.Generic;
 public static class UIRegistry
 {
 
-    /* The Register <scene name, active> */
+    /* The Register <ui name, active> */
     private static Dictionary<GameObject, UIRegisterData> register = new Dictionary<GameObject, UIRegisterData>() { };
     private static GameObject previous = null;
 
-    public static void SetRegisterData(GameObject scene, List<GameObject> children = null, GameObject parent = null, string lastFocusedObject = null)
+    public static void SetRegisterData(GameObject ui, List<GameObject> children = null, GameObject parent = null, string lastFocusedObject = null)
     {
-        if (register.ContainsKey(scene))
+        if (register.ContainsKey(ui))
         {
-            register[scene].children = children == null ? register[scene].children : children;
-            register[scene].parent = parent == null ? register[scene].parent : parent;
-            register[scene].lastFocusedObject = lastFocusedObject == null ? register[scene].lastFocusedObject : lastFocusedObject;
+            register[ui].children = children == null ? register[ui].children : children;
+            register[ui].parent = parent == null ? register[ui].parent : parent;
+            register[ui].lastFocusedObject = lastFocusedObject == null ? register[ui].lastFocusedObject : lastFocusedObject;
         }
         else
         {
-            throw new System.Exception($"The '{scene}' does not exist in the register.");
+            throw new System.Exception($"The '{ui}' does not exist in the register.");
         }
     }
 
@@ -28,33 +28,33 @@ public static class UIRegistry
         return previous;
     }
 
-    public static UIRegisterData GetRegisterData(GameObject scene)
+    public static UIRegisterData GetRegisterData(GameObject ui)
     {
-        if (register.ContainsKey(scene))
+        if (register.ContainsKey(ui))
         {
-            return register[scene];
+            return register[ui];
         }
         else
         {
-            throw new System.Exception($"The '{scene}' does not exist in the register.");
+            throw new System.Exception($"The '{ui}' does not exist in the register.");
         }
     }
 
-    public static void Add(GameObject scene, UIRegisterData data)
+    public static void Add(GameObject ui, UIRegisterData data)
     {
-        if (!register.ContainsKey(scene))
+        if (!register.ContainsKey(ui))
         {
-            register[scene] = data;
+            register[ui] = data;
         }
         else
         {
-            Debug.LogWarning($"The '{scene}' scene already exists in the register.");
+            Debug.LogWarning($"The '{ui}' ui already exists in the register.");
         }
     }
 
-    public static List<GameObject> IsActive(GameObject scene = null, bool checkall = false)
+    public static List<GameObject> IsActive(GameObject ui = null, bool checkall = false)
     {
-        if (scene == null && !checkall) {
+        if (ui == null && !checkall) {
             throw new System.Exception($"An entry must be provided if 'checkall' is not set to true.");
         }
 
@@ -71,32 +71,32 @@ public static class UIRegistry
             return list;
         }
 
-        if (register.ContainsKey(scene))
+        if (register.ContainsKey(ui))
         {
-            return new List<GameObject> { scene };
+            return new List<GameObject> { ui };
         }
         else
         {
-            throw new System.Exception($"The '{scene}' scene does not exist in the register.");
+            throw new System.Exception($"The '{ui}' ui does not exist in the register.");
         }
     }
 
-    public static void Activate(GameObject scene)
+    public static void Activate(GameObject ui)
     {
-        if (register.ContainsKey(scene))
+        if (register.ContainsKey(ui))
         {
-            if (register[scene].active == false)
+            if (register[ui].active == false)
             {
-                List<GameObject> activeScenes = IsActive(checkall: true);
-                if (activeScenes.Count > 0) {
-                    foreach (GameObject key in activeScenes)
+                List<GameObject> activeUI = IsActive(checkall: true);
+                if (activeUI.Count > 0) {
+                    foreach (GameObject key in activeUI)
                     {
-                        if (IsRelated(scene, key))
+                        if (IsRelated(ui, key))
                         {
                             Deactivate(key);
-                            scene.SetActive(true);
-                            register[scene].active = true;
-                            if (register[scene].stopMovement)
+                            ui.SetActive(true);
+                            register[ui].active = true;
+                            if (register[ui].stopMovement)
                             {
                                 Time.timeScale = 0;
                             }
@@ -105,9 +105,9 @@ public static class UIRegistry
                 }
                 else
                 {
-                    scene.SetActive(true);
-                    register[scene].active = true;
-                    if (register[scene].stopMovement)
+                    ui.SetActive(true);
+                    register[ui].active = true;
+                    if (register[ui].stopMovement)
                     {
                         Time.timeScale = 0;
                     }
@@ -115,37 +115,37 @@ public static class UIRegistry
             }
             else
             {
-                Deactivate(scene);
+                Deactivate(ui);
             }
         }
         else
         {
-            throw new System.Exception($"The '{scene}' scene does not exist in the register.");
+            throw new System.Exception($"The '{ui}' ui does not exist in the register.");
         }
     }
 
-    public static void Deactivate(GameObject scene)
+    public static void Deactivate(GameObject ui)
     {
-        if (register.ContainsKey(scene))
+        if (register.ContainsKey(ui))
         {
-            if (register[scene].active == true)
+            if (register[ui].active == true)
             {
-                previous = scene;
-                scene.SetActive(false);
-                register[scene].active = false;
-                if (register[scene].stopMovement)
+                previous = ui;
+                ui.SetActive(false);
+                register[ui].active = false;
+                if (register[ui].stopMovement)
                 {
                     Time.timeScale = 1;
                 }
             }
             else
             {
-                throw new System.Exception($"The '{scene}' scene is already inactive.");
+                throw new System.Exception($"The '{ui}' ui is already inactive.");
             }
         }
         else
         {
-            throw new System.Exception($"The '{scene}' scene does not exist in the register.");
+            throw new System.Exception($"The '{ui}' ui does not exist in the register.");
         }
     }
 
@@ -172,15 +172,15 @@ public static class UIRegistry
 
     public static void Clear()
     {
-        foreach (GameObject activeScene in IsActive(checkall: true))
+        foreach (GameObject activeUI in IsActive(checkall: true))
         {
             try
             {
-                activeScene.SetActive(false);
+                activeUI.SetActive(false);
             }
             catch (System.Exception exception)
             {
-                Debug.LogWarning($"Failed to deactivate UI {activeScene} for the following reason: {exception.Message}");
+                Debug.LogWarning($"Failed to deactivate UI {activeUI} for the following reason: {exception.Message}");
             }
         }
         register.Clear();

@@ -2620,11 +2620,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2537932486970613905, guid: e3ce05c766d2c51488cf277a224f2b6d, type: 3}
---- !u!1 &1432892241 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6278063667827163000, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-  m_PrefabInstance: {fileID: 1499626596}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1464688584
 GameObject:
   m_ObjectHideFlags: 0
@@ -2944,37 +2939,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2169520749697258962, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.9997287
-      objectReference: {fileID: 0}
-    - target: {fileID: 2169520749697258962, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.023296358
-      objectReference: {fileID: 0}
-    - target: {fileID: 2169520749697258962, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.00000040085993
-      objectReference: {fileID: 0}
-    - target: {fileID: 2169520749697258962, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.00000011713316
-      objectReference: {fileID: 0}
     - target: {fileID: 4908587511931491497, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_Name
       value: GLOBAL CONTROLLERS
       objectReference: {fileID: 0}
-    - target: {fileID: 7655247918267547056, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: debugMenuElement
-      value: 
-      objectReference: {fileID: 1432892241}
-    - target: {fileID: 8196103983407280626, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: scenes.Array.size
-      value: 0
+    - target: {fileID: 6350689386075549254, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9994714
       objectReference: {fileID: 0}
-    - target: {fileID: 8196103983407280626, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: scenes.Array.data[0]
-      value: Test Scene
+    - target: {fileID: 6350689386075549254, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.032511465
+      objectReference: {fileID: 0}
+    - target: {fileID: 6350689386075549254, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.0000007366854
+      objectReference: {fileID: 0}
+    - target: {fileID: 6350689386075549254, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.00000033339532
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
