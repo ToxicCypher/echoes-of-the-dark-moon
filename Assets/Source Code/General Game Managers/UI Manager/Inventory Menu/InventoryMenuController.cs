@@ -71,7 +71,7 @@ public class InventoryMenuController : MonoBehaviour
         /* Decomission UI Steps Here. */
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
-        GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
+        GlobalObjectController.GameManager.SetGameState(GameState.Default);
     }
 
     private void PopulateInventory()

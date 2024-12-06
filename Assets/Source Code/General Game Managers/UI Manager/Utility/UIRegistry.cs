@@ -98,7 +98,7 @@ public static class UIRegistry
                             register[ui].active = true;
                             if (register[ui].stopMovement)
                             {
-                                Time.timeScale = 0;
+                               TimeUtils.SetTimeScale(0);
                             }
                         }
                     }
@@ -109,7 +109,7 @@ public static class UIRegistry
                     register[ui].active = true;
                     if (register[ui].stopMovement)
                     {
-                        Time.timeScale = 0;
+                        TimeUtils.SetTimeScale(0);
                     }
                 }
             }
@@ -135,7 +135,7 @@ public static class UIRegistry
                 register[ui].active = false;
                 if (register[ui].stopMovement)
                 {
-                    Time.timeScale = 1;
+                    TimeUtils.SetTimeScale(1);
                 }
             }
             else

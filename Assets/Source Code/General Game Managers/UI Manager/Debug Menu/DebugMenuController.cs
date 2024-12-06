@@ -61,8 +61,8 @@ public class DebugMenuController : MonoBehaviour
 
     public void OnCommit()
     {
-        GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-        Time.timeScale = 1;
+        GlobalObjectController.GameManager.SetGameState(GameState.Default);
+        TimeUtils.SetTimeScale(1);
         UIRegistry.Deactivate(gameObject);
         SceneManager.LoadScene(loadSceneDropdown.options[loadSceneDropdown.value].text);
     }

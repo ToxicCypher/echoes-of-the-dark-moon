@@ -1,8 +1,8 @@
 public enum GameState
 {
-    DEFAULT,
-    PAUSED,
-    VIEWING_INVENTORY,
-    CUTSCENE,
-    GAMEOVER
+    Default,
+    Paused,
+    ViewingInventory,
+    Cutscene,
+    GameOver
 }

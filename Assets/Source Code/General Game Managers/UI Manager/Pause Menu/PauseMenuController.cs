@@ -14,11 +14,12 @@ public class PauseMenuController : MonoBehaviour
     private void OnEnable()
     {
         /* Enable UI Controls */
-        if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
-        {
-            StartCoroutine(SceneTransitions.SimpleFade(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
-            GlobalObjectController.UIManager.scapeScene.SetActive(true);
-        }
+        //if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.hud)
+        //{
+        //    StartCoroutine(SceneTransitions.SimpleFade(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
+        //    GlobalObjectController.UIManager.scapeScene.SetActive(true);
+        //}
+        GlobalObjectController.UIManager.scapeScene.SetActive(true);
 
         /* Handle initial focus. (Set dynamically between UI scenes) */
         EventSystemUtils.SetFirstFocus(gameObject);
@@ -42,14 +43,18 @@ public class PauseMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-            {
-                GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-                GlobalObjectController.UIManager.scapeScene.SetActive(false);
-                EventSystem.current.sendNavigationEvents = true;
-                UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-            }
-            ));
+            //StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            //{
+            //    GlobalObjectController.GameManager.SetGameState(GameState.Default);
+            //    GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            //    EventSystem.current.sendNavigationEvents = true;
+            //    UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            //}
+            //));
+            GlobalObjectController.GameManager.SetGameState(GameState.Default);
+            GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            EventSystem.current.sendNavigationEvents = true;
+            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
         }
         else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
         {
@@ -57,14 +62,18 @@ public class PauseMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-            {
-                GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-                GlobalObjectController.UIManager.scapeScene.SetActive(false);
-                EventSystem.current.sendNavigationEvents = true;
-                UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-            }
-            ));
+            //StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+            //{
+            //    GlobalObjectController.GameManager.SetGameState(GameState.Default);
+            //    GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            //    EventSystem.current.sendNavigationEvents = true;
+            //    UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            //}
+            //));
+            GlobalObjectController.GameManager.SetGameState(GameState.Default);
+            GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            EventSystem.current.sendNavigationEvents = true;
+            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
         }
 
         /* Frame over frame tracking of current EventSystem focus. */
@@ -90,14 +99,18 @@ public class PauseMenuController : MonoBehaviour
         AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
         AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
         AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
-        {
-            GlobalObjectController.GameManager.SetGameState(GameState.DEFAULT);
-            GlobalObjectController.UIManager.scapeScene.SetActive(false);
-            EventSystem.current.sendNavigationEvents = true;
-            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-        }
-        ));
+        //StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.menuTransitionDuration, () =>
+        //{
+        //    GlobalObjectController.GameManager.SetGameState(GameState.Default);
+        //    GlobalObjectController.UIManager.scapeScene.SetActive(false);
+        //    EventSystem.current.sendNavigationEvents = true;
+        //    UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+        //}
+        //));
+        GlobalObjectController.GameManager.SetGameState(GameState.Default);
+        GlobalObjectController.UIManager.scapeScene.SetActive(false);
+        EventSystem.current.sendNavigationEvents = true;
+        UIRegistry.Activate(GlobalObjectController.UIManager.hud);
     }
 
     public void OnSettings()

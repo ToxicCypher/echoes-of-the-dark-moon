@@ -1,5 +1,3 @@
-/* Michael: Never Load Scene 0. */
-
 using System;
 using UnityEngine;
 
@@ -29,19 +27,19 @@ public class GameManager : MonoBehaviour
 
         switch (current)
         {
-            case GameState.DEFAULT:
+            case GameState.Default:
                 onDefault?.Invoke();
                 break;
-            case GameState.VIEWING_INVENTORY:
+            case GameState.ViewingInventory:
                 onViewingInventory?.Invoke();
                 break;
-            case GameState.PAUSED:
+            case GameState.Paused:
                 onPause?.Invoke();
                 break;
-            case GameState.CUTSCENE:
+            case GameState.Cutscene:
                 onCutScene?.Invoke();
                 break;
-            case GameState.GAMEOVER:
+            case GameState.GameOver:
                 onGameOver?.Invoke();
                 break;
             default:

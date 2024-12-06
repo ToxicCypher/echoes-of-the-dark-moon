@@ -18,6 +18,9 @@ namespace VDM
         public float ambienceVolume { get; set; }
         public float screenBrightness { get; set; }
         public Vector2Int resolution { get; set; }
+        public int inGameTimeSeconds { get; set; }
+        public int inGameDays { get; set; }
+
 
         /* Overloaded Constructor. */
         public DataEntity(
@@ -27,7 +30,9 @@ namespace VDM
             float musicVolume,
             float ambienceVolume,
             float screenBrightness,
-            Vector2Int resolution
+            Vector2Int resolution,
+            int inGameTimeSeconds,
+            int inGameDays
             )
         {
             this.checkpoints = checkpoints;
@@ -37,6 +42,8 @@ namespace VDM
             this.ambienceVolume = ambienceVolume;
             this.screenBrightness = screenBrightness;
             this.resolution = resolution;
+            this.inGameTimeSeconds = inGameTimeSeconds;
+            this.inGameDays = inGameDays;
         }
 
         /* Empty Constructor. */
@@ -48,6 +55,8 @@ namespace VDM
             this.ambienceVolume = 1;
             this.screenBrightness = 1;
             this.resolution = new Vector2Int(1920, 1080);
+            this.inGameTimeSeconds = 28800;
+            this.inGameDays = 1;
         }
     }
 };

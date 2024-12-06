@@ -40,8 +40,8 @@ public class StateManagerCore : MonoBehaviour
     void Update()
     {
         /* Refuse Update When GameState is not Correct. */
-        if (GlobalObjectController.GameManager.GetGameState() == GameState.PAUSED) { return; }
-        if (GlobalObjectController.GameManager.GetGameState() == GameState.VIEWING_INVENTORY) { return; }
+        if (GlobalObjectController.GameManager.GetGameState() == GameState.Paused) { return; }
+        if (GlobalObjectController.GameManager.GetGameState() == GameState.ViewingInventory) { return; }
         StateHistory.currentState.UpdateState(this);
     }
 

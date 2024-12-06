@@ -32,12 +32,6 @@ public static class AnimationManager
         }
     }
 
-    public static IEnumerator GenericTimer(float duration, System.Action<bool> callback)
-    {
-        yield return new WaitForSeconds(duration);
-        callback(true);
-    }
-
     public static IEnumerator AnimationClipTimer(AnimationClip clip, bool delay, System.Action<bool> callback)
     {
         if (delay == true)

@@ -17,6 +17,7 @@ public class GlobalObjectController : MonoBehaviour
     [SerializeField] private GraphicsManager GraphicsManagerRef;
     [SerializeField] private AudioManager AudioManagerRef;
     [SerializeField] private InputManager InputManagerRef;
+    [SerializeField] private ChronicleManager ChronicleManagerRef;
     [SerializeField] private Camera CameraRef;
 
     [Header("Prefabs")]
@@ -33,6 +34,7 @@ public class GlobalObjectController : MonoBehaviour
     public static AudioManager AudioManager;
     public static StateManagerCore Player;
     public static InputManager InputManager;
+    public static ChronicleManager ChronicleManager;
     public static Camera Camera;
 
     void Awake()
@@ -83,6 +85,7 @@ public class GlobalObjectController : MonoBehaviour
         GraphicsManager = GraphicsManagerRef;
         AudioManager = AudioManagerRef;
         InputManager = InputManagerRef;
+        ChronicleManager = ChronicleManagerRef;
 
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);
