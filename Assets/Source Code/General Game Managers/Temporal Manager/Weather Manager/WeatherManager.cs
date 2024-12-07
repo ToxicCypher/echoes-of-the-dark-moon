@@ -8,6 +8,11 @@ public class WeatherManager : MonoBehaviour
     // try using scriptable object for a WeatherPacket object which contains all information and functions,
     // to manage a weather condition.
     // Spawn / delete a particle system, retain condition chance, chance to get the condition, prefabs, fog manip values, etc.
+    // Current weather should be stored in save data so if exit game and come back, the weather is the same.
+    
+    // Here i would serialize each WeatherPacket.
+    // Here i would be randomly selecting a weather type when updating weather.
+    // get chance weight from each SO and randomly select the weather.                                                                                                                                       
 
     private void Awake()
     {
@@ -15,12 +20,12 @@ public class WeatherManager : MonoBehaviour
         GlobalObjectController.TemporalManager.ClockManager.onHourChanged += UpdateWeather;
     }
 
-    public void UpdateWeather(int day)
+    private void UpdateWeather(int day)
     {
         //deal with WeatherPacket Scriptable Object here.
     }
 
-    public IEnumerator UpdateEnvironmentFogStartDistance(float target, float duration)
+    private IEnumerator UpdateEnvironmentFogStartDistance(float target, float duration)
     {
         float current = RenderSettings.fogStartDistance;
         float elapsed = 0;
@@ -33,7 +38,7 @@ public class WeatherManager : MonoBehaviour
         RenderSettings.fogStartDistance = target;
     }
 
-    public IEnumerator UpdateEnvironmentFogEndDistance(float target, float duration)
+    private IEnumerator UpdateEnvironmentFogEndDistance(float target, float duration)
     {
         float current = RenderSettings.fogEndDistance;
         float elapsed = 0;
