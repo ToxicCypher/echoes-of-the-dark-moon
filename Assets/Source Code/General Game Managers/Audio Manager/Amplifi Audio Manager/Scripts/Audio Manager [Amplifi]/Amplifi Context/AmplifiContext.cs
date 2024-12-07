@@ -186,18 +186,7 @@ namespace Amplifi
 
         public float GetSpacialBlend()
         {
-            if (type == AmplifiContextType.Music)
-            {
-                return 0.0f;
-            }
-            else if (type == AmplifiContextType.Ambience)
-            {
-                return 1.0f;
-            }
-            else
-            {
-                return spacialBlend;
-            }
+            return spacialBlend;
         }
 
         public float GetReverbZoneMix()
