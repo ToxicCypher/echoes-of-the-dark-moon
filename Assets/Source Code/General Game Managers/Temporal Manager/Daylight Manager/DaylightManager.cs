@@ -30,12 +30,6 @@ public class DaylightManager : MonoBehaviour
         GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight;
     }
 
-    private void Start()
-    {
-        /* Initially Set Daylight on Load. */
-        UpdateDaylight(GlobalObjectController.TemporalManager.ClockManager.GetTimeOfDay(), immediate: true);
-    }
-
     private void UpdateDaylight(TimeOfDay tod, bool immediate = false)
     {
         /* Kill Active Coroutines. */
@@ -78,10 +72,13 @@ public class DaylightManager : MonoBehaviour
                 throw new System.Exception($"Provided TimeOfDay is not supported.");
         }
 
+        /* Pick Color. */
+        Color target = selected[Random.Range(0, selected.Count - 1)];
+
         /* Perform Transitions. */
-        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(target, immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(target, immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(target * 0.5f, immediate ? 0.0f : duration)));
     }
 
     private IEnumerator UpdateCameraBackgroundColor(Color target, float duration)

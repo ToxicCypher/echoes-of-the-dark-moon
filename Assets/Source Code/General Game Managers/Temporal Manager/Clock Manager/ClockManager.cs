@@ -9,6 +9,7 @@ using VDM;
     - The Hour changes.
     - The Day changes.
     - Minutes changes.
+    - Emit Standard Time.
 */
 
 public class ClockManager : MonoBehaviour
@@ -21,6 +22,7 @@ public class ClockManager : MonoBehaviour
     public Action<int> onDayChanged;
     public Action<int> onHourChanged;
     public Action<int> onMinutesChanged;
+    public Action<string> onStandardTimeUpdate;
     public Action<TimeOfDay, bool> onTimeOfDayChanged;
 
     /* Coroutines */
@@ -52,14 +54,16 @@ public class ClockManager : MonoBehaviour
 
         /* Subscribe to Check for New Time of Day when Hour Passes. */
         onHourChanged += NewTimeOfDayCheck;
-
-        /* Fire off Initial Actions. */
-        onHourChanged?.Invoke(currentHour);
-        onMinutesChanged?.Invoke(currentMinutes);
     }
 
     private void Start()
     {
+        /* Fire off Initial Actions. */
+        onHourChanged?.Invoke(currentHour);
+        onMinutesChanged?.Invoke(currentMinutes);
+        onTimeOfDayChanged?.Invoke(currentTimeOfDay, true);
+
+        /* Start Clock. */
         cycle = StartCoroutine(Cycle());
     }
 
@@ -76,7 +80,12 @@ public class ClockManager : MonoBehaviour
             NewHourCheck();
             NewMinutesCheck();
 
+            /* Save In Game Time. */
             Vault.Data().inGameTimeOfDay = (int)currentInGameTime;
+
+            /* Emit Standard Time String. */
+            onStandardTimeUpdate?.Invoke(GetStandardTime());
+
             yield return null;
         }
     }
@@ -171,15 +180,9 @@ public class ClockManager : MonoBehaviour
         throw new Exception($"A valid Time Of Day was not detected for the hour {currentHour}.");
     }
 
-    public string GetMilitaryTime()
+    private string GetStandardTime()
     {
-        return $"{DetermineHourOfDay():D2}:{DetermineMinutesOfDay():D2}:{DetermineSecondsOfDay():D2}";
-    }
-
-    public string GetStandardTime()
-    {
-        string militaryTime = GetMilitaryTime();
-        if (DateTime.TryParseExact(militaryTime, "HH:mm:ss", null, System.Globalization.DateTimeStyles.None, out DateTime dateTime))
+        if (DateTime.TryParseExact($"{DetermineHourOfDay():D2}:{DetermineMinutesOfDay():D2}:{DetermineSecondsOfDay():D2}", "HH:mm:ss", null, System.Globalization.DateTimeStyles.None, out DateTime dateTime))
         {
             return dateTime.ToString("hh:mm:ss tt");
         }
@@ -187,15 +190,5 @@ public class ClockManager : MonoBehaviour
         {
             throw new ArgumentException("Invalid time format. Please use HH:mm:ss.");
         }
-    }
-
-    public string GetDay()
-    {
-        return $"{Vault.Data().inGameDays:D3}";
-    }
-
-    public TimeOfDay GetTimeOfDay()
-    {
-        return currentTimeOfDay;
     }
 }

@@ -396,6 +396,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 44925838}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &127857054 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 34a97fe55344ccf4d998c90fbff077dd, type: 3}
+  m_PrefabInstance: {fileID: 1560117983}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &141059010
 GameObject:
   m_ObjectHideFlags: 0
@@ -2899,314 +2904,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duration
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[0].b
-      value: 0.23529412
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[0].g
-      value: 0.26013422
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[0].r
-      value: 0.2627451
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[1].b
-      value: 0.18035777
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[1].g
-      value: 0.19557671
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[1].r
-      value: 0.1981132
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[2].b
-      value: 0.21649164
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[2].g
-      value: 0.28761274
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: dawnColors.Array.data[2].r
-      value: 0.3301887
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[0].b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[0].g
-      value: 0.24754187
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[0].r
-      value: 0.764151
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[1].b
-      value: 0.13585795
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[1].g
-      value: 0.21252818
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[1].r
-      value: 0.6698113
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[2].b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[2].g
-      value: 0.35538143
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[2].r
-      value: 0.745283
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[3].b
-      value: 0.21004558
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[3].g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.data[3].r
-      value: 0.74509805
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[0].b
-      value: 0.11320752
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[0].g
-      value: 0.092381604
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[0].r
-      value: 0.092381604
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[1].b
-      value: 0.103773594
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[1].g
-      value: 0.05825027
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[1].r
-      value: 0.06836657
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[2].b
-      value: 0.0754717
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[2].g
-      value: 0.023851903
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[2].r
-      value: 0.035322975
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[3].b
-      value: 0.047169805
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[3].g
-      value: 0.03371306
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: nightColors.Array.data[3].r
-      value: 0.033152364
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[0].b
-      value: 0.40205592
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[0].g
-      value: 0.475959
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[0].r
-      value: 0.6132076
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[1].b
-      value: 0.26432893
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[1].g
-      value: 0.31553227
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[1].r
-      value: 0.41509432
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[2].b
-      value: 0.14035244
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[2].g
-      value: 0.18637422
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: eveningColors.Array.data[2].r
-      value: 0.3584906
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[0].b
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[0].g
-      value: 0.4504717
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[0].r
-      value: 0.45237663
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].b
-      value: 0.4811321
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].g
-      value: 0.43604165
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].r
-      value: 0.39262193
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].b
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].g
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].r
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].b
-      value: 0.6981132
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].g
-      value: 0.6981132
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].r
-      value: 0.6981132
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].b
-      value: 0.5377358
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].g
-      value: 0.5377358
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].r
-      value: 0.5377358
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[5].b
-      value: 0.4411578
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[5].g
-      value: 0.509434
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[5].r
-      value: 0.41091138
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[0].b
-      value: 0.5754717
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[0].g
-      value: 0.54018337
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[0].r
-      value: 0.54018337
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[1].b
-      value: 0.4811321
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[1].g
-      value: 0.40623888
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[1].r
-      value: 0.40623888
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[2].b
-      value: 0.3773585
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[2].g
-      value: 0.30437878
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[2].r
-      value: 0.30437878
-      objectReference: {fileID: 0}
-    - target: {fileID: 1370699461696691014, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: inGameClockTimeScale
-      value: 960
-      objectReference: {fileID: 0}
     - target: {fileID: 1731341883727244092, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -3504,8 +3201,16 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1729999749}
     m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 34a97fe55344ccf4d998c90fbff077dd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.70515263
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34a97fe55344ccf4d998c90fbff077dd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.70515263
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 34a97fe55344ccf4d998c90fbff077dd, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.932317
@@ -4150,6 +3855,7 @@ Transform:
   - {fileID: 1055037820}
   - {fileID: 2015930799}
   - {fileID: 2105571114}
+  - {fileID: 127857054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1741123924 stripped
@@ -5274,4 +4980,3 @@ SceneRoots:
   - {fileID: 1499626596}
   - {fileID: 1729999749}
   - {fileID: 1098893945}
-  - {fileID: 1560117983}
