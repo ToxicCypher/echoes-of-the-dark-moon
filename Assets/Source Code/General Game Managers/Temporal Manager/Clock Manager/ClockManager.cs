@@ -3,15 +3,12 @@ using System.Collections;
 using UnityEngine;
 using VDM;
 
-/*
-    Manages the in-game clock and fires off events when the following generalized events occur.
-    - Time Of Day changes.
-    - The Hour changes.
-    - The Day changes.
-    - Minutes changes.
-    - Emit Standard Time.
-*/
-
+/// <summary>
+/// Manages the in-game clock and triggers events for changes in time.
+/// The class supports time tracking, such as hours, minutes, and days, 
+/// and emits events for significant changes like the hour, day, time of day, 
+/// and a formatted standard time.
+/// </summary>
 public class ClockManager : MonoBehaviour
 {
     [Header("Clock Manager Configuration")]

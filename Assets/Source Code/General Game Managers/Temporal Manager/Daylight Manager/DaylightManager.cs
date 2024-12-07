@@ -2,6 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Manages ambient lighting transitions based on the current time of day.
+/// Updates environmental properties such as camera background color, 
+/// ambient lighting, and fog color, ensuring smooth transitions between 
+/// predefined color sets for Dawn, Morning, Afternoon, Evening, Dusk, and Night.
+/// </summary>
 public class DaylightManager : MonoBehaviour
 {
     [Header("Daylight Colors")]
