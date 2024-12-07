@@ -43,7 +43,10 @@ public class DaylightManager : MonoBehaviour
         {
             foreach (Coroutine coroutine in coroutines)
             {
-                StopCoroutine(coroutine);
+                if (coroutine != null)
+                {
+                    StopCoroutine(coroutine);
+                }
             }
             coroutines.Clear();
         }
@@ -76,9 +79,9 @@ public class DaylightManager : MonoBehaviour
         }
 
         /* Perform Transitions. */
-        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(selected[Random.Range(0, selected.Count - 1)], duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(selected[Random.Range(0, selected.Count - 1)], duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(selected[Random.Range(0, selected.Count - 1)], duration)));
+        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
     }
 
     public IEnumerator UpdateCameraBackgroundColor(Color target, float duration)
