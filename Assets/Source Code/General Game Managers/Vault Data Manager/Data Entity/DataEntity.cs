@@ -18,7 +18,7 @@ namespace VDM
         public float ambienceVolume { get; set; }
         public float screenBrightness { get; set; }
         public Vector2Int resolution { get; set; }
-        public int inGameTimeSeconds { get; set; }
+        public int inGameTimeOfDay { get; set; }
         public int inGameDays { get; set; }
 
 
@@ -31,7 +31,7 @@ namespace VDM
             float ambienceVolume,
             float screenBrightness,
             Vector2Int resolution,
-            int inGameTimeSeconds,
+            int inGameTimeOfDay,
             int inGameDays
             )
         {
@@ -42,7 +42,7 @@ namespace VDM
             this.ambienceVolume = ambienceVolume;
             this.screenBrightness = screenBrightness;
             this.resolution = resolution;
-            this.inGameTimeSeconds = inGameTimeSeconds;
+            this.inGameTimeOfDay = inGameTimeOfDay;
             this.inGameDays = inGameDays;
         }
 
@@ -55,7 +55,7 @@ namespace VDM
             this.ambienceVolume = 1;
             this.screenBrightness = 1;
             this.resolution = new Vector2Int(1920, 1080);
-            this.inGameTimeSeconds = 28800;
+            this.inGameTimeOfDay = 28800;
             this.inGameDays = 1;
         }
     }

@@ -3,17 +3,25 @@ using System.Collections;
 using UnityEngine;
 using VDM;
 
+/*
+    Manages the in-game clock and fires off events when the following generalized events occur.
+    - Time Of Day changes.
+    - The Hour changes.
+    - The Day changes.
+    - Minutes changes.
+*/
+
 public class ClockManager : MonoBehaviour
 {
     [Header("Clock Manager Configuration")]
-    [Range(0, 192)]
+    [Range(0, 960)]
     [SerializeField] private int inGameClockTimeScale;
 
     /* Delegates */
     public Action<int> onDayChanged;
     public Action<int> onHourChanged;
     public Action<int> onMinutesChanged;
-    public Action<TimeOfDay> onTimeOfDayChanged;
+    public Action<TimeOfDay, bool> onTimeOfDayChanged;
 
     /* Coroutines */
     private Coroutine cycle;
@@ -33,14 +41,14 @@ public class ClockManager : MonoBehaviour
     private void Awake()
     {
         /* Initialize Entry Time Variables. */
-        initialTimeOffset = Vault.Data().inGameTimeSeconds;
+        initialTimeOffset = Vault.Data().inGameTimeOfDay;
         initialTime = Time.time;
 
         /* Initialize Current Intervals. */
         currentInGameTime = initialTimeOffset;
-        currentHour = GetHourOfDay();
-        currentMinutes = GetMinutesOfDay();
-        currentTimeOfDay = GetTimeOfDay();
+        currentHour = DetermineHourOfDay();
+        currentMinutes = DetermineMinutesOfDay();
+        currentTimeOfDay = DetermineTimeOfDay();
 
         /* Subscribe to Check for New Time of Day when Hour Passes. */
         onHourChanged += NewTimeOfDayCheck;
@@ -68,7 +76,7 @@ public class ClockManager : MonoBehaviour
             NewHourCheck();
             NewMinutesCheck();
 
-            Vault.Data().inGameTimeSeconds = (int)currentInGameTime;
+            Vault.Data().inGameTimeOfDay = (int)currentInGameTime;
             yield return null;
         }
     }
@@ -87,7 +95,7 @@ public class ClockManager : MonoBehaviour
 
     private void NewHourCheck()
     {
-        int next = GetHourOfDay();
+        int next = DetermineHourOfDay();
         if (currentHour != next)
         {
             currentHour = next;
@@ -97,7 +105,7 @@ public class ClockManager : MonoBehaviour
 
     private void NewMinutesCheck()
     {
-        int next = GetMinutesOfDay();
+        int next = DetermineMinutesOfDay();
         if (currentMinutes != next)
         {
             currentMinutes = next;
@@ -107,31 +115,31 @@ public class ClockManager : MonoBehaviour
 
     private void NewTimeOfDayCheck(int hour)
     {
-        TimeOfDay next = GetTimeOfDay();
+        TimeOfDay next = DetermineTimeOfDay();
         if (currentTimeOfDay != next)
         {
             currentTimeOfDay = next;
-            onTimeOfDayChanged?.Invoke(currentTimeOfDay);
+            onTimeOfDayChanged?.Invoke(currentTimeOfDay, false);
         }
     }
 
-    private int GetHourOfDay()
+    private int DetermineHourOfDay()
     {
         return Mathf.FloorToInt(currentInGameTime / 3600f);
     }
 
-    private int GetMinutesOfDay()
+    private int DetermineMinutesOfDay()
     {
         return Mathf.FloorToInt((currentInGameTime % 3600f) / 60f);
     }
 
-    private int GetSecondsOfDay()
+    private int DetermineSecondsOfDay()
     {
         return Mathf.FloorToInt(currentInGameTime % 60f);
     }
 
-    private TimeOfDay GetTimeOfDay() {
-        int currentHour = GetHourOfDay();
+    private TimeOfDay DetermineTimeOfDay() {
+        int currentHour = DetermineHourOfDay();
         if (currentHour < 5)
         {
             return TimeOfDay.Night;
@@ -165,7 +173,7 @@ public class ClockManager : MonoBehaviour
 
     public string GetMilitaryTime()
     {
-        return $"{GetHourOfDay():D2}:{GetMinutesOfDay():D2}:{GetSecondsOfDay():D2}";
+        return $"{DetermineHourOfDay():D2}:{DetermineMinutesOfDay():D2}:{DetermineSecondsOfDay():D2}";
     }
 
     public string GetStandardTime()
@@ -184,5 +192,10 @@ public class ClockManager : MonoBehaviour
     public string GetDay()
     {
         return $"{Vault.Data().inGameDays:D3}";
+    }
+
+    public TimeOfDay GetTimeOfDay()
+    {
+        return currentTimeOfDay;
     }
 }
