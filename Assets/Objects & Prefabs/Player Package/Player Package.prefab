@@ -1216,7 +1216,7 @@ MonoBehaviour:
   GraphicsManagerRef: {fileID: 1426463517014952898}
   AudioManagerRef: {fileID: 5500262919951765556}
   InputManagerRef: {fileID: 5653104238625126283}
-  ChronicleManagerRef: {fileID: 0}
+  TemporalManagerRef: {fileID: 6974061047705420915}
   CameraRef: {fileID: 6662051254786896622}
   PlayerRef: {fileID: 8483011136767908098, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
 --- !u!1 &4998712677887703245
@@ -1379,7 +1379,7 @@ GameObject:
   - component: {fileID: 2492302238111347719}
   - component: {fileID: 6974061047705420915}
   m_Layer: 0
-  m_Name: Chronicle Manager
+  m_Name: Temporal Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1413,8 +1413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf1fc358c79f89643b3fb7484a05ecdb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ClockManagerRef: {fileID: 0}
-  inGameClockTimeScale: 0
+  ClockManagerRef: {fileID: 1370699461696691014}
   ClockManager: {fileID: 0}
 --- !u!1 &5984319630221830151
 GameObject:
@@ -1557,6 +1556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa07ad14402b414fb1e2bfcce793792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  inGameClockTimeScale: 48
 --- !u!1 &8846179932150638684
 GameObject:
   m_ObjectHideFlags: 0
@@ -1663,6 +1663,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7016300971467815717, guid: 75b50d716826ce844ad8885fd2f85c3e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: de4ce3a5b447ff14db06f395b82a1cdf, type: 3}
+    - target: {fileID: 7016300971467815717, guid: 75b50d716826ce844ad8885fd2f85c3e, type: 3}
+      propertyPath: m_Color.a
+      value: 0.015686275
+      objectReference: {fileID: 0}
     - target: {fileID: 9028971060388547211, guid: 75b50d716826ce844ad8885fd2f85c3e, type: 3}
       propertyPath: m_Name
       value: UI Scape
@@ -1676,8 +1684,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 75b50d716826ce844ad8885fd2f85c3e, type: 3}
---- !u!4 &1215494283187446396 stripped
-Transform:
+--- !u!224 &1215494283187446396 stripped
+RectTransform:
   m_CorrespondingSourceObject: {fileID: 435901654492164627, guid: 75b50d716826ce844ad8885fd2f85c3e, type: 3}
   m_PrefabInstance: {fileID: 1644640295270568047}
   m_PrefabAsset: {fileID: 0}

@@ -55,6 +55,7 @@ public class PauseMenuController : MonoBehaviour
             GlobalObjectController.UIManager.scapeScene.SetActive(false);
             EventSystem.current.sendNavigationEvents = true;
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            return;
         }
         else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
         {
@@ -74,6 +75,7 @@ public class PauseMenuController : MonoBehaviour
             GlobalObjectController.UIManager.scapeScene.SetActive(false);
             EventSystem.current.sendNavigationEvents = true;
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            return;
         }
 
         /* Frame over frame tracking of current EventSystem focus. */

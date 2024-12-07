@@ -1864,6 +1864,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 888781690}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &952401702 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+  m_PrefabInstance: {fileID: 1499626596}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf1fc358c79f89643b3fb7484a05ecdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1055037817
 GameObject:
   m_ObjectHideFlags: 0
@@ -2954,9 +2965,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2166060468335363825, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: TemporalManagerRef
+      value: 
+      objectReference: {fileID: 952401702}
+    - target: {fileID: 3403796016351311444, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4030687416452240161, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4908587511931491497, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_Name
       value: Player Package
+      objectReference: {fileID: 0}
+    - target: {fileID: 5744195582385121946, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Name
+      value: Temporal Manager
       objectReference: {fileID: 0}
     - target: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: ClockManagerRef
@@ -2965,6 +2992,42 @@ PrefabInstance:
     - target: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: inGameClockTimeScale
       value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409361206782283658, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7755118246794664676, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: de4ce3a5b447ff14db06f395b82a1cdf, type: 3}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Color.a
+      value: 0.015686275
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8614268080454134602, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_Material
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
