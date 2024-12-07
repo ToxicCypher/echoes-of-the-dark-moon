@@ -1,10 +1,16 @@
 using Amplifi;
+using TMPro;
 using UnityEngine;
 
 public class HUDController : MonoBehaviour
 {
+
+    [Header("HUD Components")]
+    [SerializeField] private TextMeshProUGUI timeOfDayText;
+    [SerializeField] private TextMeshProUGUI standardTimeText;
+
     private void OnEnable()
-    {   
+    {
         //if (UIRegistry.GetPreviousUIName() == GlobalObjectController.UIManager.pauseMenu)
         //{
         //    StartCoroutine(SceneTransitions.SimpleFade(gameObject, Color.black, new Color(0, 0, 0, 0), GlobalObjectController.UIManager.menuTransitionDuration, () => { }));
@@ -20,6 +26,7 @@ public class HUDController : MonoBehaviour
     {
         /* If not in HUD - Disregard Start/Select input. */
         if (UIRegistry.GetRegisterData(GlobalObjectController.UIManager.hud).active == false) { return; }
+
         if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
         {
             /* Can only "Pause" into menu. */
@@ -43,5 +50,13 @@ public class HUDController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
             UIRegistry.Activate(GlobalObjectController.UIManager.inventoryMenu);
         }
+
+        Draw();
+    }
+
+    private void Draw()
+    {
+        standardTimeText.text = GlobalObjectController.TemporalManager.ClockManager.GetStandardTime();
+        timeOfDayText.text = GlobalObjectController.TemporalManager.ClockManager.GetTimeOfDay().ToString();
     }
 }

@@ -84,7 +84,7 @@ public class DaylightManager : MonoBehaviour
         coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(selected[Random.Range(0, selected.Count - 1)], immediate ? 0.0f : duration)));
     }
 
-    public IEnumerator UpdateCameraBackgroundColor(Color target, float duration)
+    private IEnumerator UpdateCameraBackgroundColor(Color target, float duration)
     {
         GlobalObjectController.Camera.clearFlags = CameraClearFlags.Color;
         Color current = GlobalObjectController.Camera.backgroundColor;
@@ -98,7 +98,7 @@ public class DaylightManager : MonoBehaviour
         GlobalObjectController.Camera.backgroundColor = target;
     }
 
-    public IEnumerator UpdateEnvironmentLighting(Color target, float duration)
+    private IEnumerator UpdateEnvironmentLighting(Color target, float duration)
     {
         Color current = RenderSettings.ambientLight;
         float elapsed = 0;
@@ -111,7 +111,7 @@ public class DaylightManager : MonoBehaviour
         RenderSettings.ambientLight = target;
     }
 
-    public IEnumerator UpdateEnvironmentFogColor(Color target, float duration)
+    private IEnumerator UpdateEnvironmentFogColor(Color target, float duration)
     {
 
         Color current = RenderSettings.fogColor;

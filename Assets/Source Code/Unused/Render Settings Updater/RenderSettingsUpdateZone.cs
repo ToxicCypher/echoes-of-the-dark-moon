@@ -61,11 +61,11 @@ public class RenderSettingsUpdateZone : MonoBehaviour
             }
             coroutines.Clear();
         }
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateCameraBackgroundColor(targetBackgroundColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentLighting(targetAmbientColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentFogColor(targetFogColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogStartDistance(targetFogStart, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogEndDistance(targetFogEnd, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateCameraBackgroundColor(targetBackgroundColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentLighting(targetAmbientColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentFogColor(targetFogColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogStartDistance(targetFogStart, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogEndDistance(targetFogEnd, 1.0f)));
     }
 
     public void RevertRenderSettings()
@@ -78,10 +78,10 @@ public class RenderSettingsUpdateZone : MonoBehaviour
             }
             coroutines.Clear();
         }
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateCameraBackgroundColor(initialBackgroundColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentLighting(initialAmbientColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentFogColor(initialFogColor, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogStartDistance(initialFogStart, 1.0f)));
-        coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogEndDistance(initialFogEnd, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateCameraBackgroundColor(initialBackgroundColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentLighting(initialAmbientColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.DaylightManager.UpdateEnvironmentFogColor(initialFogColor, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogStartDistance(initialFogStart, 1.0f)));
+        //coroutines.Add(StartCoroutine(GlobalObjectController.TemporalManager.WeatherManager.UpdateEnvironmentFogEndDistance(initialFogEnd, 1.0f)));
     }
 }
