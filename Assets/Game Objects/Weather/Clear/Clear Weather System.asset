@@ -10,10 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bbc8ca199226b848a7c93c00c289415, type: 3}
-  m_Name: Rain Weather Packet
+  m_Name: Clear Weather System
   m_EditorClassIdentifier: 
-  system: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
-  condition: 1
+  system: {fileID: 0}
+  condition: 0
   selectionProbability: 0
   retentionProbability: 0
-  follow: 1
+  fogIntensity: 0
+  height: 0
+  escalationDuration: 0
+  DescalationDuration: 0
+  follow: 0
+  recolor: 0

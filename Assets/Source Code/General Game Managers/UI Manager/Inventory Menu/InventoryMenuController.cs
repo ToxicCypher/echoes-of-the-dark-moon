@@ -85,7 +85,7 @@ public class InventoryMenuController : MonoBehaviour
                 Image image = obj.GetComponent<Image>();
                 if (image != null)
                 {
-                    image.sprite = item.GetIcon();
+                    image.sprite = item.icon;
                 }
             }
         }
