@@ -10,9 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bbc8ca199226b848a7c93c00c289415, type: 3}
-  m_Name: Rain
+  m_Name: Rain Weather Packet
   m_EditorClassIdentifier: 
-  particles: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
-  amplifiNode: {fileID: 3438623368846983999, guid: 7e202387b3158a64ab25e4ee8c1601ea, type: 3}
+  system: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
+  condition: 1
   selectionProbability: 0
   retentionProbability: 0
+  follow: 1

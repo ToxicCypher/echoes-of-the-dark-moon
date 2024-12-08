@@ -7,7 +7,6 @@ public class WeatherPacket : ScriptableObject
      - Particle System Prefab.
      - Weather Chance Weight.
      - Retention Chance Weight.
-     - Audio / Amplifi Node for Ambience.
      - WeatherCondition enum.
 
      Function
@@ -16,17 +15,24 @@ public class WeatherPacket : ScriptableObject
      */
 
     [Header("Weather Packet Components")]
-    [Tooltip("A Prefab containing the particle system.")]
-    [SerializeField] private GameObject particles;
-    [Tooltip("A Prefab containing the Ambient Amplifi node.")]
-    [SerializeField] private GameObject amplifiNode;
+    [Tooltip("A Prefab containing the particle system and other associated components.")]
+    [SerializeField] private GameObject system;
 
-    [Header("Weather Packet Behaviour")]
+    [Header("Weather Packet Metadata")]
+    [Tooltip("The WeatherCondition enum associated with this Weather Packet.")]
+    [SerializeField] private WeatherCondition condition;
+
+    [Header("Weather Packet Probability")]
     [Tooltip("The probability that this weather packet will be selected.")]
     [Range(0, 100)]
     [SerializeField] private float selectionProbability;
     [Tooltip("The probability that this weather packet will be retained after each cycle.")]
     [Range(0, 100)]
     [SerializeField] private float retentionProbability;
+
+    [Header("Weather Packet Behaviour")]
+    [Tooltip("Follow the X & Z coordinates of the player.")]
+    [SerializeField] private bool follow;
+
 
 }

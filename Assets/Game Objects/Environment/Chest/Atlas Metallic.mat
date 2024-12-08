@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Atlas Metallic
-  m_Shader: {fileID: 4800000, guid: 0d4144536c9946549be59e06a3422d66, type: 3}
+  m_Shader: {fileID: 4800000, guid: 349149f3259538b43b000a5f11f81c27, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,6 +25,10 @@ Material:
     m_TexEnvs:
     - _BumpMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cubemap:
+        m_Texture: {fileID: 8900000, guid: 31e8cb53841fd3846ba6aed9e04fb92c, type: 2}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -69,7 +73,7 @@ Material:
     - _GlossMapScale: 1
     - _Glossiness: 0.28797472
     - _GlossyReflections: 1
-    - _Metallic: 0
+    - _Metallic: 2
     - _Mode: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.02
