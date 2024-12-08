@@ -13,6 +13,11 @@ public class TemporalManager : MonoBehaviour
     [HideInInspector] public DaylightManager DaylightManager;
     [HideInInspector] public WeatherManager WeatherManager;
 
+    [Header("Clock Manager Configuration")]
+    [Range(0, 960)]
+    [SerializeField] private int currentGameClockTimeScale;
+    private int initialGameClockTimeScale;
+
     private void Awake()
     {
         ClockManager = ClockManagerRef;
@@ -20,8 +25,33 @@ public class TemporalManager : MonoBehaviour
         WeatherManager = WeatherManagerRef;
     }
 
+    private void Start()
+    {
+        initialGameClockTimeScale = currentGameClockTimeScale;
+    }
+
+    /* Clock Manager Functionality. */
+    public int GetGameClockTimeScale()
+    {
+        return currentGameClockTimeScale;
+    }
+
+    public void AlterClockTimeScale(bool pause = false, bool rebase = false, int custom = 0) {
+        if (pause)
+        {
+            currentGameClockTimeScale = 0;
+        }
+        else if (rebase)
+        {
+            currentGameClockTimeScale = initialGameClockTimeScale;
+        }
+        else if (custom > 0)
+        {
+            currentGameClockTimeScale = custom;
+        }
+    }
+
     /* 
-     * Add PauseClock function, ResumeClock function.
      * Access to Current Weather, Current TimeOfDay, etc. Just bubble up information that might be necessary here.
      */
 }

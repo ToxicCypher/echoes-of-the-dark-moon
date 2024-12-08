@@ -11,9 +11,6 @@ using VDM;
 /// </summary>
 public class ClockManager : MonoBehaviour
 {
-    [Header("Clock Manager Configuration")]
-    [Range(0, 960)]
-    [SerializeField] private int inGameClockTimeScale;
 
     /* Delegates */
     public Action<int> onDayChanged;
@@ -69,7 +66,7 @@ public class ClockManager : MonoBehaviour
         while (true)
         {
             /* Incrememnt In-Game Time. */
-            float elapsedTime = (Time.time - initialTime) * inGameClockTimeScale;
+            float elapsedTime = (Time.time - initialTime) * GlobalObjectController.TemporalManager.GetGameClockTimeScale();
             currentInGameTime = (elapsedTime + initialTimeOffset);
 
             /* Perform a Series of TOD Checks */
