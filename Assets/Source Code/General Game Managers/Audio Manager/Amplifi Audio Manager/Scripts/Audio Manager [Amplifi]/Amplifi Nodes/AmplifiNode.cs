@@ -50,7 +50,7 @@ namespace Amplifi
                 if (triggerAmbienceOnLoad == true) {
                     if (ambience != null)
                     {
-                        AmplifiEngine.Core.EnableAmbience(gameObject, ambience, ambienceContext);
+                        AmplifiEngine.Core.EnableAmbience(gameObject, duration, ambience, ambienceContext);
                         Destroy(this);
                     }
                 }
@@ -82,6 +82,8 @@ namespace Amplifi
                     }
                 }
             }
+
+            if (triggerAmbienceOnLoad) { return; }
             Debug.LogWarning($"{gameObject.name} does not contain a triggerable Collider component. If a triggerable collider is not provided, the Amplifi Node will not work correctly.");
         }
 
@@ -114,7 +116,7 @@ namespace Amplifi
                 else if (type == NodeType.Ambience)
                 {
                     if (ambience == null) { return; }
-                    AmplifiEngine.Core.EnableAmbience(gameObject, ambience, ambienceContext);
+                    AmplifiEngine.Core.EnableAmbience(gameObject, duration, ambience, ambienceContext);
                     col.enabled = false;
                 }
                 else if (type == NodeType.Snapshot)
@@ -238,7 +240,7 @@ namespace Amplifi
                 else if (type == NodeType.Ambience)
                 {
                     if (ambience == null) { return; }
-                    AmplifiEngine.Core.EnableAmbience(gameObject, ambience, ambienceContext);
+                    AmplifiEngine.Core.EnableAmbience(gameObject, duration, ambience, ambienceContext);
                     col2D.enabled = false;
                 }
                 else if (type == NodeType.Snapshot)

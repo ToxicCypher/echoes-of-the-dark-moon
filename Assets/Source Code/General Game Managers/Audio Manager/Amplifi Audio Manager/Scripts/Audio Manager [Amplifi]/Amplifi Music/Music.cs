@@ -203,14 +203,14 @@ namespace Amplifi
             audioSourceRegistry.Record(currentAudioSourceGuid, current);
 
             /* Turn down current AudioSource. */
-            float time = 0.0f;
+            float elapsed = 0.0f;
             float initialVolume = current.volume;
             while (current.volume > targetVolume)
             {
-                time += Time.unscaledDeltaTime;
-                current.volume = Mathf.Lerp(initialVolume, targetVolume, time / duration);
+                current.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDeltaTime(duration, ref elapsed));
                 yield return null;
             }
+            current.volume = targetVolume;
             coroutineRegistry.Remove(currentAudioSourceGuid);
         }
 
@@ -237,14 +237,14 @@ namespace Amplifi
             }
 
             /* Turn up next AudioSource. */
-            float time = 0.0f;
+            float elapsed = 0.0f;
             float initialVolume = next.volume;
             while (next.volume < targetVolume)
             {
-                time += Time.unscaledDeltaTime;
-                next.volume = Mathf.Lerp(initialVolume, targetVolume, time / duration);
+                next.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDeltaTime(duration, ref elapsed));
                 yield return null;
             }
+            next.volume = targetVolume;
             coroutineRegistry.Remove(nextAudioSourceGuid);
         }
 
@@ -262,14 +262,14 @@ namespace Amplifi
                 source.Play();
             }
 
-            float time = 0.0f;
+            float elapsed = 0.0f;
             float initialVolume = source.volume;
             while (source.volume != 0.0f) 
             {
-                time += Time.unscaledDeltaTime;
-                source.volume = Mathf.Lerp(initialVolume, 0.0f, time / 1.0f);
+                source.volume = Mathf.Lerp(initialVolume, 0.0f, TimeUtils.GetDeltaTime(1.0f, ref elapsed));
                 yield return null;
             }
+            source.volume = 0.0f;
             GameObject.Destroy(source);
         }
     }

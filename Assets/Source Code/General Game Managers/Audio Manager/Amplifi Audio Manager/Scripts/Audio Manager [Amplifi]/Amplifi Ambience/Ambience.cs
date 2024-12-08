@@ -25,7 +25,7 @@ namespace Amplifi
             this.coroutineRegistry = coroutineRegistry;
         }
 
-        public void EnableAmbience(AudioClip clip, GameObject node, AmplifiContext context = null)
+        public void EnableAmbience(AudioClip clip, float duration, GameObject node, AmplifiContext context = null)
         {
             Guid guid = Guid.NewGuid();
             AudioSource source = node.AddComponent<AudioSource>();
@@ -62,7 +62,7 @@ namespace Amplifi
                     source.time = source.clip.length / Mathf.Abs(source.pitch) * 0.5f;
                 }
             }
-            adjustAmbienceVolume = amplifi.StartCoroutine(AdjustAmbienceVolume(guid, source, config.initialAudioEscalation, targetVolume: context != null ? context.GetVolume() : 1.0f));
+            adjustAmbienceVolume = amplifi.StartCoroutine(AdjustAmbienceVolume(guid, source, duration, targetVolume: context != null ? context.GetVolume() : 1.0f));
         }
 
         private IEnumerator AdjustAmbienceVolume(Guid guid, AudioSource source, float duration, float targetVolume = 0.0f)
@@ -73,14 +73,14 @@ namespace Amplifi
             source.Play();
 
             /* Adjust volume of the Ambience AudioSource. */
-            float time = 0.0f;
+            float elapsed = 0.0f;
             float initialVolume = source.volume;
-            while (source.volume < targetVolume)
+            while (elapsed < duration)
             {
-                time += Time.unscaledDeltaTime;
-                source.volume = Mathf.Lerp(initialVolume, targetVolume, time / duration);
+                source.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDeltaTime(duration, ref elapsed));
                 yield return null;
             }
+            source.volume = targetVolume;
             coroutineRegistry.Remove(guid);
         }
 

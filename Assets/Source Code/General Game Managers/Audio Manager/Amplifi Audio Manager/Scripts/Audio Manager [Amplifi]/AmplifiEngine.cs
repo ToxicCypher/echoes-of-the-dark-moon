@@ -139,12 +139,12 @@ namespace Amplifi
         /// <param name="clip">The audio clip to play as the ambient sound. Optional.</param>
         /// <param name="context">The context in which the ambient sound will be played. Optional.</param>
         #endregion
-        public void EnableAmbience(GameObject node, AudioClip clip = null, AmplifiContext context = null)
+        public void EnableAmbience(GameObject node, float duration = 0.0f, AudioClip clip = null, AmplifiContext context = null)
         {
             if (AmplifiControlTower.IsLocked() == false)
             {
                 OnAmbienceEnabled?.Invoke();
-                ambience.EnableAmbience(clip, node, context);
+                ambience.EnableAmbience(clip, duration, node, context);
             }
         }
 

@@ -95,8 +95,7 @@ public class WeatherSystem : ScriptableObject
         float elapsed = 0;
         while (elapsed < duration)
         {
-            emission.rateOverTime = Mathf.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            emission.rateOverTime = Mathf.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         emission.rateOverTime = target;
@@ -132,8 +131,7 @@ public class WeatherSystem : ScriptableObject
         float elapsed = 0;
         while (elapsed < duration)
         {
-            RenderSettings.fogStartDistance = Mathf.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            RenderSettings.fogStartDistance = Mathf.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         RenderSettings.fogStartDistance = target;
@@ -145,8 +143,7 @@ public class WeatherSystem : ScriptableObject
         float elapsed = 0;
         while (elapsed < duration)
         {
-            RenderSettings.fogEndDistance = Mathf.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            RenderSettings.fogEndDistance = Mathf.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         RenderSettings.fogEndDistance = target;

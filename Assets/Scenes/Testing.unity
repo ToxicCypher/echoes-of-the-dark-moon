@@ -3336,7 +3336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1370699461696691014, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: inGameClockTimeScale
-      value: 1
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 1731341883727244092, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_LocalPosition.x

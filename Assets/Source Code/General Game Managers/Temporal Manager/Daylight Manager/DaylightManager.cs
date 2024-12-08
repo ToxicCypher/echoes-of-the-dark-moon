@@ -94,8 +94,7 @@ public class DaylightManager : MonoBehaviour
         float elapsed = 0;
         while (elapsed < duration)
         {
-            GlobalObjectController.Camera.backgroundColor = Color.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            GlobalObjectController.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         GlobalObjectController.Camera.backgroundColor = target;
@@ -107,8 +106,7 @@ public class DaylightManager : MonoBehaviour
         float elapsed = 0;
         while (elapsed < duration)
         {
-            RenderSettings.ambientLight = Color.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            RenderSettings.ambientLight = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         RenderSettings.ambientLight = target;
@@ -121,8 +119,7 @@ public class DaylightManager : MonoBehaviour
         float elapsed = 0;
         while (elapsed < duration)
         {
-            RenderSettings.fogColor = Color.Lerp(current, target, elapsed / duration);
-            elapsed += Time.deltaTime;
+            RenderSettings.fogColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
         RenderSettings.fogColor = target;

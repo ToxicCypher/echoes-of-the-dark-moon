@@ -155,18 +155,18 @@ namespace Amplifi
 
         private static IEnumerator DecommissionAudioSource(AudioSource source, float duration = 1.0f)
         {
-            float time = 0.0f;
+            float elapsed = 0.0f;
             float initialCurrentVolume = source.volume;
-            while (time < duration)
+            while (elapsed < duration)
             {
                 if (source == null)
                 {
                     yield break;
                 }
-                time += Time.unscaledDeltaTime;
-                source.volume = Mathf.Lerp(initialCurrentVolume, 0.0f, time / duration);
+                source.volume = Mathf.Lerp(initialCurrentVolume, 0.0f, TimeUtils.GetDeltaTime(duration, ref elapsed));
                 yield return null;
             }
+            source.volume = 0.0f;
         }
 
     }

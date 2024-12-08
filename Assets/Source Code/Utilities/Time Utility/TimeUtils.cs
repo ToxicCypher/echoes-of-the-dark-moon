@@ -1,13 +1,25 @@
 using UnityEngine;
 using System.Collections;
-using System;
-using VDM;
 
 public static class TimeUtils
 {
     public static void SetTimeScale(float scale)
     {
         Time.timeScale = scale;
+    }
+
+    public static float GetUnscaledDeltaTime(float duration, ref float elapsed)
+    {
+        elapsed += Time.unscaledDeltaTime;
+        float time = Mathf.Clamp01(elapsed / duration);
+        return time;
+    }
+
+    public static float GetDeltaTime(float duration, ref float elapsed)
+    {
+        elapsed += Time.deltaTime;
+        float time = Mathf.Clamp01(elapsed / duration);
+        return time;
     }
 
     public static IEnumerator GenericTimer(float duration, System.Action<bool> callback)
