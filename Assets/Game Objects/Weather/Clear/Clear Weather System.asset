@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bbc8ca199226b848a7c93c00c289415, type: 3}
   m_Name: Clear Weather System
   m_EditorClassIdentifier: 
-  system: {fileID: 0}
+  prefab: {fileID: 0}
   condition: 0
-  selectionProbability: 0
-  retentionProbability: 0
-  fogIntensity: 0
+  selectionProbability: 70
+  retentionProbability: 60
+  fogStart: 10
+  fogEnd: 50
   height: 0
-  escalationDuration: 0
-  DescalationDuration: 0
+  escalationDuration: 5
+  descalationDuration: 5
   follow: 0
+  followInterval: 0
   recolor: 0
+  recolorInterval: 0
+  rateOverTime: 0

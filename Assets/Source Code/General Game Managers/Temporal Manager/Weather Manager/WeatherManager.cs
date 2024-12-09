@@ -34,7 +34,7 @@ public class WeatherManager : MonoBehaviour
     {
         // just spawn rain for now. will eventually calculate random weather.
         currentWeatherSystem = Instantiate(rain);
-        currentWeatherSystem.SpawnImmediate(parent: transform);
+        currentWeatherSystem.Spawn(parent: transform);
     }
 
 }

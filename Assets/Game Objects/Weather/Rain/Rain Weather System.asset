@@ -20,7 +20,7 @@ MonoBehaviour:
   fogEnd: 25
   height: 25
   escalationDuration: 15
-  DescalationDuration: 15
+  descalationDuration: 0
   follow: 1
   followInterval: 1
   recolor: 1

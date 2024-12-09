@@ -72,10 +72,13 @@ public class WeatherSystem : ScriptableObject
     public void Init(Transform parent)
     {
         /* Prepare References. */
-        root = Instantiate(prefab, parent);
-        system = root.GetComponent<ParticleSystem>();
-        main = system.main;
-        emission = system.emission;
+        if (prefab != null)
+        {
+            root = Instantiate(prefab, parent);
+            system = root.GetComponent<ParticleSystem>();
+            main = system.main;
+            emission = system.emission;
+        }
 
         /* Prepare Prior Values. */
         priorFogStart = RenderSettings.fogStartDistance;
@@ -89,22 +92,28 @@ public class WeatherSystem : ScriptableObject
     {
         /* Comission Weather System. */
         Init(parent);
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, escalationDuration, true)));
+        if (prefab != null)
+        {
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, escalationDuration, true)));
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
+        }
         coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, escalationDuration)));
         coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, escalationDuration)));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
     }
 
     public void SpawnImmediate(Transform parent)
     {
         /* Comission Weather System Immedately/Abruptly. (Used When Entering Game / Scene) */
         Init(parent);
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, 0, true)));
+        if (prefab != null)
+        {
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, 0, true)));
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
+        }
         coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, 0)));
         coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, 0)));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
     }
 
     public void Despawn()
@@ -126,10 +135,13 @@ public class WeatherSystem : ScriptableObject
         // Deomissioning the ambience for the WeatherSystem isnt working properly yet. Conflict with Amplifi. Best bet is,
         // I don't call it a stray audio source since it was created by amplifi, but I add the ability to
         // reference a coroutine by GUID assigned to the audio source using Amplifi to control it while it is working through the engine.
-        GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
+        if (prefab != null)
+        {
+            GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
+            AmplifiEngine.Core.AlterStray(ambience, descalationDuration);
+        }
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(priorFogStart, descalationDuration));
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(priorFogEnd, descalationDuration));
-        AmplifiEngine.Core.AlterStray(ambience, descalationDuration);
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
     }
 
