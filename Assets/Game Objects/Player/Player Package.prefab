@@ -77,8 +77,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.22198485, y: -0.4806389, z: 0.12720424, w: -0.83876574}
-  m_LocalPosition: {x: -19.07819, y: 3.8999996, z: -18.401783}
+  m_LocalRotation: {x: -0.22198486, y: -0.48063892, z: 0.12720425, w: -0.8387658}
+  m_LocalPosition: {x: -17.185606, y: 9.65, z: -17.042818}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1197,6 +1197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dff3e818f0cc42a4fa9c65bb7cc5f120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rain: {fileID: 11400000, guid: ad295d6231d9a9346baf932b2bfd3c61, type: 2}
 --- !u!1 &4908587511931491497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1328,10 +1329,9 @@ MonoBehaviour:
   - {r: 0.41509432, g: 0.31553227, b: 0.26432893, a: 0}
   - {r: 0.3584906, g: 0.18637422, b: 0.14035244, a: 0}
   duskColors:
-  - {r: 0.764151, g: 0.24754187, b: 0, a: 0}
-  - {r: 0.6698113, g: 0.21252818, b: 0.13585795, a: 0}
-  - {r: 0.745283, g: 0.35538143, b: 0, a: 0}
-  - {r: 0.74509805, g: 0, b: 0.21004558, a: 0}
+  - {r: 0.5188679, g: 0.2927312, b: 0.18356177, a: 0}
+  - {r: 0.5566038, g: 0.2767886, b: 0.16540584, a: 0}
+  - {r: 0.6603774, g: 0.42507455, b: 0.20870416, a: 0}
   nightColors:
   - {r: 0.092381604, g: 0.092381604, b: 0.11320752, a: 0}
   - {r: 0.06836657, g: 0.05825027, b: 0.103773594, a: 0}
@@ -1540,6 +1540,7 @@ MonoBehaviour:
   ClockManager: {fileID: 0}
   DaylightManager: {fileID: 0}
   WeatherManager: {fileID: 0}
+  currentGameClockTimeScale: 48
 --- !u!1 &5984319630221830151
 GameObject:
   m_ObjectHideFlags: 0
@@ -1635,7 +1636,7 @@ MonoBehaviour:
   baseSnapshot: {fileID: 24500006, guid: 66553cb51d65a854fab6a0282297164b, type: 2}
   baseTrack: {fileID: 8300000, guid: 1aec0a47b717d1b4f81aed652565b515, type: 3}
   baseTrackContext: {fileID: 11400000, guid: 166fe88db3e564146b519ad911f0edd9, type: 2}
-  initialAudioEscalation: 5
+  initialAudioEscalation: 10
   duplicateLimit: 10
 --- !u!1 &7604681565741291587
 GameObject:
@@ -1681,7 +1682,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa07ad14402b414fb1e2bfcce793792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  inGameClockTimeScale: 48
 --- !u!1 &8846179932150638684
 GameObject:
   m_ObjectHideFlags: 0

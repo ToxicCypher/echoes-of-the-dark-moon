@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class WeatherManager : MonoBehaviour
@@ -11,8 +8,6 @@ public class WeatherManager : MonoBehaviour
     private WeatherCondition currentWeatherCondition;
     private WeatherSystem currentWeatherSystem;
 
-    // try using scriptable object for a WeatherPacket object which contains all information and functions,
-    // to manage a weather condition.
     // Spawn / delete a particle system, retain condition chance, chance to get the condition, prefabs, fog manip values, etc.
     // Current weather should be stored in save data so if exit game and come back, the weather is the same.
 
@@ -26,11 +21,20 @@ public class WeatherManager : MonoBehaviour
         GlobalObjectController.TemporalManager.ClockManager.onHourChanged += UpdateWeather;
     }
 
+    private void Update()
+    {
+        /* Debugging */
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Jump))
+        {
+            currentWeatherSystem.Despawn();
+        }
+    }
+
     private void UpdateWeather(int day)
     {
         // just spawn rain for now. will eventually calculate random weather.
         currentWeatherSystem = Instantiate(rain);
-        currentWeatherSystem.Create(parent: transform);
+        currentWeatherSystem.SpawnImmediate(parent: transform);
     }
 
 }

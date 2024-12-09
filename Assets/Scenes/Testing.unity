@@ -3330,14 +3330,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: duskColors.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1370699461696691014, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: inGameClockTimeScale
-      value: 48
-      objectReference: {fileID: 0}
     - target: {fileID: 1731341883727244092, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.1
@@ -3382,42 +3374,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: currentGameClockTimeScale
-      value: 48
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -17.185606
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 9.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -17.042818
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.8387658
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.22198486
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.48063892
-      objectReference: {fileID: 0}
-    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.12720425
-      objectReference: {fileID: 0}
-    - target: {fileID: 8040356398806359439, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: rain
-      value: 
-      objectReference: {fileID: 11400000, guid: ad295d6231d9a9346baf932b2bfd3c61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

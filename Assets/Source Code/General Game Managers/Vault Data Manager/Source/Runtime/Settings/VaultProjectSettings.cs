@@ -13,8 +13,8 @@ namespace VDM.Settings
     public class VaultProjectSettings : ScriptableObject
     {
         /* Where settings data is stored. In 'Resources' folder for use at run-time. */
-        public static readonly string directory = "Assets/SRC/Vault Data Manager/Resources";
-        public static readonly string path = "Assets/SRC/Vault Data Manager/Resources/VaultProjectSettings.asset";
+        public static readonly string directory = "Assets/Source Code/General Game Managers/Vault Data Manager/Resources";
+        public static readonly string path = "Assets/Source Code/General Game Managers/Vault Data Manager/Resources/VaultProjectSettings.asset";
         public static readonly string title = "VaultProjectSettings";
 
 #pragma warning disable CS0414

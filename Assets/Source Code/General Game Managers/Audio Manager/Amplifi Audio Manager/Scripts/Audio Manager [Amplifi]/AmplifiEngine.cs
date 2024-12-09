@@ -1,6 +1,7 @@
 namespace Amplifi
 {
     using System;
+    using System.Collections;
     using UnityEngine;
     using UnityEngine.Audio;
 
@@ -30,6 +31,7 @@ namespace Amplifi
         [HideInInspector] private Music music;
         [HideInInspector] private Ambience ambience;
         [HideInInspector] private Snapshot snapshot;
+        [HideInInspector] private Stray stray;
 
         /* Singleton */
         private static AmplifiEngine core;
@@ -85,6 +87,7 @@ namespace Amplifi
             music = new Music(Core, config, audioSourceRegistry, coroutineRegistry);
             ambience = new Ambience(Core, config, audioSourceRegistry, coroutineRegistry);
             snapshot = new Snapshot(Core, config);
+            stray = new Stray(Core, config, audioSourceRegistry, coroutineRegistry);
 
             /* Invoke Initial UpdateMusic call. */
             if (baseTrack != null)
@@ -185,6 +188,14 @@ namespace Amplifi
             {
                 OnSnapshotBlend?.Invoke();
                 this.snapshot.Blend(mixer, snapshot, duration);
+            }
+        }
+
+        public void AlterStray(AudioSource source, float duration, float targetVolume = 0.0f)
+        {
+            if (AmplifiControlTower.IsLocked() == false)
+            {
+                stray.UpdateStray(source, duration, targetVolume);
             }
         }
 

@@ -10,16 +10,23 @@ namespace VDM
     public class DataEntity
     {
 
-        /* Class Attributes. */
+        /* General Attributes */
         public Dictionary<string, Vector3> checkpoints { get; set; }
+
+        /* Inventory System / Item Attributes */
         public List<string> unlockedItems { get; set; }
+
+        /* Game Settings Attributes */
         public float sfxVolume { get; set; }
         public float musicVolume { get; set; }
         public float ambienceVolume { get; set; }
         public float screenBrightness { get; set; }
         public Vector2Int resolution { get; set; }
+
+        /* Temporal System Attributes */
         public int inGameTimeOfDay { get; set; }
         public int inGameDays { get; set; }
+        public WeatherCondition currentWeatherCondition { get; set; }
 
 
         /* Overloaded Constructor. */
@@ -32,7 +39,8 @@ namespace VDM
             float screenBrightness,
             Vector2Int resolution,
             int inGameTimeOfDay,
-            int inGameDays
+            int inGameDays,
+            WeatherCondition currentWeatherCondition
             )
         {
             this.checkpoints = checkpoints;
@@ -44,6 +52,7 @@ namespace VDM
             this.resolution = resolution;
             this.inGameTimeOfDay = inGameTimeOfDay;
             this.inGameDays = inGameDays;
+            this.currentWeatherCondition = currentWeatherCondition;
         }
 
         /* Empty Constructor. */
@@ -57,6 +66,7 @@ namespace VDM
             this.resolution = new Vector2Int(1920, 1080);
             this.inGameTimeOfDay = 28800;
             this.inGameDays = 1;
+            this.currentWeatherCondition = WeatherCondition.Clear;
         }
     }
 };

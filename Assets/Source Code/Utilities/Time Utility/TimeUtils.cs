@@ -27,4 +27,11 @@ public static class TimeUtils
         yield return new WaitForSeconds(duration);
         callback(true);
     }
+
+    public static IEnumerator TimeToLive(GameObject target, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        GameObject.Destroy(target);
+    }
+
 }

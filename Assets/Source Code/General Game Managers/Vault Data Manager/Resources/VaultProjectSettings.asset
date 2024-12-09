@@ -17,8 +17,8 @@ MonoBehaviour:
   connectionString: 
   tableName: 
   obfuscationMethod: 0
-  numberOfSaveFiles: 3
-  enableAutoSave: 1
+  numberOfSaveFiles: 1
+  enableAutoSave: 0
   isolateAutoSaveFile: 0
   autoSaveInterval: 10000
   enableCompression: 0
