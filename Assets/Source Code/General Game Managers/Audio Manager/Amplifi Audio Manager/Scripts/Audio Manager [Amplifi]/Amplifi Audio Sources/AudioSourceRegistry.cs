@@ -43,6 +43,23 @@ namespace Amplifi
             }
         }
 
+        public AudioSource GetRegistrant(Guid guid, bool unregister = false)
+        {
+            if (register.ContainsKey(guid))
+            {
+                AudioSource source = register[guid];
+                if (unregister)
+                {
+                    Remove(guid);
+                }
+                return source;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         public void ClearRegister()
         {
             register.Clear();

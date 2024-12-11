@@ -36,6 +36,24 @@ namespace Amplifi
             register.Remove(guid);
         }
 
+        public Coroutine GetRegistrant(Guid guid, bool unregister = false)
+        {
+            Debug.Log(guid);
+            if (register.ContainsKey(guid))
+            {
+                Coroutine coroutine = register[guid];
+                if (unregister)
+                {
+                    Remove(guid);
+                }
+                return coroutine;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
         public void ClearRegister()
         {
             register.Clear();

@@ -25,7 +25,7 @@ namespace Amplifi
             this.coroutineRegistry = coroutineRegistry;
         }
 
-        public void EnableAmbience(AudioClip clip, float duration, GameObject node, AmplifiContext context = null)
+        public Guid EnableAmbience(AudioClip clip, float duration, GameObject node, AmplifiContext context = null)
         {
             Guid guid = Guid.NewGuid();
             AudioSource source = node.AddComponent<AudioSource>();
@@ -63,6 +63,7 @@ namespace Amplifi
                 }
             }
             adjustAmbienceVolume = amplifi.StartCoroutine(AdjustAmbienceVolume(guid, source, duration, targetVolume: context != null ? context.GetVolume() : 1.0f));
+            return guid;
         }
 
         private IEnumerator AdjustAmbienceVolume(Guid guid, AudioSource source, float duration, float targetVolume = 0.0f)

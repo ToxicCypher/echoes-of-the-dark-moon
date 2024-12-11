@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa515ba9f3eb21847bb9f3cf6d25c6a2, type: 3}
-  m_Name: Ambience World
+  m_Name: Weather Ambience
   m_EditorClassIdentifier: 
   type: 0
   priority: 128

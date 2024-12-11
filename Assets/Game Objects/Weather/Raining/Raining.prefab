@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6380784741104179017}
-  - component: {fileID: 1470338890352124490}
   - component: {fileID: 6699644925478341484}
   - component: {fileID: 7613245900657615491}
   m_Layer: 0
@@ -34,45 +33,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1470338890352124490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8505440393289724967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 079b18991584dc14599b77facf0eb3f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  type: 0
-  utilityNodeType: 0
-  DecommissionDuration: 0
-  utilityNodeSingleUse: 0
-  musicNodeType: 0
-  sfxNodeType: 0
-  allowedTags: []
-  dependantCollision: {fileID: 0}
-  music: {fileID: 0}
-  overrideTrack: {fileID: 0}
-  followTarget: {fileID: 0}
-  follow: 0
-  loopingSfx: 0
-  ambience: {fileID: 8300000, guid: 201ca451bbe2fcd4aabf00a47eb306d9, type: 3}
-  triggerAmbienceOnLoad: 1
-  soundEffects: []
-  maintain: 0
-  target: {fileID: 0}
-  previous: {fileID: 0}
-  mixer: {fileID: 0}
-  musicContext: {fileID: 0}
-  ambienceContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
-  sfxContext: {fileID: 0}
-  duration: 15
-  destroy: 0
-  destroyComp: 0
-  destroyGO: 0
 --- !u!199 &6699644925478341484
 ParticleSystemRenderer:
   serializedVersion: 6

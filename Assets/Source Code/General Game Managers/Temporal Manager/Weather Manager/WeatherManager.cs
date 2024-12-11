@@ -54,22 +54,20 @@ public class WeatherManager : MonoBehaviour
             }
         }
 
+        /* Check if this is the first transition. */
+        if (condition != null && current == null)
+        {
+            MapWeatherSystem(condition);
+            current = Instantiate(next);
+            current.Spawn(parent: transform, immediate: true);
+            return;
+        }
+
         /* Probability selection. */
         condition = SelectWeatherSystem();
 
         /* Using selected condition, get related prefab. */
-        switch (condition)
-        {
-            case WeatherCondition.Clear:
-                next = clear;
-                break;
-            case WeatherCondition.Raining:
-                next = raining;
-                break;
-            case WeatherCondition.Storming:
-                next = storming;
-                break;
-        }
+        MapWeatherSystem(condition);
 
         /* Check if same weather was selected. */
         if (current != null && current.condition == condition)
@@ -81,7 +79,7 @@ public class WeatherManager : MonoBehaviour
         if (current == null)
         {
             current = Instantiate(next);
-            current.SpawnImmediate(parent: transform);
+            current.Spawn(parent: transform, immediate: true);
         }
         /* Otherwise despawn current and load next. */
         else
@@ -111,6 +109,22 @@ public class WeatherManager : MonoBehaviour
         }
 
         throw new InvalidOperationException("Failed to select a Wather System. Check the probabilities, they need to add up to 100%.");
+    }
+
+    public void MapWeatherSystem(WeatherCondition? condition)
+    {
+        switch (condition)
+        {
+            case WeatherCondition.Clear:
+                next = clear;
+                break;
+            case WeatherCondition.Raining:
+                next = raining;
+                break;
+            case WeatherCondition.Storming:
+                next = storming;
+                break;
+        }
     }
 
 }

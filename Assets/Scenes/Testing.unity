@@ -3330,74 +3330,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].b
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].g
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[1].r
-      value: 0.33962262
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].b
-      value: 0.4411578
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].g
-      value: 0.509434
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[2].r
-      value: 0.41091138
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].b
-      value: 0.4411578
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].g
-      value: 0.509434
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[3].r
-      value: 0.41091138
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].b
-      value: 0.4411578
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].g
-      value: 0.509434
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: morningColors.Array.data[4].r
-      value: 0.41091138
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[3].b
-      value: 0.39110166
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[3].g
-      value: 0.49056602
-      objectReference: {fileID: 0}
-    - target: {fileID: 116380526236030685, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: afternoonColors.Array.data[3].r
-      value: 0.27536488
-      objectReference: {fileID: 0}
     - target: {fileID: 1731341883727244092, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.8
@@ -3442,10 +3374,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 8040356398806359439, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: storming
-      value: 
-      objectReference: {fileID: 11400000, guid: f68a7c9d217c6f24b90172d30c056d65, type: 2}
+    - target: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: currentGameClockTimeScale
+      value: 48
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

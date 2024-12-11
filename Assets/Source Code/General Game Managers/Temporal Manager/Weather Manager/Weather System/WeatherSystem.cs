@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 using Amplifi;
 using VDM;
 
@@ -10,6 +11,14 @@ public class WeatherSystem : ScriptableObject
     [Header("Weather System Prefab")]
     [Tooltip("A Prefab containing the particle system and other associated components.")]
     [SerializeField] public GameObject prefab;
+
+    [Header("Weather System Audio")]
+    [Tooltip("The ambience associated with this Weather System.")]
+    [SerializeField] public AudioClip ambience;
+    [Tooltip("The SFX associated with this Weather System.")]
+    [SerializeField] public AudioClip soundeffect;
+    [Tooltip("The AmplifiContext Scriptable Object associated with this Weather System.")]
+    [SerializeField] public AmplifiContext amplifiContext;
 
     [Header("Weather System Metadata")]
     [Tooltip("The WeatherCondition enum associated with this Weather System.")]
@@ -55,7 +64,8 @@ public class WeatherSystem : ScriptableObject
     private ParticleSystem system;
     private ParticleSystem.MainModule main;
     private ParticleSystem.EmissionModule emission;
-    private AudioSource ambience;
+    private Guid amplifiID;
+    private AudioSource source;
 
     public void Init(Transform parent)
     {
@@ -72,32 +82,19 @@ public class WeatherSystem : ScriptableObject
         Vault.Data().currentWeatherCondition = WeatherConditionTranslator.WeatherConditionToString(condition);
     }
 
-    public void Spawn(Transform parent)
+    public void Spawn(Transform parent, bool immediate = false)
     {
         /* Comission Weather System. */
         Init(parent);
         if (system != null)
         {
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, escalationDuration, true)));
+            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, immediate ? 0 : escalationDuration, true)));
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
         }
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, escalationDuration)));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, escalationDuration)));
-    }
-
-    public void SpawnImmediate(Transform parent)
-    {
-        /* Comission Weather System Immedately/Abruptly. (Used When Entering Game / Scene) */
-        Init(parent);
-        if (system != null)
-        {
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, 0, true)));
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
-        }
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, 0)));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, 0)));
+        amplifiID = AmplifiEngine.Core.EnableAmbience(root, immediate ? 0 : escalationDuration, ambience, amplifiContext);
+        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, immediate ? 0 : escalationDuration)));
+        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, immediate ? 0 : escalationDuration)));
     }
 
     public void Despawn()
@@ -115,16 +112,23 @@ public class WeatherSystem : ScriptableObject
             coroutines.Clear();
         }
 
-        // HERE - Left off with.
-        // Deomissioning the ambience for the WeatherSystem isnt working properly yet. Conflict with Amplifi. Best bet is,
-        // I don't call it a stray audio source since it was created by amplifi, but I add the ability to
-        // reference a coroutine by GUID assigned to the audio source using Amplifi to control it while it is working through the engine.
         if (system != null)
         {
             GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
 
-            //problematic.
-            AmplifiEngine.Core.AlterStray(ambience, descalationDuration);
+            /* Manually remove items from Amplifi registers. */
+            Coroutine coroutine = AmplifiEngine.Core.GetCoroutineRegistry().GetRegistrant(amplifiID, unregister: true);
+            if (coroutine != null)
+            {
+                AmplifiEngine.Core.StopCoroutine(coroutine);
+            }
+            
+            source = AmplifiEngine.Core.GetAudioSourceRegistry().GetRegistrant(amplifiID, unregister: true);
+
+            if (source != null)
+            {
+                GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(AdjustVolume(descalationDuration));
+            }
         }
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
     }
@@ -187,6 +191,19 @@ public class WeatherSystem : ScriptableObject
             yield return null;
         }
         RenderSettings.fogEndDistance = target;
+    }
+
+    private IEnumerator AdjustVolume(float duration, float targetVolume = 0.0f)
+    {
+        /* Adjust volume of the Stray AudioSource. */
+        float elapsed = 0.0f;
+        float initialVolume = source.volume;
+        while (elapsed < duration)
+        {
+            source.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDeltaTime(duration, ref elapsed));
+            yield return null;
+        }
+        source.volume = targetVolume;
     }
 
 }

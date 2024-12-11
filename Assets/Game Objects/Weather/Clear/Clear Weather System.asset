@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Clear Weather System
   m_EditorClassIdentifier: 
   prefab: {fileID: 8505440393289724967, guid: e23736f85f1b8d74b894370049acbc1a, type: 3}
+  ambience: {fileID: 0}
+  soundeffects: {fileID: 0}
+  amplifiContext: {fileID: 0}
   condition: 0
   selectionProbability: 70
-  retentionProbability: 40
+  retentionProbability: 10
   fogStart: 10
   fogEnd: 50
   height: 0
