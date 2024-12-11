@@ -25,8 +25,9 @@ namespace VDM
 
         /* Temporal System Attributes */
         public int inGameTimeOfDay { get; set; }
+        public string currentTimeOfDay { get; set; }
         public int inGameDays { get; set; }
-        public WeatherCondition currentWeatherCondition { get; set; }
+        public string currentWeatherCondition { get; set; }
 
 
         /* Overloaded Constructor. */
@@ -39,8 +40,9 @@ namespace VDM
             float screenBrightness,
             Vector2Int resolution,
             int inGameTimeOfDay,
+            string currentTimeOfDay,
             int inGameDays,
-            WeatherCondition currentWeatherCondition
+            string currentWeatherCondition
             )
         {
             this.checkpoints = checkpoints;
@@ -51,6 +53,7 @@ namespace VDM
             this.screenBrightness = screenBrightness;
             this.resolution = resolution;
             this.inGameTimeOfDay = inGameTimeOfDay;
+            this.currentTimeOfDay = currentTimeOfDay;
             this.inGameDays = inGameDays;
             this.currentWeatherCondition = currentWeatherCondition;
         }
@@ -65,8 +68,9 @@ namespace VDM
             this.screenBrightness = 1;
             this.resolution = new Vector2Int(1920, 1080);
             this.inGameTimeOfDay = 28800;
+            this.currentTimeOfDay = "Morning";
             this.inGameDays = 1;
-            this.currentWeatherCondition = WeatherCondition.Clear;
+            this.currentWeatherCondition = "Clear";
         }
     }
 };

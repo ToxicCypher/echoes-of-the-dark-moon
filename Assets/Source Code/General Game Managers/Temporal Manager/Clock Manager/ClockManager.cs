@@ -15,9 +15,10 @@ public class ClockManager : MonoBehaviour
     /* Delegates */
     public Action<int> onDayChanged;
     public Action<int> onHourChanged;
+    public Action<WeatherCondition?> onHourChangedWeatherCheck;
     public Action<int> onMinutesChanged;
     public Action<string> onStandardTimeUpdate;
-    public Action<TimeOfDay, bool> onTimeOfDayChanged;
+    public Action<TimeOfDay, bool, bool> onTimeOfDayChanged;
 
     /* Coroutines */
     private Coroutine cycle;
@@ -44,7 +45,7 @@ public class ClockManager : MonoBehaviour
         currentInGameTime = initialTimeOffset;
         currentHour = DetermineHourOfDay();
         currentMinutes = DetermineMinutesOfDay();
-        currentTimeOfDay = DetermineTimeOfDay();
+        currentTimeOfDay = TimeOfDayTranslator.StringToTimeOfDay(Vault.Data().currentTimeOfDay);
 
         /* Subscribe to Check for New Time of Day when Hour Passes. */
         onHourChanged += NewTimeOfDayCheck;
@@ -53,9 +54,8 @@ public class ClockManager : MonoBehaviour
     private void Start()
     {
         /* Fire off Initial Actions. */
-        onHourChanged?.Invoke(currentHour);
         onMinutesChanged?.Invoke(currentMinutes);
-        onTimeOfDayChanged?.Invoke(currentTimeOfDay, true);
+        onTimeOfDayChanged?.Invoke(currentTimeOfDay, true, false);
 
         /* Start Clock. */
         cycle = StartCoroutine(Cycle());
@@ -103,6 +103,7 @@ public class ClockManager : MonoBehaviour
         {
             currentHour = next;
             onHourChanged?.Invoke(currentHour);
+            onHourChangedWeatherCheck?.Invoke(null);
         }
     }
 
@@ -122,7 +123,7 @@ public class ClockManager : MonoBehaviour
         if (currentTimeOfDay != next)
         {
             currentTimeOfDay = next;
-            onTimeOfDayChanged?.Invoke(currentTimeOfDay, false);
+            onTimeOfDayChanged?.Invoke(currentTimeOfDay, false, false);
         }
     }
 

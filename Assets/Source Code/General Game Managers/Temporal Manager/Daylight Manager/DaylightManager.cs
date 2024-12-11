@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using VDM;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Manages ambient lighting transitions based on the current time of day.
@@ -31,12 +33,28 @@ public class DaylightManager : MonoBehaviour
     /* Track coroutine activity. */
     private List<Coroutine> coroutines = new List<Coroutine>();
 
+    private Color current;
+
     private void Awake()
     {
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight;
+        /* Start is First Scene Start */
+        SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
+        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight; /* Mid Scene */
     }
 
-    private void UpdateDaylight(TimeOfDay tod, bool immediate = false)
+    private void Start()
+    {
+        /* Determine Initial Time of Day from Save Data. */
+        UpdateDaylight(TimeOfDayTranslator.StringToTimeOfDay(Vault.Data().currentTimeOfDay), immediate: true);
+    }
+
+    private void CalibrateOnSceneLoad(Scene scene, LoadSceneMode mode)
+    {
+        /* Determine Initial Time of Day from Save Data. */
+        UpdateDaylight(TimeOfDayTranslator.StringToTimeOfDay(Vault.Data().currentTimeOfDay), immediate: true, preserve: true);
+    }
+
+    private void UpdateDaylight(TimeOfDay tod, bool immediate = false, bool preserve = false)
     {
         /* Kill Active Coroutines. */
         if (coroutines.Count > 0)
@@ -79,16 +97,25 @@ public class DaylightManager : MonoBehaviour
         }
 
         /* Pick Color. */
-        Color target = selected[Random.Range(0, selected.Count - 1)];
+        if (!preserve)
+        {
+            current = selected[Random.Range(0, selected.Count - 1)];
+        }
 
         /* Perform Transitions. */
-        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(target, immediate ? 0.0f : duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(target, immediate ? 0.0f : duration)));
-        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(target * 0.5f, immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateCameraBackgroundColor(current, immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentLighting(current, immediate ? 0.0f : duration)));
+        coroutines.Add(StartCoroutine(UpdateEnvironmentFogColor(current * 0.5f, immediate ? 0.0f : duration)));
     }
 
     private IEnumerator UpdateCameraBackgroundColor(Color target, float duration)
     {
+        if (duration == 0.0f)
+        {
+            GlobalObjectController.Camera.backgroundColor = target;
+            yield break;
+        }
+
         GlobalObjectController.Camera.clearFlags = CameraClearFlags.Color;
         Color current = GlobalObjectController.Camera.backgroundColor;
         float elapsed = 0;
@@ -97,11 +124,16 @@ public class DaylightManager : MonoBehaviour
             GlobalObjectController.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
-        GlobalObjectController.Camera.backgroundColor = target;
     }
 
     private IEnumerator UpdateEnvironmentLighting(Color target, float duration)
     {
+        if (duration == 0.0f)
+        {
+            RenderSettings.ambientLight = target;
+            yield break;
+        }
+
         Color current = RenderSettings.ambientLight;
         float elapsed = 0;
         while (elapsed < duration)
@@ -114,6 +146,11 @@ public class DaylightManager : MonoBehaviour
 
     private IEnumerator UpdateEnvironmentFogColor(Color target, float duration)
     {
+        if (duration == 0.0f)
+        {
+            RenderSettings.fogColor = target;
+            yield break;
+        }
 
         Color current = RenderSettings.fogColor;
         float elapsed = 0;

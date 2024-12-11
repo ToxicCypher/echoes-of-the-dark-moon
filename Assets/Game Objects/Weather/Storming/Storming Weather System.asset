@@ -10,19 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bbc8ca199226b848a7c93c00c289415, type: 3}
-  m_Name: Rain Weather System
+  m_Name: Storming Weather System
   m_EditorClassIdentifier: 
-  prefab: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
-  condition: 1
-  selectionProbability: 20
-  retentionProbability: 35
-  fogStart: 10
-  fogEnd: 25
-  height: 25
-  escalationDuration: 15
+  prefab: {fileID: 0}
+  condition: 2
+  selectionProbability: 0
+  retentionProbability: 0
+  fogStart: 0
+  fogEnd: 0
+  height: 0
+  escalationDuration: 0
   descalationDuration: 0
-  follow: 1
-  followInterval: 1
-  recolor: 1
-  recolorInterval: 1
-  rateOverTime: 5000
+  follow: 0
+  followInterval: 0
+  recolor: 0
+  recolorInterval: 0
+  rateOverTime: 0

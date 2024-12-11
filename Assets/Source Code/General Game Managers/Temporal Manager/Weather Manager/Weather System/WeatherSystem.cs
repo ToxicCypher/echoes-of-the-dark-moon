@@ -57,42 +57,26 @@ public class WeatherSystem : ScriptableObject
     private ParticleSystem.EmissionModule emission;
     private AudioSource ambience;
 
-    /* Prior Values. */
-    private float priorFogStart;
-    private float priorFogEnd;
-
-    /*
-     Current Needs
-    - Spawn Weather smoothly.
-    - Spawn Weather Immediately/Abruptly.
-    - Decomissiom Weather Smoothly.
-
-     */
-
     public void Init(Transform parent)
     {
         /* Prepare References. */
-        if (prefab != null)
+        root = Instantiate(prefab, parent);
+        root.TryGetComponent(out system);
+        if (system != null)
         {
-            root = Instantiate(prefab, parent);
-            system = root.GetComponent<ParticleSystem>();
             main = system.main;
             emission = system.emission;
         }
 
-        /* Prepare Prior Values. */
-        priorFogStart = RenderSettings.fogStartDistance;
-        priorFogEnd = RenderSettings.fogEndDistance;
-
         /* Assign Current Weather. */
-        Vault.Data().currentWeatherCondition = condition;
+        Vault.Data().currentWeatherCondition = WeatherConditionTranslator.WeatherConditionToString(condition);
     }
 
     public void Spawn(Transform parent)
     {
         /* Comission Weather System. */
         Init(parent);
-        if (prefab != null)
+        if (system != null)
         {
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, escalationDuration, true)));
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
@@ -106,7 +90,7 @@ public class WeatherSystem : ScriptableObject
     {
         /* Comission Weather System Immedately/Abruptly. (Used When Entering Game / Scene) */
         Init(parent);
-        if (prefab != null)
+        if (system != null)
         {
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, 0, true)));
             coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
@@ -135,13 +119,13 @@ public class WeatherSystem : ScriptableObject
         // Deomissioning the ambience for the WeatherSystem isnt working properly yet. Conflict with Amplifi. Best bet is,
         // I don't call it a stray audio source since it was created by amplifi, but I add the ability to
         // reference a coroutine by GUID assigned to the audio source using Amplifi to control it while it is working through the engine.
-        if (prefab != null)
+        if (system != null)
         {
             GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
+
+            //problematic.
             AmplifiEngine.Core.AlterStray(ambience, descalationDuration);
         }
-        GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(priorFogStart, descalationDuration));
-        GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(priorFogEnd, descalationDuration));
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
     }
 

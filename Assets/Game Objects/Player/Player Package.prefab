@@ -78,7 +78,7 @@ Transform:
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
   m_LocalRotation: {x: -0.22198486, y: -0.48063892, z: 0.12720425, w: -0.8387658}
-  m_LocalPosition: {x: -17.185606, y: 9.65, z: -17.042818}
+  m_LocalPosition: {x: -6.0577817, y: 9.719447, z: -8.880021}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1197,7 +1197,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dff3e818f0cc42a4fa9c65bb7cc5f120, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rain: {fileID: 11400000, guid: ad295d6231d9a9346baf932b2bfd3c61, type: 2}
+  clear: {fileID: 11400000, guid: ff58b21634106424db46852a64a51ddc, type: 2}
+  raining: {fileID: 11400000, guid: ad295d6231d9a9346baf932b2bfd3c61, type: 2}
+  storming: {fileID: 0}
 --- !u!1 &4908587511931491497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1321,7 +1323,7 @@ MonoBehaviour:
   - {r: 0.41091138, g: 0.509434, b: 0.4411578, a: 0}
   - {r: 0.5377358, g: 0.2916963, b: 0.36058733, a: 0}
   afternoonColors:
-  - {r: 0.54018337, g: 0.54018337, b: 0.5754717, a: 0}
+  - {r: 0.38461196, g: 0.38461196, b: 0.4056604, a: 0}
   - {r: 0.40623888, g: 0.40623888, b: 0.4811321, a: 0}
   - {r: 0.30437878, g: 0.30437878, b: 0.3773585, a: 0}
   eveningColors:

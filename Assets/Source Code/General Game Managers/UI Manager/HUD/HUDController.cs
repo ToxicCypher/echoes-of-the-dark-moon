@@ -46,7 +46,7 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    private void DrawTimeOfDay(TimeOfDay timeOfDay, bool immediate)
+    private void DrawTimeOfDay(TimeOfDay timeOfDay, bool immediate, bool preserve)
     {
         timeOfDayText.text = timeOfDay.ToString();
     }

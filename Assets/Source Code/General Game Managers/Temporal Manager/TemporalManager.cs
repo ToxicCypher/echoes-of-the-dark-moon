@@ -50,8 +50,4 @@ public class TemporalManager : MonoBehaviour
             currentGameClockTimeScale = custom;
         }
     }
-
-    /* 
-     * Access to Current Weather, Current TimeOfDay, etc. Just bubble up information that might be necessary here.
-     */
 }
