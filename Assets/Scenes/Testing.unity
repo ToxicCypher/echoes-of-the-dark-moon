@@ -3374,10 +3374,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 6974061047705420915, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: currentGameClockTimeScale
-      value: 48
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

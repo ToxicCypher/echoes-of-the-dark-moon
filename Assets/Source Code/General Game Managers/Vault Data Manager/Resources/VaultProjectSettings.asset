@@ -20,5 +20,5 @@ MonoBehaviour:
   numberOfSaveFiles: 1
   enableAutoSave: 0
   isolateAutoSaveFile: 0
-  autoSaveInterval: 10000
+  autoSaveInterval: 1000
   enableCompression: 0

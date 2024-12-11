@@ -169,6 +169,11 @@ namespace Amplifi
             return ignoreDuplicateLimit;
         }
 
+        public void SetVolume(float newVolume)
+        {
+            volume = newVolume;
+        }
+
         public float GetVolume()
         {
             return volume;

@@ -38,7 +38,6 @@ namespace Amplifi
 
         public Coroutine GetRegistrant(Guid guid, bool unregister = false)
         {
-            Debug.Log(guid);
             if (register.ContainsKey(guid))
             {
                 Coroutine coroutine = register[guid];

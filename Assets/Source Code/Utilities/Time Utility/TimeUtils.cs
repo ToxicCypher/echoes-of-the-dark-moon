@@ -30,7 +30,7 @@ public static class TimeUtils
 
     public static IEnumerator TimeToLive(GameObject target, float duration)
     {
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(duration + 10.0f);
         GameObject.Destroy(target);
     }
 

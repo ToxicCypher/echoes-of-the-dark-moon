@@ -12,17 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bbc8ca199226b848a7c93c00c289415, type: 3}
   m_Name: Storming Weather System
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
+  prefab: {fileID: 8505440393289724967, guid: c48d7960e3dabd248820992da5cf0ac6, type: 3}
+  ambience: {fileID: 8300000, guid: 201ca451bbe2fcd4aabf00a47eb306d9, type: 3}
+  soundeffect: {fileID: 0}
+  amplifiContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
+  volumeOverride: 0.2
   condition: 2
-  selectionProbability: 0
-  retentionProbability: 0
-  fogStart: 0
-  fogEnd: 0
-  height: 0
-  escalationDuration: 0
-  descalationDuration: 0
-  follow: 0
-  followInterval: 0
-  recolor: 0
-  recolorInterval: 0
-  rateOverTime: 0
+  selectionProbability: 10
+  retentionProbability: 35
+  fogStart: 10
+  fogEnd: 22.5
+  height: 25
+  escalationDuration: 15
+  descalationDuration: 10
+  follow: 1
+  followInterval: 1
+  recolor: 1
+  recolorInterval: 1
+  rateOverTime: 5000

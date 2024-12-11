@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefab: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
   ambience: {fileID: 8300000, guid: 201ca451bbe2fcd4aabf00a47eb306d9, type: 3}
-  soundeffects: {fileID: 0}
+  soundeffect: {fileID: 0}
   amplifiContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
   condition: 1
   selectionProbability: 30
   retentionProbability: 50
   fogStart: 10
-  fogEnd: 25
+  fogEnd: 30
   height: 25
   escalationDuration: 15
-  descalationDuration: 0
+  descalationDuration: 10
   follow: 1
   followInterval: 1
   recolor: 1

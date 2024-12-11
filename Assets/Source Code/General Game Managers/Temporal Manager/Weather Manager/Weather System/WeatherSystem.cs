@@ -19,6 +19,8 @@ public class WeatherSystem : ScriptableObject
     [SerializeField] public AudioClip soundeffect;
     [Tooltip("The AmplifiContext Scriptable Object associated with this Weather System.")]
     [SerializeField] public AmplifiContext amplifiContext;
+    [Tooltip("Volume to apply to the audio source outside of the volume provided by Amplifi Context. Leave as 0 for no override.")]
+    [SerializeField] public float volumeOverride;
 
     [Header("Weather System Metadata")]
     [Tooltip("The WeatherCondition enum associated with this Weather System.")]
@@ -78,6 +80,11 @@ public class WeatherSystem : ScriptableObject
             emission = system.emission;
         }
 
+        if (amplifiContext != null && volumeOverride != 0.0f)
+        {
+            amplifiContext.SetVolume(volumeOverride);
+        }
+
         /* Assign Current Weather. */
         Vault.Data().currentWeatherCondition = WeatherConditionTranslator.WeatherConditionToString(condition);
     }
@@ -112,11 +119,11 @@ public class WeatherSystem : ScriptableObject
             coroutines.Clear();
         }
 
+        /* Decomission Weather System */
         if (system != null)
         {
             GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
 
-            /* Manually remove items from Amplifi registers. */
             Coroutine coroutine = AmplifiEngine.Core.GetCoroutineRegistry().GetRegistrant(amplifiID, unregister: true);
             if (coroutine != null)
             {

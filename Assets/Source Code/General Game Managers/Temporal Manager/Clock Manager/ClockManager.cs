@@ -17,7 +17,8 @@ public class ClockManager : MonoBehaviour
     public Action<int> onHourChanged;
     public Action<WeatherCondition?> onHourChangedWeatherCheck;
     public Action<int> onMinutesChanged;
-    public Action<string> onStandardTimeUpdate;
+    public Action<string> onStandardTimeBroadcast;
+    public Action<TimeOfDay> onTimeOfDayBroadcast;
     public Action<TimeOfDay, bool, bool> onTimeOfDayChanged;
 
     /* Coroutines */
@@ -45,7 +46,7 @@ public class ClockManager : MonoBehaviour
         currentInGameTime = initialTimeOffset;
         currentHour = DetermineHourOfDay();
         currentMinutes = DetermineMinutesOfDay();
-        currentTimeOfDay = TimeOfDayTranslator.StringToTimeOfDay(Vault.Data().currentTimeOfDay);
+        currentTimeOfDay = DetermineTimeOfDay();
 
         /* Subscribe to Check for New Time of Day when Hour Passes. */
         onHourChanged += NewTimeOfDayCheck;
@@ -55,7 +56,7 @@ public class ClockManager : MonoBehaviour
     {
         /* Fire off Initial Actions. */
         onMinutesChanged?.Invoke(currentMinutes);
-        onTimeOfDayChanged?.Invoke(currentTimeOfDay, true, false);
+        onTimeOfDayBroadcast?.Invoke(currentTimeOfDay);
 
         /* Start Clock. */
         cycle = StartCoroutine(Cycle());
@@ -78,7 +79,7 @@ public class ClockManager : MonoBehaviour
             Vault.Data().inGameTimeOfDay = (int)currentInGameTime;
 
             /* Emit Standard Time String. */
-            onStandardTimeUpdate?.Invoke(GetStandardTime());
+            onStandardTimeBroadcast?.Invoke(GetStandardTime());
 
             yield return null;
         }
@@ -120,10 +121,12 @@ public class ClockManager : MonoBehaviour
     private void NewTimeOfDayCheck(int hour)
     {
         TimeOfDay next = DetermineTimeOfDay();
+        Vault.Data().currentTimeOfDay = TimeOfDayTranslator.TimeOfDayToString(next);
         if (currentTimeOfDay != next)
         {
             currentTimeOfDay = next;
             onTimeOfDayChanged?.Invoke(currentTimeOfDay, false, false);
+            onTimeOfDayBroadcast?.Invoke(currentTimeOfDay);
         }
     }
 

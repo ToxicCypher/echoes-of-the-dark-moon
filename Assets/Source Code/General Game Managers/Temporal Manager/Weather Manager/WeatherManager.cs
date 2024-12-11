@@ -24,16 +24,16 @@ public class WeatherManager : MonoBehaviour
         weatherSystems.Add(clear);
         weatherSystems.Add(raining);
         weatherSystems.Add(storming);
-
-        /* Start is First Scene Start */
-        SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
-        GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
     }
 
     private void Start()
     {
         /* Determine Initial Weather Condition from Save Data. */
         TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
+
+        /* Start is First Scene Start */
+        SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
+        GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
     }
 
     private void CalibrateOnSceneLoad(Scene scene, LoadSceneMode mode)

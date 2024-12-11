@@ -12,8 +12,8 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += DrawTimeOfDay;
-        GlobalObjectController.TemporalManager.ClockManager.onStandardTimeUpdate += DrawStandardTimeAndDays;
+        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
+        GlobalObjectController.TemporalManager.ClockManager.onStandardTimeBroadcast += DrawStandardTimeAndDays;
     }
 
     private void OnDisable()
@@ -46,7 +46,7 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    private void DrawTimeOfDay(TimeOfDay timeOfDay, bool immediate, bool preserve)
+    private void DrawTimeOfDay(TimeOfDay timeOfDay)
     {
         timeOfDayText.text = timeOfDay.ToString();
     }
