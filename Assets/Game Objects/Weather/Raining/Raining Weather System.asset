@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Raining Weather System
   m_EditorClassIdentifier: 
   prefab: {fileID: 8505440393289724967, guid: c2b56a56375cc1e4baa2285e8c8f858e, type: 3}
+  subsystems: []
   ambience: {fileID: 8300000, guid: 201ca451bbe2fcd4aabf00a47eb306d9, type: 3}
-  soundeffect: {fileID: 0}
   amplifiContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
   volumeOverride: 0
   condition: 1
   selectionProbability: 30
-  retentionProbability: 50
+  retentionProbability: 40
+  rainingSelectionBias: 0
+  stormingSelectionBias: 10
   fogStart: 10
   fogEnd: 30
   height: 25

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VDM;
-using static UnityEditor.Progress;
 
 public class WeatherManager : MonoBehaviour
 {
@@ -90,14 +89,31 @@ public class WeatherManager : MonoBehaviour
         }
     }
 
-    public WeatherCondition SelectWeatherSystem()
+    private WeatherCondition SelectWeatherSystem()
     {
+        System.Random random = new System.Random();
+
+        if (current.rainingSelectionBias != 0)
+        {
+            if (random.Next(current.rainingSelectionBias) == 0)
+            {
+                return WeatherCondition.Raining;
+            }
+        }
+
+        else if (current.stormingSelectionBias != 0)
+        {
+            if (random.Next(current.stormingSelectionBias) == 0)
+            {
+                return WeatherCondition.Storming;
+            }
+        }
+
         float total = 0;
         foreach (WeatherSystem system in weatherSystems)
         {
             total += system.selectionProbability;
         }
-        System.Random random = new System.Random();
         float value = (float)(random.NextDouble() * total);
         foreach (WeatherSystem system in weatherSystems)
         {
@@ -111,7 +127,7 @@ public class WeatherManager : MonoBehaviour
         throw new InvalidOperationException("Failed to select a Wather System. Check the probabilities, they need to add up to 100%.");
     }
 
-    public void MapWeatherSystem(WeatherCondition? condition)
+    private void MapWeatherSystem(WeatherCondition? condition)
     {
         switch (condition)
         {

@@ -48,12 +48,18 @@ MonoBehaviour:
   lightningLight: {fileID: 6764817002077017597}
   thunderSound: {fileID: 8300000, guid: 026835dd0852f27489c9fd71b16ab580, type: 3}
   context: {fileID: 11400000, guid: 7027566c7d50e46428a6a3fd19303711, type: 2}
-  minInterval: 5
-  maxInterval: 15
-  flashDuration: 0.5
-  thunderDelayMin: 0.5
-  thunderDelayMax: 2
-  maxLightIntensity: 3
+  minimumInterval: 15
+  maximumInterval: 30
+  minimumFlashCount: 3
+  maximumFlashCount: 6
+  minimumFlashDuration: 0.03
+  maximumFlashDuration: 0.1
+  minimumFlickerSpeed: 15
+  maximumFlickerSpeed: 25
+  minimumThunderDelay: 0.2
+  maximumThunderDelay: 1.5
+  minimumLightIntensity: 0.8
+  maximumLightIntensity: 1.5
 --- !u!108 &6764817002077017597
 Light:
   m_ObjectHideFlags: 0

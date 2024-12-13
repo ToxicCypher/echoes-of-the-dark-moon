@@ -19,8 +19,10 @@ MonoBehaviour:
   amplifiContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
   volumeOverride: 0.15
   condition: 2
-  selectionProbability: 10
+  selectionProbability: 0
   retentionProbability: 15
+  rainingSelectionBias: 1
+  stormingSelectionBias: 3
   fogStart: 10
   fogEnd: 22.5
   height: 25

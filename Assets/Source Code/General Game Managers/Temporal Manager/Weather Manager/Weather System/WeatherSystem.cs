@@ -34,6 +34,12 @@ public class WeatherSystem : ScriptableObject
     [Range(0, 100)]
     [SerializeField] public float retentionProbability;
 
+    [Header("Weather System Bias")]
+    [Tooltip("Apply bias towards selecting raining next. [0 = No bias, 1+ = bias] For example, 32 would have a 1/32 chance of returning a raining condition and skipping selection.")]
+    [SerializeField] public int rainingSelectionBias;
+    [Tooltip("Apply bias towards selecting storming next. [0 = No bias, 1+ = bias] For example, 32 would have a 1/32 chance of returning a raining condition and skipping selection.")]
+    [SerializeField] public int stormingSelectionBias;
+
     [Header("Weather System Behaviour")]
     [Tooltip("The distance at which the fog begins.")]
     [SerializeField] public float fogStart;

@@ -2,23 +2,43 @@ using UnityEngine;
 using Amplifi;
 using System.Collections;
 
-public class ThunderLightingEffect : MonoBehaviour
+public class ThunderSimulator : MonoBehaviour
 {
-    public Light lightningLight;
-    public AudioClip thunderSound;
-    public AmplifiContext context;
+    [Header("Thunder Components")]
+    [SerializeField] private Light lightningLight;
+    [SerializeField] private AudioClip thunderSound;
+    [SerializeField] private AmplifiContext context;
+
+    [Header("Thunder Attributes [Interval]")]
+    [SerializeField] private float minimumInterval;
+    [SerializeField] private float maximumInterval;
+
+    [Header("Thunder Attributes [Flash Count]")]
+    [SerializeField] private int minimumFlashCount;
+    [SerializeField] private int maximumFlashCount;
+
+    [Header("Thunder Attributes [Flash Length / Duration]")]
+    [SerializeField] private float minimumFlashDuration;
+    [SerializeField] private float maximumFlashDuration;
+
+    [Header("Thunder Attributes [Flicker Speed]")]
+    [SerializeField] private float minimumFlickerSpeed;
+    [SerializeField] private float maximumFlickerSpeed;
+
+    [Header("Thunder Attributes [SFX Delay]")]
+    [SerializeField] private float minimumThunderDelay;
+    [SerializeField] private float maximumThunderDelay;
+
+    [Header("Thunder Attributes [Light Intensity]")]
+    [SerializeField] private float minimumLightIntensity;
+    [SerializeField] private float maximumLightIntensity;
 
     /* Private Members */
-    private float minInterval = 15f;
-    private float maxInterval = 30f;
-    private float flashDuration = 0.2f;
-    private float thunderDelayMin = 0.5f;
-    private float thunderDelayMax = 2f;
-    private float maxLightIntensity = 2.0f;
     private float nextThunderTime;
-
-    void Start()
+    
+        void Start()
     {
+        /* Schedule initial thunder. */
         ScheduleNextThunder();
     }
 
@@ -33,45 +53,41 @@ public class ThunderLightingEffect : MonoBehaviour
 
     private void ScheduleNextThunder()
     {
-        nextThunderTime = Time.time + Random.Range(minInterval, maxInterval);
+        nextThunderTime = Time.time + Random.Range(minimumInterval, maximumInterval);
     }
 
     private IEnumerator TriggerThunderEffect()
     {
-        int flashCount = Random.Range(1, 3);
-        for (int i = 0; i < flashCount; i++)
+        /* Generate Flash Count */
+        for (int i = 0; i < Random.Range(minimumFlashCount, maximumFlashCount); i++)
         {
-            float flashTime = Random.Range(0.05f, flashDuration);
-            float flickerSpeed = 20f; 
 
-            float elapsedTime = 0f;
+            /* Generate Flash Duration */
+            float duration = Random.Range(minimumFlashDuration, maximumFlashDuration);
+            float elapsed = 0f;
 
-            while (elapsedTime < flashTime)
+            /* Perform Flicker */
+            while (elapsed < duration)
             {
-                elapsedTime += Time.deltaTime;
-
-                float flickerIntensity = Mathf.PerlinNoise(Time.time * flickerSpeed, 0f) * maxLightIntensity;
-                lightningLight.intensity = flickerIntensity;
-
+                TimeUtils.GetDeltaTime(duration, ref elapsed);
+                float intensity = Mathf.PerlinNoise(Time.time * Random.Range(minimumFlickerSpeed, maximumFlickerSpeed), 0f) * Random.Range(minimumLightIntensity, maximumLightIntensity);
+                lightningLight.intensity = intensity;
                 lightningLight.enabled = true;
                 yield return null;
             }
 
+            /* Reset to Original State */
             lightningLight.enabled = false;
             yield return new WaitForSeconds(Random.Range(0.05f, 0.2f));
         }
 
-        float thunderDelay = Random.Range(thunderDelayMin, thunderDelayMax);
-        yield return new WaitForSeconds(thunderDelay);
+        /* Delay Between Flash and SFX */
+        yield return new WaitForSeconds(Random.Range(minimumThunderDelay, maximumThunderDelay));
 
+        /* Play Thunder SFX */
         if (thunderSound != null)
         {
             AmplifiEngine.Core.InvokeSoundEffect(thunderSound);
         }
-    }
-
-    private void OnDestroy()
-    {
-        
     }
 }
