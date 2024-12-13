@@ -16,6 +16,7 @@ MonoBehaviour:
   ambience: {fileID: 0}
   soundeffect: {fileID: 0}
   amplifiContext: {fileID: 0}
+  volumeOverride: 0
   condition: 0
   selectionProbability: 60
   retentionProbability: 10

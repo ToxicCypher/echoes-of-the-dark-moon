@@ -11,12 +11,12 @@ public class WeatherSystem : ScriptableObject
     [Header("Weather System Prefab")]
     [Tooltip("A Prefab containing the particle system and other associated components.")]
     [SerializeField] public GameObject prefab;
+    [Tooltip("A list of additional prefabs to load.")]
+    [SerializeField] public List<GameObject> subsystems;
 
     [Header("Weather System Audio")]
     [Tooltip("The ambience associated with this Weather System.")]
     [SerializeField] public AudioClip ambience;
-    [Tooltip("The SFX associated with this Weather System.")]
-    [SerializeField] public AudioClip soundeffect;
     [Tooltip("The AmplifiContext Scriptable Object associated with this Weather System.")]
     [SerializeField] public AmplifiContext amplifiContext;
     [Tooltip("Volume to apply to the audio source outside of the volume provided by Amplifi Context. Leave as 0 for no override.")]
@@ -68,6 +68,7 @@ public class WeatherSystem : ScriptableObject
     private ParticleSystem.EmissionModule emission;
     private Guid amplifiID;
     private AudioSource source;
+    private List<GameObject> instancedSubsystems = new List<GameObject>();
 
     public void Init(Transform parent)
     {
@@ -138,6 +139,10 @@ public class WeatherSystem : ScriptableObject
             }
         }
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
+        foreach (GameObject instance in instancedSubsystems)
+        {
+            GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(instance, descalationDuration * 0.25f));
+        }
     }
 
     private IEnumerator UpdateParticleEmissions(float target, float duration, bool initial)
@@ -150,6 +155,11 @@ public class WeatherSystem : ScriptableObject
             yield return null;
         }
         emission.rateOverTime = target;
+
+        foreach (GameObject subsystem in subsystems)
+        {
+            instancedSubsystems.Add(Instantiate(subsystem, root.transform));
+        }
     }
 
     private IEnumerator RecolorParticles()

@@ -16,6 +16,7 @@ MonoBehaviour:
   ambience: {fileID: 8300000, guid: 201ca451bbe2fcd4aabf00a47eb306d9, type: 3}
   soundeffect: {fileID: 0}
   amplifiContext: {fileID: 11400000, guid: 80753288e9e58d945998e931f0ab4408, type: 2}
+  volumeOverride: 0
   condition: 1
   selectionProbability: 30
   retentionProbability: 50
