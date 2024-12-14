@@ -37,7 +37,7 @@ public class DebugMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Dash))
+        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);

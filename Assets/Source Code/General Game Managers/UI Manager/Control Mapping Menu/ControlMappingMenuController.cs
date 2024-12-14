@@ -19,7 +19,7 @@ public class ControlMappingMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Dash))
+        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);

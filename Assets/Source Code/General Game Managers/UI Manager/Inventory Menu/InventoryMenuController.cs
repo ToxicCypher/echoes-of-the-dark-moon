@@ -35,13 +35,13 @@ public class InventoryMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Dash))
+        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
+        else if (GlobalObjectController.InputManager.GetButtonPress(InputType.Start))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
@@ -58,7 +58,7 @@ public class InventoryMenuController : MonoBehaviour
         cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Jump))
+        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Jump))
         {
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
             ItemDefinition item = GetItemDefinition();

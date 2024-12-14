@@ -32,7 +32,7 @@ public class PauseMenuController : MonoBehaviour
         if (EventSystem.current.sendNavigationEvents == false) { return; }
 
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Dash))
+        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
         {
             EventSystem.current.sendNavigationEvents = false;
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
@@ -44,7 +44,7 @@ public class PauseMenuController : MonoBehaviour
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
+        else if (GlobalObjectController.InputManager.GetButtonPress(InputType.Select))
         {
             EventSystem.current.sendNavigationEvents = false;
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);

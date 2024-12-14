@@ -24,7 +24,8 @@ public class InputManager : MonoBehaviour
     private void Awake()
     {
         input = new PlayerInputSystem();
-        input.Player.Enable();
+        Enable();
+
         move = input.Player.Move;
         look = input.Player.Look;
         slot1 = input.Player.Slot1;
@@ -40,22 +41,7 @@ public class InputManager : MonoBehaviour
         slot6 = input.Player.Slot6;
     }
 
-    public Vector2 GetDirectionalInput(InputType input)
-    {
-        switch (input)
-        {
-            case InputType.Move:
-                return move.ReadValue<Vector2>();
-            case InputType.Look:
-                return look.ReadValue<Vector2>();
-            case InputType.Slot6:
-                return slot6.ReadValue<Vector2>();
-            default:
-                throw new System.Exception($"InputType {input.ToString()} is not currently supported.");
-        }
-    }
-
-    public bool GetTriggerInput(InputType input)
+    public bool GetButtonPress(InputType input)
     {
         switch (input)
         {
@@ -147,5 +133,15 @@ public class InputManager : MonoBehaviour
     public PlayerInputSystem GetPlayerInputSystem()
     {
         return input;
+    }
+
+    public void Enable()
+    {
+        input.Enable();
+    }
+
+    public void Disable()
+    {
+        input.Disable();
     }
 }
