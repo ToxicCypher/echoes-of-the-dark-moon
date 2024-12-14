@@ -15,15 +15,4 @@ public class RotationManager : MonoBehaviour
             GlobalObjectController.Player.transform.eulerAngles = rotation;
         }
     }
-
-    /* Functions in this sub-class pertain to TransientState functionality. */
-    public class Overriden
-    {
-        public static void SetRotation(float targetYRotation)
-        {
-            float rotationSmoothVelocity = 0.0f;
-            rotation = new Vector3(GlobalObjectController.Player.transform.eulerAngles.x, Mathf.SmoothDampAngle(GlobalObjectController.Player.transform.eulerAngles.y, targetYRotation, ref rotationSmoothVelocity, GlobalObjectController.Player.config.rotationDuration), GlobalObjectController.Player.transform.eulerAngles.z);
-            GlobalObjectController.Player.transform.eulerAngles = rotation;
-        }
-    }
 }

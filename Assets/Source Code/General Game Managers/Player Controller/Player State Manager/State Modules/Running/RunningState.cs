@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -34,6 +35,8 @@ public class RunningState : BaseState
     {
         jumpInput = false;
         AnimationManager.CrossfadeAnimation();
+        GlobalObjectController.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+        GlobalObjectController.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
     }
 
     public override void OnEnableState(StateManagerCore core)
@@ -43,7 +46,6 @@ public class RunningState : BaseState
 
     public override void UpdateState(StateManagerCore core)
     {
-        GetInput();
         RotationManager.SetRotation(moveInput);
         MovementManager.ApplyGravity();
         DirectionManager.SetDirection(moveInput);
@@ -109,10 +111,21 @@ public class RunningState : BaseState
         }
     }
 
-    private void GetInput()
+    private void OnJump(InputAction.CallbackContext context)
     {
-        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.Move);
-        jumpInput = GlobalObjectController.InputManager.GetTriggerInput(InputType.Jump);
+        jumpInput = context.ReadValueAsButton();
+    }
+
+    private void OnMove(InputAction.CallbackContext context)
+    {
+        if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
+        {
+            moveInput = context.ReadValue<Vector2>();
+        }
+        else
+        {
+            moveInput = Vector2.zero;
+        }
         MoveInputTracker.RecordMoveInput(moveInput);
     }
 }

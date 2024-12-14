@@ -1,4 +1,5 @@
 using Cinemachine;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(StateManagerConfig))]
@@ -29,11 +30,11 @@ public class StateManagerCore : MonoBehaviour
 
     private void Awake()
     {
-    }
+
+    }   
 
     void Start()
     {
-
         StateTranslator.DetermineStartingState(startingState);
     }
 

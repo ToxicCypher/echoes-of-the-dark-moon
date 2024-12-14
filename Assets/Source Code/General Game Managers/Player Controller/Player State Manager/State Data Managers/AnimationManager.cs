@@ -23,15 +23,6 @@ public static class AnimationManager
         GlobalObjectController.Player.animator.SetBool(StateMetadataInterface.GetStateAnimation(), false);
     }
 
-    /* Functions in this sub-class pertain to TransientState functionality. */
-    public class Overriden
-    {
-        public static void CrossfadeAnimation(int animation)
-        {
-            GlobalObjectController.Player.animator.CrossFadeInFixedTime(animation, 0.25f, 0);
-        }
-    }
-
     public static IEnumerator AnimationClipTimer(AnimationClip clip, bool delay, System.Action<bool> callback)
     {
         if (delay == true)

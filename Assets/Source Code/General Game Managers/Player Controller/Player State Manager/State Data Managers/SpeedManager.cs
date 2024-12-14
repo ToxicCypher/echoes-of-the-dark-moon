@@ -34,14 +34,4 @@ public class SpeedManager : MonoBehaviour
         MovementManager.movement.z *= currentSpeed;
         MovementManager.movement.x *= currentSpeed;
     }
-
-    /* Functions in this sub-class pertain to TransientState functionality. */
-    public class Overriden
-    {
-        public static void SetSmoothSpeed(float targetSpeed)
-        {
-            float speedModifier = StateStyleTranslator.DetermineStyleModifier();
-            currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, speedModifier * Time.deltaTime);
-        }
-    }
 }

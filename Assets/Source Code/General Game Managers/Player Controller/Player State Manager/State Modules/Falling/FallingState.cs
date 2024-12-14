@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [System.Serializable]
 public class FallingState : BaseState
@@ -48,6 +50,7 @@ public class FallingState : BaseState
         {
             gravityMagnitude = 3.0f;
         }
+        GlobalObjectController.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
     }
 
     public override void OnEnableState(StateManagerCore core)
@@ -57,7 +60,6 @@ public class FallingState : BaseState
 
     public override void UpdateState(StateManagerCore core)
     {
-        GetInput();
         RotationManager.SetRotation(moveInput);
         if (core.controller.velocity.y > 0.0f)
         {
@@ -131,9 +133,16 @@ public class FallingState : BaseState
         }
     }
 
-    private void GetInput()
+    private void OnMove(InputAction.CallbackContext context)
     {
-        moveInput = GlobalObjectController.InputManager.GetDirectionalInput(InputType.Move);
+        if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
+        {
+            moveInput = context.ReadValue<Vector2>();
+        }
+        else
+        {
+            moveInput = Vector2.zero;
+        }
         MoveInputTracker.RecordMoveInput(moveInput);
     }
 }

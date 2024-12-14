@@ -33,16 +33,4 @@ public class DirectionManager : MonoBehaviour
             }
         }
     }
-
-    /* Functions in this sub-class pertain to TransientState functionality. */
-    public class Overriden
-    {
-        public static void SetDirection()
-        {
-            float directionModifier = StateStyleTranslator.DetermineStyleModifier();
-            direction = Vector3.MoveTowards(direction, GlobalObjectController.Player.transform.forward, directionModifier * Time.deltaTime);
-            MovementManager.movement.x = direction.x;
-            MovementManager.movement.z = direction.z;
-        }
-    }
 }

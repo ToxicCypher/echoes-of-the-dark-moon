@@ -7,16 +7,16 @@
             "actions": [
                 {
                     "name": "Move",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "d44da9ee-de21-484d-94a7-36e7166ad4eb",
                     "expectedControlType": "Vector2",
-                    "processors": "",
+                    "processors": "StickDeadzone",
                     "interactions": "",
                     "initialStateCheck": true
                 },
                 {
                     "name": "Look",
-                    "type": "Value",
+                    "type": "PassThrough",
                     "id": "0f5396f9-900b-4824-97b3-901d05e75171",
                     "expectedControlType": "Vector2",
                     "processors": "",
