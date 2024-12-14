@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using VDM;
 using TMPro;
 using Amplifi;
+using System;
 
 public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
 {
@@ -75,7 +76,7 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         {
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
         }
-        GlobalObjectController.AudioManager.SetMusicVolume(musicVolumeSlider.value);
+        GlobalObjectController.UIManager.onMusicVolumeChanged?.Invoke(musicVolumeSlider.value, false);
     }
 
     public void OnSFXVolumeChanged()
@@ -84,7 +85,7 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         {
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
         }
-        GlobalObjectController.AudioManager.SetSFXVolume(sfxVolumeSlider.value);
+        GlobalObjectController.UIManager.onSFXVolumeChanged?.Invoke(sfxVolumeSlider.value, false);
     }
 
     public void OnAmbienceVolumeChanged()
@@ -93,7 +94,7 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         {
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
         }
-        GlobalObjectController.AudioManager.SetAmbienceVolume(ambienceVolumeSlider.value);
+        GlobalObjectController.UIManager.onAmbienceVolumeChanged?.Invoke(ambienceVolumeSlider.value, false);
     }
 
     public void OnScreenBrightnessChanged()
@@ -102,12 +103,12 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         {
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
         }
-        GlobalObjectController.GraphicsManager.UpdateScreenBrightness(screenBrightnessSlider.value);
+        GlobalObjectController.UIManager.onScreenBrightnessChanged?.Invoke(screenBrightnessSlider.value);
     }
 
     public void OnScreenResolutionChanged(int index)
     {
-        GlobalObjectController.GraphicsManager.UpdateScreenResolution(ResolutionUtils.GetResolutionFromIndex(index));
+        GlobalObjectController.UIManager.onScreenResolutionChanged?.Invoke(ResolutionUtils.GetResolutionFromIndex(index));
     }
 
     public void OnControlMapping()

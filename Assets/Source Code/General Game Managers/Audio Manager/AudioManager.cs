@@ -1,6 +1,7 @@
 using UnityEngine;
 using VDM;
 using UnityEngine.Audio;
+using UnityEngine.Playables;
 
 public class AudioManager : MonoBehaviour
 {
@@ -17,6 +18,19 @@ public class AudioManager : MonoBehaviour
     [Header("Exposed Mixer Parameters")]
     [SerializeField] private AudioMixerSnapshot menuingMixerSnapshot;
     [SerializeField] private AudioMixerSnapshot inGameMixerSnapshot;
+
+    private void Awake()
+    {
+        /* Subscribe to Delegates */
+        GlobalObjectController.UIManager.onMusicVolumeChanged -= SetMusicVolume;
+        GlobalObjectController.UIManager.onMusicVolumeChanged += SetMusicVolume;
+
+        GlobalObjectController.UIManager.onAmbienceVolumeChanged -= SetAmbienceVolume;
+        GlobalObjectController.UIManager.onAmbienceVolumeChanged += SetAmbienceVolume;
+
+        GlobalObjectController.UIManager.onSFXVolumeChanged -= SetSFXVolume;
+        GlobalObjectController.UIManager.onSFXVolumeChanged += SetSFXVolume;
+    }
 
     private void Start()
     {
@@ -45,7 +59,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Get Music Volume from Mixer. */
-    public float GetMusicVolume()
+    private float GetMusicVolume()
     {
         float volume = 0.0f;
         if (mixer.GetFloat(musicVolumeParameter, out volume) == true)
@@ -59,7 +73,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Set Music Volume in Mixer & Persist the Value. */
-    public void SetMusicVolume(float targetVolume, bool bypassPersistence = false)
+    private void SetMusicVolume(float targetVolume, bool bypassPersistence = false)
     {
         if (GetMusicVolume() != targetVolume)
         {
@@ -69,7 +83,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Get Ambience Volume from Mixer. */
-    public float GetAmbienceVolume()
+    private float GetAmbienceVolume()
     {
         float volume = 0.0f;
         if (mixer.GetFloat(ambienceVolumeParameter, out volume) == true)
@@ -83,7 +97,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Set Ambience Volume in Mixer & Persist the Value. */
-    public void SetAmbienceVolume(float targetVolume, bool bypassPersistence = false)
+    private void SetAmbienceVolume(float targetVolume, bool bypassPersistence = false)
     {
         if (GetAmbienceVolume() != targetVolume)
         {
@@ -93,7 +107,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Get SFX Volume from Mixer. */
-    public float GetSFXVolume()
+    private float GetSFXVolume()
     {
         float volume = 0.0f;
         if (mixer.GetFloat(sfxVolumeParameter, out volume) == true)
@@ -107,7 +121,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /* Set SFX Volume in Mixer & Persist the Value. */
-    public void SetSFXVolume(float targetVolume, bool bypassPersistence = false)
+    private void SetSFXVolume(float targetVolume, bool bypassPersistence = false)
     {
         if (GetSFXVolume() != targetVolume)
         {

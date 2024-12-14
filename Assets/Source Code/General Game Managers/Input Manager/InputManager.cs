@@ -108,6 +108,7 @@ public class InputManager : MonoBehaviour
     public void Subscribe(Action<InputAction.CallbackContext> function, InputType input, bool performed = false, bool started = false, bool canceled = false)
     {
         InputAction action = GetAction(input);
+        Unsubscribe(function, input, action);
         if (performed)
         {
             action.performed += function;
@@ -122,9 +123,12 @@ public class InputManager : MonoBehaviour
         }
     }
 
-    public void Unsubscribe(Action<InputAction.CallbackContext> function, InputType input)
+    public void Unsubscribe(Action<InputAction.CallbackContext> function, InputType input, InputAction action = null)
     {
-        InputAction action = GetAction(input);
+        if (action != null)
+        {
+            action = GetAction(input);
+        }
         action.performed -= function;
         action.started -= function;
         action.canceled -= function;

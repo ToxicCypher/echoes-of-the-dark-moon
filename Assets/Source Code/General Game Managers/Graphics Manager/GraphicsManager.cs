@@ -1,13 +1,9 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using VDM;
 
 public class GraphicsManager : MonoBehaviour
 {
-    /*
-    2. Will want to create functionality for interpolating between displayed graphical values like Fog, Skybox, etc.
-     */
 
     [Header("Post Processing Configuration")]
     [SerializeField] private PostProcessVolume ppv;
@@ -15,11 +11,21 @@ public class GraphicsManager : MonoBehaviour
     [Header("Internal Settings")]
     [SerializeField] private int framerate;
 
-    private void Start()
+    private void Awake()
     {
         /* Lock Framerate. */
         Application.targetFrameRate = framerate;
 
+        /* Subscribe to Delegates */
+        GlobalObjectController.UIManager.onScreenBrightnessChanged -= UpdateScreenBrightness;
+        GlobalObjectController.UIManager.onScreenBrightnessChanged += UpdateScreenBrightness;
+
+        GlobalObjectController.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
+        GlobalObjectController.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
+    }
+
+    private void Start()
+    {
         /* Initialize Graphics Settings. */
         UpdateScreenBrightness(Vault.Data().screenBrightness);
 
@@ -29,7 +35,7 @@ public class GraphicsManager : MonoBehaviour
         }
     }
 
-    public void UpdateScreenBrightness(float brightness, float contrast = 1.0f)
+    private void UpdateScreenBrightness(float brightness)
     {
         if (GetScreenBrightness() == brightness) { return; }
         ppv.profile.GetSetting<ColorGrading>().postExposure.value = brightness;
@@ -37,7 +43,7 @@ public class GraphicsManager : MonoBehaviour
 
     }
 
-    public float GetScreenBrightness()
+    private float GetScreenBrightness()
     {
         if (ppv.profile.TryGetSettings(out ColorGrading colorGrading))
         {
@@ -49,7 +55,7 @@ public class GraphicsManager : MonoBehaviour
         }
     }
 
-    public void UpdateScreenResolution(Vector2Int resolution)
+    private void UpdateScreenResolution(Vector2Int resolution)
     {
         if (Vault.Data().resolution == resolution) { return; }
         Screen.SetResolution(resolution.x, resolution.y, true);

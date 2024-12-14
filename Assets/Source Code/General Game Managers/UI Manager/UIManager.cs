@@ -1,13 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Amplifi;
+using System;
 
 
 public class UIManager : MonoBehaviour
 {
+    /* delegates */
+    public Action<float> onScreenBrightnessChanged;
+    public Action<Vector2Int> onScreenResolutionChanged;
+    public Action<float, bool> onMusicVolumeChanged;
+    public Action<float, bool> onAmbienceVolumeChanged;
+    public Action<float, bool> onSFXVolumeChanged;
 
     /* Eventually, these scene names could be mapped to Enums. Until we have solidified UI plans, this will do. */
-	[Header("UI Scenes (UI Registry Managed)")]
+    [Header("UI Scenes (UI Registry Managed)")]
     [SerializeField] public GameObject pauseMenu;
     [SerializeField] public GameObject inventoryMenu;
     [SerializeField] public GameObject settingsMenu;
