@@ -1633,7 +1633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseSnapshot: {fileID: 24500006, guid: 66553cb51d65a854fab6a0282297164b, type: 2}
-  baseTrack: {fileID: 8300000, guid: 1aec0a47b717d1b4f81aed652565b515, type: 3}
+  baseTrack: {fileID: 8300000, guid: a247ba8c7781f9843b127700ce60144e, type: 3}
   baseTrackContext: {fileID: 11400000, guid: 166fe88db3e564146b519ad911f0edd9, type: 2}
   initialAudioEscalation: 10
   duplicateLimit: 10
