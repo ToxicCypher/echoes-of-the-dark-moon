@@ -30,44 +30,58 @@ public class StateManagerCore : MonoBehaviour
 
     private void Awake()
     {
-
-    }   
+    }
 
     void Start()
     {
+        /* Subscribe to Delegates */
+        GlobalObjectController.GameManager.onCutScene -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onCutScene += () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onPause -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onPause += () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onViewingInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onViewingInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
+        GlobalObjectController.GameManager.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
+        GlobalObjectController.GameManager.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
+
         StateTranslator.DetermineStartingState(startingState);
     }
 
     void Update()
     {
-        /* Refuse Update When GameState is not Correct. */
-        if (GlobalObjectController.GameManager.GetGameState() == GameState.Paused) { return; }
-        if (GlobalObjectController.GameManager.GetGameState() == GameState.ViewingInventory) { return; }
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.UpdateState(this);
     }
 
     void LateUpdate()
     {
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.LateUpdateState(this);
     }
 
     void FixedUpdate()
     {
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.FixedUpdateState(this);
     }
 
     void OnCollisionEnter(Collision collision)
     {
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.OnCollisionEnter(this, collision);
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.OnTriggerEnter(this, other);
     }
 
     private void OnTriggerExit(Collider other)
     {
+        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.OnTriggerExit(this, other);
     }
 
