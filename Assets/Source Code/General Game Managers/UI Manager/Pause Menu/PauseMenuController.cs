@@ -44,7 +44,7 @@ public class PauseMenuController : MonoBehaviour
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
         {
             EventSystem.current.sendNavigationEvents = false;
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);

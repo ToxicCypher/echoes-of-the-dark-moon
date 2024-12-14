@@ -41,7 +41,7 @@ public class InventoryMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
         {
             UIRegistry.Activate(GlobalObjectController.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);

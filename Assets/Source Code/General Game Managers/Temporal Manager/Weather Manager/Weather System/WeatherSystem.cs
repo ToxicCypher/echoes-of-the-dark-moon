@@ -141,7 +141,7 @@ public class WeatherSystem : ScriptableObject
 
             if (source != null)
             {
-                GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(AdjustVolume(descalationDuration));
+                GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(AdjustSystemVolume(descalationDuration));
             }
         }
         GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
@@ -216,7 +216,7 @@ public class WeatherSystem : ScriptableObject
         RenderSettings.fogEndDistance = target;
     }
 
-    private IEnumerator AdjustVolume(float duration, float targetVolume = 0.0f)
+    private IEnumerator AdjustSystemVolume(float duration, float targetVolume = 0.0f)
     {
         /* Adjust volume of the Stray AudioSource. */
         float elapsed = 0.0f;

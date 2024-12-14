@@ -26,7 +26,7 @@ public class HUDController : MonoBehaviour
         /* If not in HUD - Disregard Start/Select input. */
         if (UIRegistry.GetRegisterData(GlobalObjectController.UIManager.hud).active == false) { return; }
 
-        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
+        if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
         {
             /* Can only "Pause" into menu. */
             if (GlobalObjectController.GameManager.GetGameState() == GameState.Paused) { return; }
@@ -36,7 +36,7 @@ public class HUDController : MonoBehaviour
             AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetMenuingMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
             UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
         }
-        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Select))
+        else if (GlobalObjectController.InputManager.GetTriggerInput(InputType.Start))
         {
             /* Can only "Select" into menu. */
             if (GlobalObjectController.GameManager.GetGameState() == GameState.ViewingInventory) { return; }
