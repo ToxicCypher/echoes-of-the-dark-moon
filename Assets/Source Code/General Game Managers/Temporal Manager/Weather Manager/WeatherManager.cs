@@ -31,7 +31,9 @@ public class WeatherManager : MonoBehaviour
         TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
 
         /* Start is First Scene Start */
+        SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
         SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
+        GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck -= TransitionWeatherSystem; /* Mid Scene */
         GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
     }
 

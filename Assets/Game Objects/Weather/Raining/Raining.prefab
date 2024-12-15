@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6380784741104179017}
   - component: {fileID: 6699644925478341484}
   - component: {fileID: 7613245900657615491}
+  - component: {fileID: 7980556808600150872}
   m_Layer: 0
   m_Name: Raining
   m_TagString: Untagged
@@ -3693,14 +3694,14 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     range: {x: 0, y: 1}
   CollisionModule:
-    enabled: 0
+    enabled: 1
     serializedVersion: 4
     type: 1
     collisionMode: 0
     colliderForce: 0
     multiplyColliderForceByParticleSize: 0
     multiplyColliderForceByParticleSpeed: 0
-    multiplyColliderForceByCollisionAngle: 1
+    multiplyColliderForceByCollisionAngle: 0
     m_Planes: []
     m_Dampen:
       serializedVersion: 2
@@ -3811,7 +3812,7 @@ ParticleSystem:
     m_EnergyLossOnCollision:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -3861,16 +3862,16 @@ ParticleSystem:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-    minKillSpeed: 0
-    maxKillSpeed: 1
+    minKillSpeed: 1000
+    maxKillSpeed: 1000
     radiusScale: 1
     collidesWith:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 144
     maxCollisionShapes: 256
     quality: 2
     voxelSize: 0.5
-    collisionMessages: 0
+    collisionMessages: 1
     collidesWithDynamic: 1
     interiorCollisions: 0
   TriggerModule:
@@ -4830,3 +4831,25 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!114 &7980556808600150872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8505440393289724967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5f690c7d1addec4f9c7d3a58b423247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ripple: {fileID: 5107021646735665818, guid: 58719cc220d5f0843aa5dcf1bde161cf, type: 3}
+  rippleMask:
+    serializedVersion: 2
+    m_Bits: 16
+  splash: {fileID: 5107021646735665818, guid: 89a2ea476941724498bf16073c824d27, type: 3}
+  splashMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  spawnProbability: 30
+  timeToLive: 0.417

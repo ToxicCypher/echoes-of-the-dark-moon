@@ -38,7 +38,9 @@ public class DaylightManager : MonoBehaviour
     private void Awake()
     {
         /* Start is First Scene Start */
+        SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
         SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
+        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged -= UpdateDaylight; /* Mid Scene */
         GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight; /* Mid Scene */
     }
 

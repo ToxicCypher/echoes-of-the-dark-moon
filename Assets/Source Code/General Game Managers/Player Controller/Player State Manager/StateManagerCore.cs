@@ -28,10 +28,6 @@ public class StateManagerCore : MonoBehaviour
     [SerializeField] public JumpingState Jumping;
     [SerializeField] public FallingState Falling;
 
-    private void Awake()
-    {
-    }
-
     void Start()
     {
         /* Subscribe to Delegates */

@@ -12,7 +12,9 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
+        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
         GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
+        GlobalObjectController.TemporalManager.ClockManager.onStandardTimeBroadcast -= DrawStandardTimeAndDays;
         GlobalObjectController.TemporalManager.ClockManager.onStandardTimeBroadcast += DrawStandardTimeAndDays;
     }
 
