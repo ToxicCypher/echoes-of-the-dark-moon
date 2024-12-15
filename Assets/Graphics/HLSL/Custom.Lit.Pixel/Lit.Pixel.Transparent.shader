@@ -26,7 +26,7 @@ Shader "Custom/Lit/Pixel/Transparent"
 
         [Header(General Settings)]
         _BlendIntensity ("Alpha Blend Intensity", Range(0.0, 1.0)) = 1.0
-        _Rotation ("Texture Rotation", Range(0.0, 10.0)) = 0.0
+        _Rotation ("Texture Rotation", Range(-10.0, 10.0)) = 0.0
     }
 
     SubShader
