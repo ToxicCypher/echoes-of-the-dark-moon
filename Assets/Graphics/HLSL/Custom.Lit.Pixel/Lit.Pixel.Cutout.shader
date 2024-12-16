@@ -152,7 +152,7 @@ Shader "Custom/Lit/Pixel/Cutout"
 
             mainUV = RotateUV(mainUV, rotation, float2(0.5, 0.5));
 
-            float2 causticScrollOffset = _CausticScrollSpeed.xy * _Time.y;
+            float2 causticScrollOffset = frac(_CausticScrollSpeed.xy * _Time.y);
             float2 causticUV = IN.uv_MainTex * _CausticTex_ST.xy + _CausticTex_ST.zw + causticScrollOffset;
             causticUV = RotateUV(causticUV, rotation, float2(0.5, 0.5));
 

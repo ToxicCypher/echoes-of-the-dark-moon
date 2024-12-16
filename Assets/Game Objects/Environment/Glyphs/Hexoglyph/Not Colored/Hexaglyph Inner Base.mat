@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Hexaglyph Inner Base
-  m_Shader: {fileID: 4800000, guid: 0f8db3dcc04a15946aedba132572943b, type: 3}
+  m_Shader: {fileID: 4800000, guid: 4855bccba0ea29142a8f11ed27c58dc5, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -84,16 +84,16 @@ Material:
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
-    - _Transparency: 0.194
+    - _Transparency: 0.075
     - _UVSec: 0
     - _VertexColorHueShift: 0
     - _ZWrite: 1
     m_Colors:
-    - _CausticColor: {r: 1.6223598, g: 0, b: 85.445015, a: 1}
-    - _CausticScrollSpeed: {r: 0.01, g: 0.01, b: 0.01, a: 0.01}
+    - _CausticColor: {r: 0.40558994, g: 0, b: 21.361254, a: 1}
+    - _CausticScrollSpeed: {r: 0.005, g: 0.005, b: 0.005, a: 0.005}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color1: {r: 11.905883, g: 0, b: 127.999985, a: 1}
-    - _Color2: {r: 1.9761996, g: 0, b: 76.15006, a: 1}
+    - _Color1: {r: 2.2294352, g: 0, b: 23.968628, a: 1}
+    - _Color2: {r: 0.6017666, g: 0, b: 4, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _ScrollSpeed: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
