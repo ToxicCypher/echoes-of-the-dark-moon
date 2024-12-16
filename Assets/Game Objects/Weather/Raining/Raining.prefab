@@ -4850,6 +4850,6 @@ MonoBehaviour:
   splash: {fileID: 5107021646735665818, guid: 89a2ea476941724498bf16073c824d27, type: 3}
   splashMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 129
   spawnProbability: 30
   timeToLive: 0.417
