@@ -67,17 +67,17 @@ Material:
     - _Flow_Speed: 0.4
     - _LerpSpeed: 3.78
     - _RandomFlickerScale: 0
-    - _Rotation: 1
-    - _Transparency: 0.292
+    - _Rotation: 100
+    - _Transparency: 0.376
     - _VertexColorHueShift: 0
     m_Colors:
     - _CausticColor: {r: 0, g: 0.1981132, b: 0.13303967, a: 1}
-    - _CausticScrollSpeed: {r: -0.05, g: -0.05, b: -0.05, a: -0.05}
+    - _CausticScrollSpeed: {r: -1, g: -1, b: 0, a: 0}
     - _Color: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0}
     - _Color1: {r: 0, g: 0.44313726, b: 0.13997474, a: 1}
     - _Color2: {r: 0, g: 0.33962262, b: 0.034239236, a: 1}
     - _Flow_Direction: {r: 0.1, g: 0.1, b: 0, a: 0}
     - _Scale: {r: 1, g: 1, b: 0, a: 0}
-    - _ScrollSpeed: {r: 0.05, g: 0.05, b: 0.05, a: 0.05}
+    - _ScrollSpeed: {r: 1, g: 1, b: 0, a: 0}
     - _TintColor: {r: 0.6886792, g: 0.6886792, b: 0.6886792, a: 1}
   m_BuildTextureStacks: []

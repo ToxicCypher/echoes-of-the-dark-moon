@@ -26,7 +26,7 @@ Shader "Custom/Unlit/Pixel/Transparent"
 
         [Header(General Settings)]
         _BlendIntensity ("Alpha Blend Intensity", Range(0.0, 1.0)) = 1.0
-        _Rotation ("Texture Rotation", Range(-10.0, 10.0)) = 0.0
+        _Rotation ("Texture Rotation", Range(-100.0, 100.0)) = 0.0
     }
 
     SubShader
@@ -142,14 +142,13 @@ Shader "Custom/Unlit/Pixel/Transparent"
 
             fixed4 frag(v2f i) : SV_Target
             {
-                float rotation = _Rotation * _Time.y;
-                float2 mainScrollOffset = frac(_ScrollSpeed.xy * _Time.y);
-                float2 mainUV = i.uv + mainScrollOffset;
-                mainUV = RotateUV(mainUV, rotation, float2(0.5, 0.5));
+				half2 uv = i.uv;
+				half time = _Time.x;
 
-                float2 causticScrollOffset = frac(_CausticScrollSpeed.xy * _Time.y);
-                float2 causticUV = i.uv * _CausticTex_ST.xy + _CausticTex_ST.zw + causticScrollOffset;
-                causticUV = RotateUV(causticUV, rotation, float2(0.5, 0.5));
+                float rotation = _Rotation * time;
+                float2 rotatedUV = RotateUV(uv, rotation, float2(0.5, 0.5));
+                float2 mainUV = rotatedUV + (_ScrollSpeed.xy * time);
+                float2 causticUV = rotatedUV + (_CausticScrollSpeed.xy * time);
 
                 float flicker = GenerateFlicker(_Time.y * _FlickerSpeed);
                 float randomizedLerpSpeed = _LerpSpeed + flicker * _RandomFlickerScale;
@@ -160,7 +159,7 @@ Shader "Custom/Unlit/Pixel/Transparent"
                 fixed4 mainTexColor = tex2D(_MainTex, mainUV);
                 fixed4 causticTexColor = tex2D(_CausticTex, causticUV);
 
-                mainTexColor.rgb *= dynamicColor.rgb;
+                mainTexColor.rgb *= _Color1.rgb;
                 causticTexColor.rgb *= _CausticColor.rgb;
 
                 float3 adjustedVertexColor = ShiftHue(i.color.rgb, _VertexColorHueShift);

@@ -26,7 +26,7 @@ Shader "Custom/Lit/Pixel/Transparent"
 
         [Header(General Settings)]
         _BlendIntensity ("Alpha Blend Intensity", Range(0.0, 1.0)) = 1.0
-        _Rotation ("Texture Rotation", Range(-10.0, 10.0)) = 0.0
+        _Rotation ("Texture Rotation", Range(-100.0, 100.0)) = 0.0
     }
 
     SubShader
@@ -145,14 +145,13 @@ Shader "Custom/Lit/Pixel/Transparent"
 
         void surf(Input IN, inout SurfaceOutput o)
         {
-            float rotation = _Rotation * _Time.y;
-            float2 mainScrollOffset = frac(_ScrollSpeed.xy * _Time.y);
-            float2 mainUV = IN.uv_MainTex + mainScrollOffset;
-            mainUV = RotateUV(mainUV, rotation, float2(0.5, 0.5));
+			half2 uv = IN.uv_MainTex;
+			half time = _Time.x;
 
-            float2 causticScrollOffset = frac(_CausticScrollSpeed.xy * _Time.y);
-            float2 causticUV = IN.uv_MainTex * _CausticTex_ST.xy + _CausticTex_ST.zw + causticScrollOffset;
-            causticUV = RotateUV(causticUV, rotation, float2(0.5, 0.5));
+            float rotation = _Rotation * time;
+            float2 rotatedUV = RotateUV(uv, rotation, float2(0.5, 0.5));
+            float2 mainUV = rotatedUV + (_ScrollSpeed.xy * time);
+            float2 causticUV = rotatedUV + (_CausticScrollSpeed.xy * time);
 
             // Flicker: randomize lerp speed over time
             float flicker = GenerateFlicker(_Time.y * _FlickerSpeed);
