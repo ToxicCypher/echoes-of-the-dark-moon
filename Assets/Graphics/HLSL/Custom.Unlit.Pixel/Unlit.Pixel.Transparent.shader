@@ -159,7 +159,7 @@ Shader "Custom/Unlit/Pixel/Transparent"
                 fixed4 mainTexColor = tex2D(_MainTex, mainUV);
                 fixed4 causticTexColor = tex2D(_CausticTex, causticUV);
 
-                mainTexColor.rgb *= _Color1.rgb;
+                mainTexColor.rgb *= dynamicColor.rgb;
                 causticTexColor.rgb *= _CausticColor.rgb;
 
                 float3 adjustedVertexColor = ShiftHue(i.color.rgb, _VertexColorHueShift);
