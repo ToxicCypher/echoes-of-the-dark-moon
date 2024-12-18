@@ -31,16 +31,16 @@ public class StateManagerCore : MonoBehaviour
     void Start()
     {
         /* Subscribe to Delegates */
-        GlobalObjectController.GameManager.onCutScene -= () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onCutScene += () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onPause -= () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onPause += () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onViewingInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onViewingInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
-        GlobalObjectController.GameManager.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
-        GlobalObjectController.GameManager.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
+        PlayerPackage.GameManager.onCutScene -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onCutScene += () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onPause -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onPause += () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onViewingInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onViewingInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
+        PlayerPackage.GameManager.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
 
         StateTranslator.DetermineStartingState(startingState);
     }

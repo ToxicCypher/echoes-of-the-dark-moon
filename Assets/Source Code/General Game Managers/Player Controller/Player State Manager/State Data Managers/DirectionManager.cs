@@ -10,8 +10,8 @@ public class DirectionManager : MonoBehaviour
 
         if (moveInput != Vector2.zero)
         {
-            Vector3 cameraForward = Vector3.Scale(GlobalObjectController.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
-            Vector3 cameraRight = Vector3.Scale(GlobalObjectController.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
+            Vector3 cameraForward = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
+            Vector3 cameraRight = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
             Vector3 targetDirection = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
             direction = Vector3.MoveTowards(direction, targetDirection, directionModifier * Time.deltaTime);
             MovementManager.movement.x = direction.x;
@@ -21,7 +21,7 @@ public class DirectionManager : MonoBehaviour
         {
             if (MoveInputTracker.list.Count < MoveInputTracker.historyLimit)
             {
-                direction = Vector3.MoveTowards(direction, GlobalObjectController.Player.transform.forward, directionModifier * Time.deltaTime);
+                direction = Vector3.MoveTowards(direction, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
                 MovementManager.movement.x = direction.x;
                 MovementManager.movement.z = direction.z;
             }

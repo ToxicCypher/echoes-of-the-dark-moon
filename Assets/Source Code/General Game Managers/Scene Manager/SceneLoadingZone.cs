@@ -20,7 +20,7 @@ public class SceneLoadingZone : MonoBehaviour
         if (other.CompareTag(TagMap.player))
         {
             gameObject.GetComponent<Collider>().enabled = false;
-            GlobalObjectController.ScenesManager.LoadScene(scene);
+            PlayerPackage.ScenesManager.LoadScene(scene);
         }
     }
 

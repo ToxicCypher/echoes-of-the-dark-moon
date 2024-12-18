@@ -19,17 +19,17 @@ public class ControlMappingMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
-            UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.settingsMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         }
 
         /* Frame over frame tracking of current EventSystem focus. */
         if (current != EventSystem.current.currentSelectedGameObject)
         {
             current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
 
     }

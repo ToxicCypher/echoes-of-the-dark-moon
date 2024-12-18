@@ -38,8 +38,8 @@ public class WalkingState : BaseState
         if (StateHistory.GetPreviousState() == core.Idle) {
             SpeedManager.currentSpeed = speed * 0.5f;
         }
-        GlobalObjectController.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
-        GlobalObjectController.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
+        PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+        PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
     }
 
     public override void OnEnableState(StateManagerCore core)

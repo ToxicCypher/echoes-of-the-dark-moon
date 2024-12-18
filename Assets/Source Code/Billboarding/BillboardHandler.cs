@@ -23,7 +23,7 @@ public class BillboardHandler: MonoBehaviour
     {
         offset = new Vector3(offsetX ? 90.0f : 0.0f, offsetY ? 90.0f : 0.0f, offsetZ ? 90.0f : 0.0f);
         offset = new Vector3(flipX ? -offset.x : offset.x, flipY ? -offset.y : offset.y, flipZ ? -offset.z : offset.z);
-        Quaternion look = Quaternion.LookRotation(-GlobalObjectController.Camera.transform.forward, Vector3.up);
+        Quaternion look = Quaternion.LookRotation(-PlayerPackage.Camera.transform.forward, Vector3.up);
         Quaternion rotation = look * Quaternion.Euler(offset);
         transform.rotation = rotation;
     }

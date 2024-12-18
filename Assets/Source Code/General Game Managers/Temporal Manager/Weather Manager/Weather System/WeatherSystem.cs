@@ -102,13 +102,13 @@ public class WeatherSystem : ScriptableObject
         Init(parent);
         if (system != null)
         {
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, immediate ? 0 : escalationDuration, true)));
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
-            coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
+            coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, immediate ? 0 : escalationDuration, true)));
+            coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
+            coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
         }
         amplifiID = AmplifiEngine.Core.EnableAmbience(root, immediate ? 0 : escalationDuration, ambience, amplifiContext);
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, immediate ? 0 : escalationDuration)));
-        coroutines.Add(GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, immediate ? 0 : escalationDuration)));
+        coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, immediate ? 0 : escalationDuration)));
+        coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, immediate ? 0 : escalationDuration)));
     }
 
     public void Despawn()
@@ -120,7 +120,7 @@ public class WeatherSystem : ScriptableObject
             {
                 if (coroutine != null)
                 {
-                    GlobalObjectController.TemporalManager.WeatherManager.StopCoroutine(coroutine);
+                    PlayerPackage.TemporalManager.WeatherManager.StopCoroutine(coroutine);
                 }
             }
             coroutines.Clear();
@@ -129,7 +129,7 @@ public class WeatherSystem : ScriptableObject
         /* Decomission Weather System */
         if (system != null)
         {
-            GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
+            PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
 
             Coroutine coroutine = AmplifiEngine.Core.GetCoroutineRegistry().GetRegistrant(amplifiID, unregister: true);
             if (coroutine != null)
@@ -141,13 +141,13 @@ public class WeatherSystem : ScriptableObject
 
             if (source != null)
             {
-                GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(AdjustSystemVolume(descalationDuration));
+                PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(AdjustSystemVolume(descalationDuration));
             }
         }
-        GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
+        PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
         foreach (GameObject instance in instancedSubsystems)
         {
-            GlobalObjectController.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(instance, descalationDuration * 0.25f));
+            PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(instance, descalationDuration * 0.25f));
         }
     }
 
@@ -186,7 +186,7 @@ public class WeatherSystem : ScriptableObject
         {
             while(true)
             {
-                root.transform.position = GlobalObjectController.Player.transform.position + (Vector3.up * height);
+                root.transform.position = PlayerPackage.Player.transform.position + (Vector3.up * height);
                 yield return new WaitForSeconds(followInterval);
             }
         }

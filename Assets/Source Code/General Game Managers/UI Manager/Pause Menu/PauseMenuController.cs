@@ -14,7 +14,7 @@ public class PauseMenuController : MonoBehaviour
     private void OnEnable()
     {
         /* Enable UI Controls */
-        GlobalObjectController.UIManager.scapeScene.SetActive(true);
+        PlayerPackage.UIManager.scapeScene.SetActive(true);
 
         /* Handle initial focus. (Set dynamically between UI scenes) */
         EventSystemUtils.SetFirstFocus(gameObject);
@@ -23,7 +23,7 @@ public class PauseMenuController : MonoBehaviour
         current = EventSystem.current.currentSelectedGameObject;
 
         /* Toggle debug menu. */
-        debugMenuElement.SetActive(GlobalObjectController.UIManager.debugMode);
+        debugMenuElement.SetActive(PlayerPackage.UIManager.debugMode);
     }
 
     private void Update()
@@ -32,28 +32,28 @@ public class PauseMenuController : MonoBehaviour
         if (EventSystem.current.sendNavigationEvents == false) { return; }
 
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
             EventSystem.current.sendNavigationEvents = false;
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
-            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            GlobalObjectController.GameManager.SetGameState(GameState.Default);
-            GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
+            PlayerPackage.GameManager.SetGameState(GameState.Default);
+            PlayerPackage.UIManager.scapeScene.SetActive(false);
             EventSystem.current.sendNavigationEvents = true;
-            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            UIRegistry.Activate(PlayerPackage.UIManager.hud);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetButtonPress(InputType.Select))
+        else if (PlayerPackage.InputManager.GetButtonPress(InputType.Select))
         {
             EventSystem.current.sendNavigationEvents = false;
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
-            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            GlobalObjectController.GameManager.SetGameState(GameState.Default);
-            GlobalObjectController.UIManager.scapeScene.SetActive(false);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
+            PlayerPackage.GameManager.SetGameState(GameState.Default);
+            PlayerPackage.UIManager.scapeScene.SetActive(false);
             EventSystem.current.sendNavigationEvents = true;
-            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+            UIRegistry.Activate(PlayerPackage.UIManager.hud);
             return;
         }
 
@@ -61,7 +61,7 @@ public class PauseMenuController : MonoBehaviour
         if (current != EventSystem.current.currentSelectedGameObject)
         {
             current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
     }
 
@@ -77,28 +77,28 @@ public class PauseMenuController : MonoBehaviour
     public void OnContinue()
     {
         EventSystem.current.sendNavigationEvents = false;
-        AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalObjectController.UIManager.menuTransitionDuration);
-        AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetInGameMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-        GlobalObjectController.GameManager.SetGameState(GameState.Default);
-        GlobalObjectController.UIManager.scapeScene.SetActive(false);
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+        AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
+        AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
+        PlayerPackage.GameManager.SetGameState(GameState.Default);
+        PlayerPackage.UIManager.scapeScene.SetActive(false);
         EventSystem.current.sendNavigationEvents = true;
-        UIRegistry.Activate(GlobalObjectController.UIManager.hud);
+        UIRegistry.Activate(PlayerPackage.UIManager.hud);
     }
 
     public void OnSettings()
     {
-        UIRegistry.Activate(GlobalObjectController.UIManager.settingsMenu);
-        AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
+        UIRegistry.Activate(PlayerPackage.UIManager.settingsMenu);
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
     }
 
     /* Eventually send the game state back to the main menu. */
     public void OnExitGame()
     {
         EventSystem.current.sendNavigationEvents = false;
-        AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
-        AmplifiControlTower.Decommission(GlobalObjectController.UIManager.exitGameTransitionDuration);
-        StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, GlobalObjectController.UIManager.exitGameTransitionDuration, () =>
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+        AmplifiControlTower.Decommission(PlayerPackage.UIManager.exitGameTransitionDuration);
+        StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, PlayerPackage.UIManager.exitGameTransitionDuration, () =>
         {
             if (Application.isEditor)
             {
@@ -117,8 +117,8 @@ public class PauseMenuController : MonoBehaviour
 
     public void OnDebugMenu()
     {
-        UIRegistry.Activate(GlobalObjectController.UIManager.debugMenu);
-        AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
+        UIRegistry.Activate(PlayerPackage.UIManager.debugMenu);
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
     }
 
 }

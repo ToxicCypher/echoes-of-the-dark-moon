@@ -2,10 +2,10 @@ using Cinemachine;
 using UnityEngine;
 using VDM;
 
-public class GlobalObjectController : MonoBehaviour
+public class PlayerPackage : MonoBehaviour
 {
     /* Singleton */
-    public static GlobalObjectController Instance { get; private set; }
+    public static PlayerPackage Instance { get; private set; }
 
     [Header("Monobehaviours")]
     [SerializeField] private GameManager GameManagerRef;

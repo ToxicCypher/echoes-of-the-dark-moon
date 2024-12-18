@@ -40,8 +40,8 @@ public class DaylightManager : MonoBehaviour
         /* Start is First Scene Start */
         SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
         SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged -= UpdateDaylight; /* Mid Scene */
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight; /* Mid Scene */
+        PlayerPackage.TemporalManager.ClockManager.onTimeOfDayChanged -= UpdateDaylight; /* Mid Scene */
+        PlayerPackage.TemporalManager.ClockManager.onTimeOfDayChanged += UpdateDaylight; /* Mid Scene */
     }
 
     private void Start()
@@ -114,16 +114,16 @@ public class DaylightManager : MonoBehaviour
     {
         if (duration == 0.0f)
         {
-            GlobalObjectController.Camera.backgroundColor = target;
+            PlayerPackage.Camera.backgroundColor = target;
             yield break;
         }
 
-        GlobalObjectController.Camera.clearFlags = CameraClearFlags.Color;
-        Color current = GlobalObjectController.Camera.backgroundColor;
+        PlayerPackage.Camera.clearFlags = CameraClearFlags.Color;
+        Color current = PlayerPackage.Camera.backgroundColor;
         float elapsed = 0;
         while (elapsed < duration)
         {
-            GlobalObjectController.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
+            PlayerPackage.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
     }

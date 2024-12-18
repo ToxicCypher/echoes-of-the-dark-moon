@@ -25,7 +25,7 @@ public class AsyncSceneLoadingZone : MonoBehaviour
         {
             foreach (string scene in scenes)
             {
-                GlobalObjectController.AsyncScenesManager.EvaluateScene(scene);
+                PlayerPackage.AsyncScenesManager.EvaluateScene(scene);
             }
         }
     }

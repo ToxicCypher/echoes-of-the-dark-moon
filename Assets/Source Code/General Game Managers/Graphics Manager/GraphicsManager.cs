@@ -17,11 +17,11 @@ public class GraphicsManager : MonoBehaviour
         Application.targetFrameRate = framerate;
 
         /* Subscribe to Delegates */
-        GlobalObjectController.UIManager.onScreenBrightnessChanged -= UpdateScreenBrightness;
-        GlobalObjectController.UIManager.onScreenBrightnessChanged += UpdateScreenBrightness;
+        PlayerPackage.UIManager.onScreenBrightnessChanged -= UpdateScreenBrightness;
+        PlayerPackage.UIManager.onScreenBrightnessChanged += UpdateScreenBrightness;
 
-        GlobalObjectController.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
-        GlobalObjectController.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
+        PlayerPackage.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
+        PlayerPackage.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
     }
 
     private void Start()

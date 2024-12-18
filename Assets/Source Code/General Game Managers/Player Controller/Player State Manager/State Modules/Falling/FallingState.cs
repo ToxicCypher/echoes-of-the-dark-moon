@@ -50,7 +50,7 @@ public class FallingState : BaseState
         {
             gravityMagnitude = 3.0f;
         }
-        GlobalObjectController.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+        PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
     }
 
     public override void OnEnableState(StateManagerCore core)

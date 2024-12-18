@@ -58,28 +58,28 @@ public static class StateTranslator
         {
             case (State.Idle):
                 {
-                    return GlobalObjectController.Player.Idle;
+                    return PlayerPackage.Player.Idle;
                 }
             case (State.Walking):
                 {
-                    return GlobalObjectController.Player.Walking;
+                    return PlayerPackage.Player.Walking;
                 }
             case (State.Running):
                 {
-                    return GlobalObjectController.Player.Running;
+                    return PlayerPackage.Player.Running;
                 }
             case (State.Jumping):
                 {
-                    return GlobalObjectController.Player.Jumping;
+                    return PlayerPackage.Player.Jumping;
                 }
             case (State.Falling):
                 {
-                    return GlobalObjectController.Player.Falling;
+                    return PlayerPackage.Player.Falling;
                 }
             default:
                 {
                     Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                    return GlobalObjectController.Player.Idle;
+                    return PlayerPackage.Player.Idle;
                 }
         }
     }
@@ -90,28 +90,28 @@ public static class StateTranslator
         {
             case ("Idle"):
                 {
-                    return GlobalObjectController.Player.Idle;
+                    return PlayerPackage.Player.Idle;
                 }
             case ("Walking"):
                 {
-                    return GlobalObjectController.Player.Walking;
+                    return PlayerPackage.Player.Walking;
                 }
             case ("Running"):
                 {
-                    return GlobalObjectController.Player.Running;
+                    return PlayerPackage.Player.Running;
                 }
             case ("Jumping"):
                 {
-                    return GlobalObjectController.Player.Jumping;
+                    return PlayerPackage.Player.Jumping;
                 }
             case ("Falling"):
                 {
-                    return GlobalObjectController.Player.Falling;
+                    return PlayerPackage.Player.Falling;
                 }
             default:
                 {
                     Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                    return GlobalObjectController.Player.Idle;
+                    return PlayerPackage.Player.Idle;
                 }
         }
     }
@@ -120,7 +120,7 @@ public static class StateTranslator
     {
         StateHistory.currentState = ToBaseState(startingState);
         StateHistory.RecordState(StateHistory.currentState);
-        StateHistory.currentState.EnterState(GlobalObjectController.Player);
-        StateHistory.currentState.OnEnableState(GlobalObjectController.Player);
+        StateHistory.currentState.EnterState(PlayerPackage.Player);
+        StateHistory.currentState.OnEnableState(PlayerPackage.Player);
     }
 }

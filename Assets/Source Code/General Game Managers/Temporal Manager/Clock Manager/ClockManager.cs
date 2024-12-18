@@ -67,7 +67,7 @@ public class ClockManager : MonoBehaviour
         while (true)
         {
             /* Incrememnt In-Game Time. */
-            float elapsedTime = (Time.time - initialTime) * GlobalObjectController.TemporalManager.GetGameClockTimeScale();
+            float elapsedTime = (Time.time - initialTime) * PlayerPackage.TemporalManager.GetGameClockTimeScale();
             currentInGameTime = (elapsedTime + initialTimeOffset);
 
             /* Perform a Series of TOD Checks */

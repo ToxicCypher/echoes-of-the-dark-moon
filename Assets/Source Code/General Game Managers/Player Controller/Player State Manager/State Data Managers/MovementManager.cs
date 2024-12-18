@@ -8,22 +8,22 @@ public class MovementManager : MonoBehaviour
     public static void ApplyGravity(float magnitude = 1.0f)
     {
         movement.y += (StateManagerConstants.GRAVITY * magnitude) * Time.deltaTime;
-        if (movement.y <= GlobalObjectController.Player.config.maximumGravity)
+        if (movement.y <= PlayerPackage.Player.config.maximumGravity)
         {
-            movement.y = GlobalObjectController.Player.config.maximumGravity;
+            movement.y = PlayerPackage.Player.config.maximumGravity;
             return;
         }
 
-        if (GlobalObjectController.Player.controller.isGrounded == true)
+        if (PlayerPackage.Player.controller.isGrounded == true)
         {
-            movement.y = GlobalObjectController.Player.config.groundedGravity;
+            movement.y = PlayerPackage.Player.config.groundedGravity;
         }
     }
 
     /* Jumping Movement */
     public static void ApplyJump(float jumpPower)
     {
-        if (GlobalObjectController.Player.controller.isGrounded == true)
+        if (PlayerPackage.Player.controller.isGrounded == true)
         {
             movement.y = jumpPower;
         }
@@ -32,6 +32,6 @@ public class MovementManager : MonoBehaviour
     /* General Movement */
     public static void ApplyMovement()
     {
-        GlobalObjectController.Player.controller.Move(movement * Time.deltaTime);
+        PlayerPackage.Player.controller.Move(movement * Time.deltaTime);
     }
 }

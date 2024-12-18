@@ -33,8 +33,8 @@ public class IdleState : BaseState
     {
         jumpInput = false;
         AnimationManager.CrossfadeAnimation();
-        GlobalObjectController.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
-        GlobalObjectController.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
+        PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+        PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
     }
 
     public override void OnEnableState(StateManagerCore core)

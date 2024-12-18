@@ -35,16 +35,16 @@ public class InventoryMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
-            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.hud);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             return;
         }
-        else if (GlobalObjectController.InputManager.GetButtonPress(InputType.Start))
+        else if (PlayerPackage.InputManager.GetButtonPress(InputType.Start))
         {
-            UIRegistry.Activate(GlobalObjectController.UIManager.hud);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.hud);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             return;
         }
 
@@ -52,15 +52,15 @@ public class InventoryMenuController : MonoBehaviour
         if (current != EventSystem.current.currentSelectedGameObject)
         {
             current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
 
         cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Jump))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Jump))
         {
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.select, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
             ItemDefinition item = GetItemDefinition();
             output.text = item != null ? item.name : "";
         }
@@ -71,13 +71,13 @@ public class InventoryMenuController : MonoBehaviour
         /* Decomission UI Steps Here. */
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
-        GlobalObjectController.GameManager.SetGameState(GameState.Default);
+        PlayerPackage.GameManager.SetGameState(GameState.Default);
     }
 
     private void PopulateInventory()
     {
         /* Testing placing an inventory icon. [Temporary implementation] */
-        foreach (ItemDefinition item in GlobalObjectController.InventoryManager.GetCatalog().GetUnlockedItems())
+        foreach (ItemDefinition item in PlayerPackage.InventoryManager.GetCatalog().GetUnlockedItems())
         {
             GameObject obj = GameObject.Find(item.name);
             if (obj != null)
@@ -93,7 +93,7 @@ public class InventoryMenuController : MonoBehaviour
 
     private ItemDefinition GetItemDefinition()
     {
-        ItemDefinition item = GlobalObjectController.InventoryManager.GetCatalog().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
+        ItemDefinition item = PlayerPackage.InventoryManager.GetCatalog().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
         if (item != null)
         {
             return item;

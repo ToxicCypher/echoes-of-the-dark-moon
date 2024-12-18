@@ -22,14 +22,14 @@ public class AudioManager : MonoBehaviour
     private void Awake()
     {
         /* Subscribe to Delegates */
-        GlobalObjectController.UIManager.onMusicVolumeChanged -= SetMusicVolume;
-        GlobalObjectController.UIManager.onMusicVolumeChanged += SetMusicVolume;
+        PlayerPackage.UIManager.onMusicVolumeChanged -= SetMusicVolume;
+        PlayerPackage.UIManager.onMusicVolumeChanged += SetMusicVolume;
 
-        GlobalObjectController.UIManager.onAmbienceVolumeChanged -= SetAmbienceVolume;
-        GlobalObjectController.UIManager.onAmbienceVolumeChanged += SetAmbienceVolume;
+        PlayerPackage.UIManager.onAmbienceVolumeChanged -= SetAmbienceVolume;
+        PlayerPackage.UIManager.onAmbienceVolumeChanged += SetAmbienceVolume;
 
-        GlobalObjectController.UIManager.onSFXVolumeChanged -= SetSFXVolume;
-        GlobalObjectController.UIManager.onSFXVolumeChanged += SetSFXVolume;
+        PlayerPackage.UIManager.onSFXVolumeChanged -= SetSFXVolume;
+        PlayerPackage.UIManager.onSFXVolumeChanged += SetSFXVolume;
     }
 
     private void Start()

@@ -29,10 +29,10 @@ public class SceneDebugger: MonoBehaviour
             /* Being lazy and re-initializing UIManager. */
             //GlobalObjectController.UIManager.Restart();
         }
-        controller = GlobalObjectController.Player.gameObject.GetComponent<CharacterController>();
+        controller = PlayerPackage.Player.gameObject.GetComponent<CharacterController>();
         controller.enabled = false;
-        GlobalObjectController.Player.gameObject.transform.position = transform.position;
-        GlobalObjectController.Camera.gameObject.transform.position = transform.position;
+        PlayerPackage.Player.gameObject.transform.position = transform.position;
+        PlayerPackage.Camera.gameObject.transform.position = transform.position;
         controller.enabled = true;
         DestroyImmediate(gameObject);
     }

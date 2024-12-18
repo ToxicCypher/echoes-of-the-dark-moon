@@ -49,17 +49,17 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
-            UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.pauseMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         }
 
         /* Frame over frame tracking of current EventSystem focus. */
         if (current != EventSystem.current.currentSelectedGameObject)
         {
             current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
     }
 
@@ -74,47 +74,47 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
     {
         if (initialized)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
         }
-        GlobalObjectController.UIManager.onMusicVolumeChanged?.Invoke(musicVolumeSlider.value, false);
+        PlayerPackage.UIManager.onMusicVolumeChanged?.Invoke(musicVolumeSlider.value, false);
     }
 
     public void OnSFXVolumeChanged()
     {
         if (initialized)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
         }
-        GlobalObjectController.UIManager.onSFXVolumeChanged?.Invoke(sfxVolumeSlider.value, false);
+        PlayerPackage.UIManager.onSFXVolumeChanged?.Invoke(sfxVolumeSlider.value, false);
     }
 
     public void OnAmbienceVolumeChanged()
     {
         if (initialized)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
         }
-        GlobalObjectController.UIManager.onAmbienceVolumeChanged?.Invoke(ambienceVolumeSlider.value, false);
+        PlayerPackage.UIManager.onAmbienceVolumeChanged?.Invoke(ambienceVolumeSlider.value, false);
     }
 
     public void OnScreenBrightnessChanged()
     {
         if (initialized)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.tick, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
         }
-        GlobalObjectController.UIManager.onScreenBrightnessChanged?.Invoke(screenBrightnessSlider.value);
+        PlayerPackage.UIManager.onScreenBrightnessChanged?.Invoke(screenBrightnessSlider.value);
     }
 
     public void OnScreenResolutionChanged(int index)
     {
-        GlobalObjectController.UIManager.onScreenResolutionChanged?.Invoke(ResolutionUtils.GetResolutionFromIndex(index));
+        PlayerPackage.UIManager.onScreenResolutionChanged?.Invoke(ResolutionUtils.GetResolutionFromIndex(index));
     }
 
     public void OnControlMapping()
     {
-        UIRegistry.Activate(GlobalObjectController.UIManager.controlMappingMenu);
-        AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
+        UIRegistry.Activate(PlayerPackage.UIManager.controlMappingMenu);
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
     }
 
     public void OnUpdateSelected(BaseEventData eventData)

@@ -37,17 +37,17 @@ public class DebugMenuController : MonoBehaviour
     private void Update()
     {
         /* Check for input. */
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Dash))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
-            UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.exit, GlobalObjectController.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.pauseMenu);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         }
 
         /* Frame over frame tracking of current EventSystem focus. */
         if (current != EventSystem.current.currentSelectedGameObject)
         {
             current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.navigate, GlobalObjectController.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
 
     }
@@ -61,7 +61,7 @@ public class DebugMenuController : MonoBehaviour
 
     public void OnCommit()
     {
-        GlobalObjectController.GameManager.SetGameState(GameState.Default);
+        PlayerPackage.GameManager.SetGameState(GameState.Default);
         TimeUtils.SetTimeScale(1);
         UIRegistry.Deactivate(gameObject);
         SceneManager.LoadScene(loadSceneDropdown.options[loadSceneDropdown.value].text);

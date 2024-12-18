@@ -33,8 +33,8 @@ public class WeatherManager : MonoBehaviour
         /* Start is First Scene Start */
         SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
         SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
-        GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck -= TransitionWeatherSystem; /* Mid Scene */
-        GlobalObjectController.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
+        PlayerPackage.TemporalManager.ClockManager.onHourChangedWeatherCheck -= TransitionWeatherSystem; /* Mid Scene */
+        PlayerPackage.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
     }
 
     private void CalibrateOnSceneLoad(Scene scene, LoadSceneMode mode)

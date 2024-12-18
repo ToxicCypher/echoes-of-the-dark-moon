@@ -12,10 +12,10 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
-        GlobalObjectController.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
-        GlobalObjectController.TemporalManager.ClockManager.onStandardTimeBroadcast -= DrawStandardTimeAndDays;
-        GlobalObjectController.TemporalManager.ClockManager.onStandardTimeBroadcast += DrawStandardTimeAndDays;
+        PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
+        PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
+        PlayerPackage.TemporalManager.ClockManager.onStandardTimeBroadcast -= DrawStandardTimeAndDays;
+        PlayerPackage.TemporalManager.ClockManager.onStandardTimeBroadcast += DrawStandardTimeAndDays;
     }
 
     private void OnDisable()
@@ -26,25 +26,25 @@ public class HUDController : MonoBehaviour
     private void Update()
     {
         /* If not in HUD - Disregard Start/Select input. */
-        if (UIRegistry.GetRegisterData(GlobalObjectController.UIManager.hud).active == false) { return; }
+        if (UIRegistry.GetRegisterData(PlayerPackage.UIManager.hud).active == false) { return; }
 
-        if (GlobalObjectController.InputManager.GetButtonPress(InputType.Select))
+        if (PlayerPackage.InputManager.GetButtonPress(InputType.Select))
         {
             /* Can only "Pause" into menu. */
-            if (GlobalObjectController.GameManager.GetGameState() == GameState.Paused) { return; }
-            GlobalObjectController.GameManager.SetGameState(GameState.Paused);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
-            AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(GlobalObjectController.UIManager.menuAudio, GlobalObjectController.UIManager.menuTransitionDuration, false, GlobalObjectController.UIManager.musicContext);
-            AmplifiEngine.Core.BlendSnapshot(GlobalObjectController.AudioManager.GetMixer(), GlobalObjectController.AudioManager.GetMenuingMixerSnapshot(), GlobalObjectController.UIManager.menuTransitionDuration);
-            UIRegistry.Activate(GlobalObjectController.UIManager.pauseMenu);
+            if (PlayerPackage.GameManager.GetGameState() == GameState.Paused) { return; }
+            PlayerPackage.GameManager.SetGameState(GameState.Paused);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
+            AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(PlayerPackage.UIManager.menuAudio, PlayerPackage.UIManager.menuTransitionDuration, false, PlayerPackage.UIManager.musicContext);
+            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetMenuingMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
+            UIRegistry.Activate(PlayerPackage.UIManager.pauseMenu);
         }
-        else if (GlobalObjectController.InputManager.GetButtonPress(InputType.Start))
+        else if (PlayerPackage.InputManager.GetButtonPress(InputType.Start))
         {
             /* Can only "Select" into menu. */
-            if (GlobalObjectController.GameManager.GetGameState() == GameState.ViewingInventory) { return; }
-            GlobalObjectController.GameManager.SetGameState(GameState.ViewingInventory);
-            AmplifiEngine.Core.InvokeSoundEffect(GlobalObjectController.UIManager.enter, GlobalObjectController.UIManager.sfxContext);
-            UIRegistry.Activate(GlobalObjectController.UIManager.inventoryMenu);
+            if (PlayerPackage.GameManager.GetGameState() == GameState.ViewingInventory) { return; }
+            PlayerPackage.GameManager.SetGameState(GameState.ViewingInventory);
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
+            UIRegistry.Activate(PlayerPackage.UIManager.inventoryMenu);
         }
     }
 
