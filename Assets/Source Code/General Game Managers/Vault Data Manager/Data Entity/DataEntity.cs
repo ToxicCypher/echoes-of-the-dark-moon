@@ -13,9 +13,6 @@ namespace VDM
         /* General Attributes */
         public Dictionary<string, Vector3> checkpoints { get; set; }
 
-        /* Inventory System / Item Attributes */
-        public List<string> unlockedItems { get; set; }
-
         /* Game Settings Attributes */
         public float sfxVolume { get; set; }
         public float musicVolume { get; set; }
@@ -28,6 +25,9 @@ namespace VDM
         public string currentTimeOfDay { get; set; }
         public int inGameDays { get; set; }
         public string currentWeatherCondition { get; set; }
+
+        /* Inventory */
+        public Dictionary<string, int> inventory { get; set; }
 
 
         /* Overloaded Constructor. */
@@ -42,11 +42,11 @@ namespace VDM
             int inGameTimeOfDay,
             string currentTimeOfDay,
             int inGameDays,
-            string currentWeatherCondition
+            string currentWeatherCondition,
+            Dictionary<string, int> inventory
             )
         {
             this.checkpoints = checkpoints;
-            this.unlockedItems = unlockedItems;
             this.sfxVolume = sfxVolume;
             this.musicVolume = musicVolume;
             this.ambienceVolume = ambienceVolume;
@@ -56,12 +56,12 @@ namespace VDM
             this.currentTimeOfDay = currentTimeOfDay;
             this.inGameDays = inGameDays;
             this.currentWeatherCondition = currentWeatherCondition;
+            this.inventory = inventory;
         }
 
         /* Empty Constructor. */
         public DataEntity() {
             this.checkpoints = new Dictionary<string, Vector3> { };
-            this.unlockedItems = new List<string>();
             this.sfxVolume = 1;
             this.musicVolume = 1;
             this.ambienceVolume = 1;
@@ -71,6 +71,7 @@ namespace VDM
             this.currentTimeOfDay = "Morning";
             this.inGameDays = 1;
             this.currentWeatherCondition = "Clear";
+            this.inventory = new Dictionary<string, int> { };
         }
     }
 };

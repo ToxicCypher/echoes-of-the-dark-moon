@@ -1,4 +1,5 @@
 using Amplifi;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,11 +16,15 @@ public class InventoryMenuController : MonoBehaviour
     [Tooltip("The speed at which the cursor will rotate.")]
     [SerializeField] private float cursorRotationSpeed;
 
+    [Header("Inventory Display Configuration")]
+    [Tooltip("The name of the actively hovered inventory item.")]
+    [SerializeField] private TextMeshProUGUI inventoryItemTitle;
+    [Tooltip("A list of all inventory slots.")]
+    [SerializeField] private List<RectTransform> inventorySlots;
+
     /* UI Focus Tracking */
     private GameObject current;
-
-    /* DEBUG */
-    [SerializeField] private TextMeshProUGUI output;
+    private ItemDefinition currentItem;
 
     private void OnEnable()
     {
@@ -58,12 +63,10 @@ public class InventoryMenuController : MonoBehaviour
         cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        if (PlayerPackage.InputManager.GetButtonPress(InputType.Jump))
-        {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
-            ItemDefinition item = GetItemDefinition();
-            output.text = item != null ? item.name : "";
-        }
+        ItemDefinition nextItem = GetItemDefinition();
+        if (currentItem != null && currentItem != nextItem)
+            currentItem = nextItem;
+            inventoryItemTitle.text = currentItem != null ? currentItem.name : "";
     }
 
     private void OnDisable()
@@ -76,24 +79,20 @@ public class InventoryMenuController : MonoBehaviour
 
     private void PopulateInventory()
     {
-        /* Testing placing an inventory icon. [Temporary implementation] */
-        foreach (ItemDefinition item in PlayerPackage.InventoryManager.GetCatalog().GetUnlockedItems())
+        List<ItemDefinition> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetItems();
+        for (int i = 0; i < inventoryItems.Count; i++)
         {
-            GameObject obj = GameObject.Find(item.name);
-            if (obj != null)
+            Image image = inventorySlots[i].GetComponent<Image>();
+            if (image != null)
             {
-                Image image = obj.GetComponent<Image>();
-                if (image != null)
-                {
-                    image.sprite = item.icon;
-                }
+                image.sprite = inventoryItems[i].icon;
             }
         }
     }
 
     private ItemDefinition GetItemDefinition()
     {
-        ItemDefinition item = PlayerPackage.InventoryManager.GetCatalog().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
+        ItemDefinition item = PlayerPackage.InventoryManager.GetInventory().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
         if (item != null)
         {
             return item;

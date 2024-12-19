@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 143e2570e03f8024aa9dce51e87b7f5c, type: 3}
-  m_Name: Mask of the Dead
+  m_Name: Stone
   m_EditorClassIdentifier: 
-  obtainedPrefab: {fileID: 0}
-  usePrefab: {fileID: 0}
-  icon: {fileID: 21300000, guid: c3d6c12c7582f8046be081f16ab9f90f, type: 3}
+  prefab: {fileID: 0}
+  icon: {fileID: 21300000, guid: d7d95f9ad06f6f442a90773d47b05a62, type: 3}
   type: 0
+  price: 25
   description: 
   stackable: 0
   maximumStackAmount: 0

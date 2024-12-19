@@ -18,7 +18,7 @@ MonoBehaviour:
   tableName: 
   obfuscationMethod: 0
   numberOfSaveFiles: 1
-  enableAutoSave: 0
+  enableAutoSave: 1
   isolateAutoSaveFile: 0
   autoSaveInterval: 1000
   enableCompression: 0

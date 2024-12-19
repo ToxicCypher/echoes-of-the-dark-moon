@@ -1,15 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
+using VDM;
 
 public class InventoryManager : MonoBehaviour
 {
 
-    [Header("Configuration")]
-    [Tooltip("The catalog containing all avaialble items in the game.")]
-    [SerializeField] private ItemCatalog catalog;
+    [Header("Inventory Manager Configuration")]
+    [SerializeField] private Inventory inventory;
 
-    private void Start()
+    private void Awake()
     {
-
+        inventory = new Inventory(new List<ItemDefinition>());
     }
 
     private void Update()
@@ -17,8 +18,8 @@ public class InventoryManager : MonoBehaviour
 
     }
 
-    public ItemCatalog GetCatalog()
+    public Inventory GetInventory()
     {
-        return catalog;
+        return inventory; 
     }
 }
