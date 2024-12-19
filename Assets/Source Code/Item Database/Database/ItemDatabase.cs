@@ -9,9 +9,10 @@ public static class ItemDatabase
 {
 
     /* Retrieve ItemDefinition from Database by name */
-    public static ItemDefinition GetItemDefinition(string title)
+    public static ItemDefinition GetItemDatabaseRecord(string title)
     {
-        ItemDefinition candidate = Resources.Load<ItemDefinition>($"Item Database/Item Definitions/{title}");
+        ItemDefinition candidate = Resources.Load<ItemDefinition>($"Item Database/Item Definitions/{title}/{title}");
+        if (candidate == null) { return null; }
         if (candidate.name == title)
         {
             ItemDefinition instance = ScriptableObject.CreateInstance<ItemDefinition>();

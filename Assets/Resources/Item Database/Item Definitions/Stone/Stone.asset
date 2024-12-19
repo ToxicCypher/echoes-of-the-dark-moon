@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 143e2570e03f8024aa9dce51e87b7f5c, type: 3}
   m_Name: Stone
   m_EditorClassIdentifier: 
-  prefab: {fileID: 919132149155446097, guid: 833102d2c1a35694088678e3f682f137, type: 3}
-  icon: {fileID: 21300000, guid: d7d95f9ad06f6f442a90773d47b05a62, type: 3}
+  prefab: {fileID: 5737367562773991765, guid: f7f60ba02ee298943b8cb32e4d0a0ae0, type: 3}
+  icon: {fileID: 21300000, guid: 3660f5b8031fee042905b053134aa10b, type: 3}
   type: 0
   price: 25
   description: 
-  stackable: 0
-  maximumStackAmount: 0
+  stackable: 1
+  maximumStackAmount: 60

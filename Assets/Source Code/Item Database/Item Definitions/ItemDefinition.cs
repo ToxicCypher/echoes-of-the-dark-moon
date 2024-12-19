@@ -26,4 +26,10 @@ public class ItemDefinition : ScriptableObject
     [Tooltip("How many of this item can be held at once.")]
     [SerializeField] public int maximumStackAmount;
 
+
+    public void ToggleRotation(GameObject obj, bool enabled)
+    {
+        obj.transform.rotation = Quaternion.identity;
+        obj.GetComponent<RotateItem>().enabled = enabled;
+    }
 }
