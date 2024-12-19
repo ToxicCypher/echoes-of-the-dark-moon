@@ -5,17 +5,27 @@ using VDM;
 public class InventoryManager : MonoBehaviour
 {
 
-    [Header("Inventory Manager Configuration")]
-    [SerializeField] private Inventory inventory;
+    private Inventory inventory;
 
     private void Awake()
     {
-        inventory = new Inventory(new List<ItemDefinition>());
+        inventory = PopulateInventory();
     }
 
     private void Update()
     {
 
+    }
+
+    private Inventory PopulateInventory()
+    {
+        /* Retrieve Item Definitions from Database. */
+        List<ItemDefinition> items = new List<ItemDefinition>();
+        foreach (string title in Vault.Data().inventory.Keys)
+        {
+            items.Add(ItemDatabase.GetItemDefinition(title));
+        }
+        return new Inventory(items);
     }
 
     public Inventory GetInventory()

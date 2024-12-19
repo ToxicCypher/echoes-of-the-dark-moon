@@ -63,10 +63,10 @@ public class InventoryMenuController : MonoBehaviour
         cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        ItemDefinition nextItem = GetItemDefinition();
-        if (currentItem != null && currentItem != nextItem)
-            currentItem = nextItem;
-            inventoryItemTitle.text = currentItem != null ? currentItem.name : "";
+        //ItemDefinition nextItem = GetItemDefinition();
+        //if (currentItem != null && currentItem != nextItem)
+        //    currentItem = nextItem;
+        inventoryItemTitle.text = currentItem != null ? currentItem.name : "";
     }
 
     private void OnDisable()
@@ -90,16 +90,16 @@ public class InventoryMenuController : MonoBehaviour
         }
     }
 
-    private ItemDefinition GetItemDefinition()
-    {
-        ItemDefinition item = PlayerPackage.InventoryManager.GetInventory().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
-        if (item != null)
-        {
-            return item;
-        }
-        else
-        {
-            return null;
-        }
-    }
+    //private ItemDefinition GetItemDefinition()
+    //{
+    //    ItemDefinition item = PlayerPackage.InventoryManager.GetInventory().GetItemByName(EventSystem.current.currentSelectedGameObject.name);
+    //    if (item != null)
+    //    {
+    //        return item;
+    //    }
+    //    else
+    //    {
+    //        return null;
+    //    }
+    //}
 }

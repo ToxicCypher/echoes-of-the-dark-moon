@@ -1,11 +1,9 @@
 using System.Collections.Generic;
-using UnityEngine;
 
 public class Inventory
 {
 
-    [Header("Inventory Configuration")]
-    [SerializeField] private List<ItemDefinition> inventory;
+    private List<ItemDefinition> inventory;
      
     public Inventory(List<ItemDefinition> inventory)
     {
@@ -22,11 +20,6 @@ public class Inventory
         inventory.Add(item);
     }
 
-    public void AddItem(List<ItemDefinition> items)
-    {
-        items.AddRange(items);
-    }
-
     public void RemoveItem(ItemDefinition item)
     {
         inventory.Remove(item);
@@ -34,14 +27,11 @@ public class Inventory
 
     public ItemDefinition GetItemByName(string title)
     {
-        foreach (ItemDefinition item in inventory)
+        ItemDefinition item = ItemDatabase.GetItemDefinition(title);
+        if (inventory.Contains(item))
         {
-            if (item.name == title)
-            {
-                return item;
-            }
+            return item;
         }
         return null;
     }
-
 }
