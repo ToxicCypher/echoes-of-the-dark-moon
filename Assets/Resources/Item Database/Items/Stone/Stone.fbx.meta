@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: aabe063b5ae80eb46910ce1480f646b1
+guid: 16071de450b7c9e4cb5960487db503b2
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,23 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Log
-    second: {fileID: 2100000, guid: e938ca5d592c0ce4ba8b3a55b7a88476, type: 2}
+      name: Stone Atlas
+    second: {fileID: 2100000, guid: 5262b313aaf1e0e4a9827e49b64e9a5f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Log.001
-    second: {fileID: 2100000, guid: 512e3bb8c430d6946b9f1f886ffa531b, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Log.002
-    second: {fileID: 2100000, guid: c2757e178d075c443a845d795e91a1ae, type: 2}
+      name: Stone Atlas.001
+    second: {fileID: 2100000, guid: 5488ef1fe8b71ef47a17f846e0854782, type: 2}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: Tree (Bare) 2
-    second: {fileID: 2800000, guid: ade39690dd6578248815312df55649c7, type: 3}
+      name: Stone Atlas
+    second: {fileID: 2800000, guid: b15dc9e38f40462488c054aa17b303fd, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -55,7 +50,7 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 1
+    globalScale: 0.65
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
@@ -110,7 +105,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 1
+    globalScale: 0.65
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0

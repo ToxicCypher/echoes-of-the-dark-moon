@@ -1,14 +1,18 @@
-using System.Collections;
+namespace Items
+{
+
 using UnityEngine;
 
-public class RotateItem : MonoBehaviour { 
-
-    private float rotationSpeed = 50;
-    private Vector3 rotationDirection = Vector3.up;
-
-    private void Update()
+    public class RotateItem : MonoBehaviour
     {
-        transform.Rotate(rotationDirection * (Time.deltaTime * rotationSpeed));
-    }
 
+        private float rotationSpeed = 50;
+        private Vector3 rotationDirection = Vector3.up;
+
+        private void Update()
+        {
+            transform.Rotate(rotationDirection * (Time.deltaTime * rotationSpeed));
+        }
+
+    }
 }

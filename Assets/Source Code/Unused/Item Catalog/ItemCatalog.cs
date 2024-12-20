@@ -1,3 +1,4 @@
+using Items;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,16 +10,16 @@ public class ItemCatalog : ScriptableObject
 
     [Header("Item Catalog")]
     [Tooltip("All items that are by default available in this catalog. May be a shop or some other method of getting items.")]
-    [SerializeField] private List<ItemDefinition> catalog;
+    [SerializeField] private List<ItemMetadata> catalog;
 
-    public List<ItemDefinition> GetItems()
+    public List<ItemMetadata> GetItems()
     {
         return catalog; 
     }
 
-    public ItemDefinition GetItemByName(string title)
+    public ItemMetadata GetItemByName(string title)
     {
-        foreach (ItemDefinition item in catalog)
+        foreach (ItemMetadata item in catalog)
         {
             if (item.name == title)
             {
