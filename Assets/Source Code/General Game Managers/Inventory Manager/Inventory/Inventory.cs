@@ -10,6 +10,7 @@ public class Inventory
 {
 
     private List<ItemDetail> inventory;
+    private int inventorySize = 25;
      
     public Inventory()
     {
@@ -77,6 +78,16 @@ public class Inventory
         }
     }
 
+    public void IncreaseItemQuantity()
+    {
+        //move item quantity logic here.
+    }
+
+    public void DecreaseItemQuantity()
+    {
+        //move item quantity logic here.
+    }
+
     /* Get Inventory Item by Name from Inventory (Not Database). */
     public ItemDetail GetInventoryItem(string title)
     {
@@ -91,5 +102,18 @@ public class Inventory
             }
         }
         return null;
+    }
+
+    /* Check if Inventory Limit is Met. */
+    public bool IsInventoryFull()
+    {
+        if (inventory.Count < inventorySize)
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
     }
 }

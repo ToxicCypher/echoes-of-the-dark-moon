@@ -59,8 +59,7 @@ public class InventoryMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
 
-        cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
-        cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
+        AnimateCursor();
 
         ItemDetail item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
         inventoryItemTitle.text = item != null ? item.name : "";
@@ -74,6 +73,13 @@ public class InventoryMenuController : MonoBehaviour
         PlayerPackage.GameManager.SetGameState(GameState.Default);
     }
 
+    private void AnimateCursor()
+    {
+        /* Cursor Animation. */
+        cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
+        cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
+    }
+
     private void PopulateInventory()
     {
         List<ItemDetail> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
@@ -81,6 +87,7 @@ public class InventoryMenuController : MonoBehaviour
         {
             Image image = inventorySlots[i].GetComponent<Image>();
             inventorySlots[i].name = inventoryItems[i].name;
+            inventorySlots[i].GetComponentInChildren<TextMeshProUGUI>().text = (inventoryItems[i].quantity > 0 && inventoryItems[i].definition.stackable) ? $"{inventoryItems[i].quantity}" : "";
             if (image != null)
             {
                 image.sprite = inventoryItems[i].definition.icon;
