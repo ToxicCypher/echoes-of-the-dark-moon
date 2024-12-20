@@ -11,10 +11,12 @@ public class InventoryMenuController : MonoBehaviour
     [Header("Cursor Configuration")]
     [Tooltip("RectTransform that follows the cursor.")]
     [SerializeField] private RectTransform cursor;
+    [Tooltip("The pointer within the cursos.")]
+    [SerializeField] private RectTransform pointer;
     [Tooltip("The speed at which the cursor will move to the current selection.")]
     [SerializeField] private float cursorMoveSpeed;
-    [Tooltip("The speed at which the cursor will rotate.")]
-    [SerializeField] private float cursorRotationSpeed;
+    [Tooltip("The speed at which the pointer will oscillate.")]
+    [SerializeField] private float pointerOscillationSpeed;
 
     [Header("Inventory Display Configuration")]
     [Tooltip("The name of the actively hovered inventory item.")]
@@ -24,6 +26,7 @@ public class InventoryMenuController : MonoBehaviour
 
     /* UI Focus Tracking */
     private GameObject current;
+    Vector3 pointerInitialPosition;
 
     private void OnEnable()
     {
@@ -33,7 +36,7 @@ public class InventoryMenuController : MonoBehaviour
         EventSystemUtils.SetFirstFocus(gameObject);
 
         cursor.position = EventSystemUtils.GetFocusPosition();
-                
+        pointerInitialPosition = pointer.anchoredPosition;
     }
 
     private void Update()
@@ -61,7 +64,7 @@ public class InventoryMenuController : MonoBehaviour
 
         AnimateCursor();
 
-        ItemDetail item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
+        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
         inventoryItemTitle.text = item != null ? item.name : "";
     }
 
@@ -76,13 +79,14 @@ public class InventoryMenuController : MonoBehaviour
     private void AnimateCursor()
     {
         /* Cursor Animation. */
-        cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
+        float offset = Mathf.PingPong(Time.unscaledTime * pointerOscillationSpeed, 1f) * 2f - 1f;
+        pointer.anchoredPosition = pointerInitialPosition + Vector3.up * (offset * 2);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
     }
 
     private void PopulateInventory()
     {
-        List<ItemDetail> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
+        List<Item> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
         for (int i = 0; i < inventoryItems.Count; i++)
         {
             Image image = inventorySlots[i].GetComponent<Image>();
@@ -95,9 +99,9 @@ public class InventoryMenuController : MonoBehaviour
         }
     }
 
-    private ItemDetail GetNextInventoryItem()
+    private Item GetNextInventoryItem()
     {
-        ItemDetail item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
+        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
         if (item != null)
         {
             return item;

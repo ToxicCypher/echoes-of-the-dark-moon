@@ -9,91 +9,124 @@ using VDM;
 public class Inventory
 {
 
-    private List<ItemDetail> inventory;
+    private List<Item> inventory;
     private int inventorySize = 25;
      
     public Inventory()
     {
         /* Initialize Inventory from Save Data. */
-        this.inventory = new List<ItemDetail>();
+        this.inventory = new List<Item>();
         PopulateInventory();
     }
 
-    /* Retrieve Item Definitions from Database. */
+    /* Retrieve Item Metadatas from Database. */
     private void PopulateInventory()
     {
         foreach (string title in Vault.Data().inventory.Keys)
         {
-            inventory.Add(new ItemDetail(title, Vault.Data().inventory[title]));
+            inventory.Add(new Item(title, Vault.Data().inventory[title]));
         }
     }
 
     /* Get Full Inventory. */
-    public List<ItemDetail> GetAllInventoryItems()
+    public List<Item> GetAllInventoryItems()
     {
         return inventory; 
     }
 
-    /* Add an Item to Inventory. */
-    public void AddInventoryItem(ItemDetail item, int quantity = 1)
+    /* Add an Item to Inventory. Respond with success/failure. */
+    public bool AddInventoryItem(Item item, int quantity = 1)
     {
-        if (item.definition.stackable)
+        if (IsInventoryFull()) { return false; }
+        if (ItemExistsInInventory(item))
         {
-            if (item.definition.maximumStackAmount > item.quantity)
+            if (item.definition.stackable)
             {
-                item.quantity += quantity;
-                if (item.quantity > item.definition.maximumStackAmount)
-                {
-                    inventory.Add(item);
-                }
+                IncreaseItemQuantity(item, quantity);
+            }
+            else
+            {
+                inventory.Add(item);
             }
         }
         else
         {
             inventory.Add(item);
         }
+        return true;
     }
 
-    /* Remove an Item */
-    public void RemoveInventoryItem(ItemDetail item, int quantity = 1)
+    /* Remove an Item. Respond with (success/failure, item removed). */
+    public (bool, Item) RemoveInventoryItem(Item item, int quantity = 1)
     {
-        if (item.definition.stackable)
+        if (ItemExistsInInventory(item))
         {
-            if (item.quantity > 0)
+            if (item.definition.stackable)
             {
-                item.quantity -= quantity;
-                if (item.quantity <= 0)
-                {
-                    inventory.Remove(item);
-                }
+                DecreaseItemQuantity(item, quantity);
             }
             else
             {
-                inventory.Remove(item);
+                return (inventory.Remove(item), item);
             }
         }
         else
         {
-            inventory.Remove(item);
+            return (false, item);
         }
+        return (true, item);
     }
 
-    public void IncreaseItemQuantity()
+    public void IncreaseItemQuantity(Item item, int quantity = 1)
     {
         //move item quantity logic here.
+        //if (item.definition.stackable)
+        //{
+        //    if (item.definition.maximumStackAmount > item.quantity)
+        //    {
+        //        item.quantity += quantity;
+        //        if (item.quantity > item.definition.maximumStackAmount)
+        //        {
+        //            inventory.Add(item);
+        //        }
+        //    }
+        //}
+        //else
+        //{
+        //    inventory.Add(item);
+        //}
     }
 
-    public void DecreaseItemQuantity()
+    public void DecreaseItemQuantity(Item item, int quantity = 1)
     {
         //move item quantity logic here.
+        //if (item.definition.stackable)
+        //{
+        //    if (item.quantity > 0)
+        //    {
+        //        item.quantity -= quantity;
+        //        if (item.quantity <= 0)
+        //        {
+        //            inventory.Remove(item);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        inventory.Remove(item);
+        //    }
+        //}
+        //else
+        //{
+        //    inventory.Remove(item);
+        //}
     }
 
     /* Get Inventory Item by Name from Inventory (Not Database). */
-    public ItemDetail GetInventoryItem(string title)
+    public Item GetInventoryItem(string title)
     {
         if (ItemDatabase.VerifyDatabaseItemExists(title))
         {
-            foreach (ItemDetail item in inventory)
+            foreach (Item item in inventory)
             {
                 if (item.name == title)
                 {
@@ -115,5 +148,15 @@ public class Inventory
         {
             return true;
         }
+    }
+
+    /* Check if Item is in Inventory already. */
+    public bool ItemExistsInInventory(Item item)
+    {
+        if (inventory.Contains(item))
+        {
+            return true;
+        }
+        return false;
     }
 }
