@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.IO;
 
 /*
  This class provides accessibility to ItemDefinition objects by name.
@@ -26,5 +27,12 @@ public static class ItemDatabase
             return instance;
         }
         return null;
+    }
+
+    /* Check if Scriptable Object Item Definition Exists in Resources. */
+    public static bool VerifyDatabaseItemExists(string title)
+    {
+        string path = Path.Combine(Application.dataPath, "Resources", "Item Database", "Item Definitions", title, $"{title}.asset");
+        return File.Exists(path);
     }
 }

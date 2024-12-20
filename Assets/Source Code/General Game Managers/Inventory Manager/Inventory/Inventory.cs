@@ -80,11 +80,14 @@ public class Inventory
     /* Get Inventory Item by Name from Inventory (Not Database). */
     public ItemDetail GetInventoryItem(string title)
     {
-        foreach (ItemDetail item in inventory)
+        if (ItemDatabase.VerifyDatabaseItemExists(title))
         {
-            if (item.name == title)
+            foreach (ItemDetail item in inventory)
             {
-                return item;
+                if (item.name == title)
+                {
+                    return item;
+                }
             }
         }
         return null;
