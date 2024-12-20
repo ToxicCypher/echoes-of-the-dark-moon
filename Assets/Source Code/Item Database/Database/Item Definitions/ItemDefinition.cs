@@ -1,6 +1,7 @@
 using UnityEngine;
 
 /* This class will contain metadata and any other details about game items. */
+/* This is more of a backend class for ItemDetail. */
 
 [CreateAssetMenu(fileName = "Item Definition", menuName = "Inventory/Item Definition")]
 public class ItemDefinition : ScriptableObject

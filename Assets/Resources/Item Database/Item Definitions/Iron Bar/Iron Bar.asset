@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Iron Bar
   m_EditorClassIdentifier: 
   prefab: {fileID: 4636014037907444831, guid: 702404a1184f7574d9dcd5db5802946e, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 67676a5d1541def46adbf5c0ddead0ea, type: 3}
   type: 0
   price: 10
   description: 

@@ -2,7 +2,6 @@ using UnityEngine;
 
 /*
  This class provides accessibility to ItemDefinition objects by name.
- Is it worth looking into Adressables?
  */
 
 public static class ItemDatabase

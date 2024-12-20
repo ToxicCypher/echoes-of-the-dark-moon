@@ -24,7 +24,6 @@ public class InventoryMenuController : MonoBehaviour
 
     /* UI Focus Tracking */
     private GameObject current;
-    private ItemDefinition currentItem;
 
     private void OnEnable()
     {
@@ -63,10 +62,8 @@ public class InventoryMenuController : MonoBehaviour
         cursor.Rotate(0, 0, cursorRotationSpeed * Time.unscaledDeltaTime);
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
 
-        ItemDefinition nextItem = GetItemDatabaseRecord();
-        if (currentItem != null && currentItem != nextItem && nextItem != null)
-            currentItem = nextItem;
-            inventoryItemTitle.text = currentItem != null ? currentItem.name : "";
+        ItemDetail item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
+        inventoryItemTitle.text = item != null ? item.name : "";
     }
 
     private void OnDisable()
@@ -79,21 +76,21 @@ public class InventoryMenuController : MonoBehaviour
 
     private void PopulateInventory()
     {
-        List<ItemDefinition> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetInventoryRecords();
+        List<ItemDetail> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
         for (int i = 0; i < inventoryItems.Count; i++)
         {
             Image image = inventorySlots[i].GetComponent<Image>();
             inventorySlots[i].name = inventoryItems[i].name;
             if (image != null)
             {
-                image.sprite = inventoryItems[i].icon;
+                image.sprite = inventoryItems[i].definition.icon;
             }
         }
     }
 
-    private ItemDefinition GetItemDatabaseRecord()
+    private ItemDetail GetNextInventoryItem()
     {
-        ItemDefinition item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItemRecord(EventSystem.current.currentSelectedGameObject.name);
+        ItemDetail item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
         if (item != null)
         {
             return item;

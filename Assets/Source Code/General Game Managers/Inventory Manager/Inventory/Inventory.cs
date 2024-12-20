@@ -1,19 +1,20 @@
 using System.Collections.Generic;
 using VDM;
 
-/* This needs to handle quantity. */
-/* Should inventory just be strings and all items will be access directly from the Database by string? I don't think the inventory needs to be loaded in at 
- * all times. */
+/* Will need to add checks for exceeding the maximum stack amount when adding inventory items. + inventory size checks. */
+/* Will need to add checks for going negative when removing inventory items. + inventory size checks. */
+/* Will need to monitor inventory size and take size into account when adding/removing items. */
+/* Not doing it yet but will need to create another ITemDefinition when a stack is reached. */
 
 public class Inventory
 {
 
-    private List<ItemDefinition> inventory;
+    private List<ItemDetail> inventory;
      
     public Inventory()
     {
         /* Initialize Inventory from Save Data. */
-        this.inventory = new List<ItemDefinition>();
+        this.inventory = new List<ItemDetail>();
         PopulateInventory();
     }
 
@@ -22,35 +23,69 @@ public class Inventory
     {
         foreach (string title in Vault.Data().inventory.Keys)
         {
-            inventory.Add(ItemDatabase.GetItemDatabaseRecord(title));
+            inventory.Add(new ItemDetail(title, Vault.Data().inventory[title]));
         }
     }
 
     /* Get Full Inventory. */
-    public List<ItemDefinition> GetInventoryRecords()
+    public List<ItemDetail> GetAllInventoryItems()
     {
         return inventory; 
     }
 
     /* Add an Item to Inventory. */
-    public void AddInventoryItem(ItemDefinition item)
+    public void AddInventoryItem(ItemDetail item, int quantity = 1)
     {
-        inventory.Add(item);
-    }
-
-    /* Remove an Inventory Item */
-    public void RemoveInventoryItem(ItemDefinition item)
-    {
-        inventory.Remove(item);
-    }
-
-    /* Get Inventory Item by Name (Not Database). */
-    public ItemDefinition GetInventoryItemRecord(string title)
-    {
-        ItemDefinition item = ItemDatabase.GetItemDatabaseRecord(title);
-        if (inventory.Contains(item))
+        if (item.definition.stackable)
         {
-            return item;
+            if (item.definition.maximumStackAmount > item.quantity)
+            {
+                item.quantity += quantity;
+                if (item.quantity > item.definition.maximumStackAmount)
+                {
+                    inventory.Add(item);
+                }
+            }
+        }
+        else
+        {
+            inventory.Add(item);
+        }
+    }
+
+    /* Remove an Item */
+    public void RemoveInventoryItem(ItemDetail item, int quantity = 1)
+    {
+        if (item.definition.stackable)
+        {
+            if (item.quantity > 0)
+            {
+                item.quantity -= quantity;
+                if (item.quantity <= 0)
+                {
+                    inventory.Remove(item);
+                }
+            }
+            else
+            {
+                inventory.Remove(item);
+            }
+        }
+        else
+        {
+            inventory.Remove(item);
+        }
+    }
+
+    /* Get Inventory Item by Name from Inventory (Not Database). */
+    public ItemDetail GetInventoryItem(string title)
+    {
+        foreach (ItemDetail item in inventory)
+        {
+            if (item.name == title)
+            {
+                return item;
+            }
         }
         return null;
     }
