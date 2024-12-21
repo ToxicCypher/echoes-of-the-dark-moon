@@ -1,6 +1,7 @@
 namespace Items
 {
     using System.Collections.Generic;
+    using System.Text.RegularExpressions;
     using VDM;
 
     /* Will need to add checks for exceeding the maximum stack amount when adding inventory items. + inventory size checks. */
@@ -18,31 +19,7 @@ namespace Items
         {
             /* Initialize Inventory from Save Data. */
             inventory = new List<Item>();
-            PopulateInventory();
-        }
-
-        /* Retrieve Item Metadatas from Database. */
-        private void PopulateInventory()
-        {
-            foreach (string title in Vault.Data().inventory.Keys)
-            {
-                inventory.Add(new Item(title, Vault.Data().inventory[title]));
-            }
-        }
-
-        private void PersistInventory()
-        {
-            foreach (Item item in inventory)
-            {
-                if (Vault.Data().inventory.ContainsKey(item.name))
-                {
-                    Vault.Data().inventory[item.name] = item.quantity;
-                }
-                else
-                {
-                    Vault.Data().inventory.Add(item.name, item.quantity);
-                }
-            }
+            InventoryVault.PopulateInventory(ref inventory, inventorySize);
         }
 
         /* Get Full Inventory. */
@@ -52,8 +29,11 @@ namespace Items
         }
 
         /* Add an Item to Inventory. Respond with success/failure. */
-        public bool AddInventoryItem(Item item, int quantity = 1)
+        public bool AddInventoryItem(string name, int quantity = 1)
         {
+            name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
+            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return false; }
+            Item item = new Item(name, quantity);
             if (IsInventoryFull()) { return false; }
             if (ItemExistsInInventory(item))
             {
@@ -70,13 +50,16 @@ namespace Items
             {
                 inventory.Add(item);
             }
-            PersistInventory();
+            InventoryVault.PersistInventory(inventory, inventorySize);
             return true;
         }
 
         /* Remove an Item. Respond with (success/failure, item removed). */
-        public (bool, Item) RemoveInventoryItem(Item item, int quantity = 1)
+        public (bool, Item) RemoveInventoryItem(string name, int quantity = 1)
         {
+            name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
+            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
+            Item item = new Item(name, quantity);
             if (ItemExistsInInventory(item))
             {
                 if (item.definition.stackable)
@@ -85,72 +68,60 @@ namespace Items
                 }
                 else
                 {
-                    PersistInventory();
+                    InventoryVault.PersistInventory(inventory, inventorySize);
                     return (inventory.Remove(item), item);
                 }
             }
             else
             {
-                PersistInventory();
+                InventoryVault.PersistInventory(inventory, inventorySize);
                 return (false, item);
             }
-            PersistInventory();
+            InventoryVault.PersistInventory(inventory, inventorySize);
             return (true, item);
         }
 
         public void IncreaseItemQuantity(Item item, int quantity = 1)
         {
-
-            //move item quantity logic here.
-            //if (item.definition.stackable)
-            //{
-            //    if (item.definition.maximumStackAmount > item.quantity)
-            //    {
-            //        item.quantity += quantity;
-            //        if (item.quantity > item.definition.maximumStackAmount)
-            //        {
-            //            inventory.Add(item);
-            //        }
-            //    }
-            //}
-            //else
-            //{
-            //    inventory.Add(item);
-            //}
+            for (int i = 0; i < quantity; i++)
+            {
+                // add one at a time here.
+            }
+            if (item.definition.maximumStackAmount > item.quantity)
+            {
+                item.quantity += quantity;
+                if (item.quantity > item.definition.maximumStackAmount)
+                {
+                    inventory.Add(item);
+                }
+            }
         }
 
         public void DecreaseItemQuantity(Item item, int quantity = 1)
         {
-            //move item quantity logic here.
-            //if (item.definition.stackable)
-            //{
-            //    if (item.quantity > 0)
-            //    {
-            //        item.quantity -= quantity;
-            //        if (item.quantity <= 0)
-            //        {
-            //            inventory.Remove(item);
-            //        }
-            //    }
-            //    else
-            //    {
-            //        inventory.Remove(item);
-            //    }
-            //}
-            //else
-            //{
-            //    inventory.Remove(item);
-            //}
+            if (item.quantity > 0)
+            {
+                item.quantity -= quantity;
+                if (item.quantity <= 0)
+                {
+                    inventory.Remove(item);
+                }
+            }
+            else
+            {
+                inventory.Remove(item);
+            }
         }
 
-        /* Get Inventory Item by Name from Inventory (Not Database). */
-        public Item GetInventoryItem(string title)
+        /* Get Inventory Item by Name from Inventory / Vault (Not Database). */
+        public Item GetInventoryItemByName(string name)
         {
-            if (ItemDatabase.VerifyDatabaseItemExists(title))
+            name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
+            if (ItemDatabase.VerifyDatabaseItemExists(name))
             {
                 foreach (Item item in inventory)
                 {
-                    if (item.name == title)
+                    if (item.name == name)
                     {
                         return item;
                     }
@@ -159,9 +130,31 @@ namespace Items
             return null;
         }
 
+        /* Get Inventory Item by Inventory UI Slot Name from Inventory / Vault (Not Database). */
+        public Item GetInventoryItemBySlotName(string slot)
+        {
+            string title = Vault.Data().inventory[slot].Item1;
+            if (title != null)
+            {
+                if (ItemDatabase.VerifyDatabaseItemExists(title))
+                {
+                    foreach (Item item in inventory)
+                    {
+                        if (item.name == title)
+                        {
+                            return item;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+
         /* Check if Inventory Limit is Met. */
         public bool IsInventoryFull()
         {
+            //This should accept a name and also check if there is stack space available.
             if (inventory.Count < inventorySize)
             {
                 return false;

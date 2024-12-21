@@ -3,6 +3,7 @@ namespace Items
 
     using UnityEngine;
     using System.IO;
+    using System.Text.RegularExpressions;
 
     /*
      This class provides accessibility to ItemMetadata objects by name.

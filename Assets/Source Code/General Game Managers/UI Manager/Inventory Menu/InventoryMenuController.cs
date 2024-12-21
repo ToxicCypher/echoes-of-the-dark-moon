@@ -65,7 +65,7 @@ public class InventoryMenuController : MonoBehaviour
 
         AnimateCursor();
 
-        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
+        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItemBySlotName(EventSystem.current.currentSelectedGameObject.name);
         inventoryItemTitle.text = item != null ? item.name : "";
     }
 
@@ -91,25 +91,11 @@ public class InventoryMenuController : MonoBehaviour
         for (int i = 0; i < inventoryItems.Count; i++)
         {
             Image image = inventorySlots[i].GetComponent<Image>();
-            inventorySlots[i].name = inventoryItems[i].name;
             inventorySlots[i].GetComponentInChildren<TextMeshProUGUI>().text = (inventoryItems[i].quantity > 0 && inventoryItems[i].definition.stackable) ? $"{inventoryItems[i].quantity}" : "";
             if (image != null)
             {
                 image.sprite = inventoryItems[i].definition.icon;
             }
-        }
-    }
-
-    private Item GetNextInventoryItem()
-    {
-        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItem(EventSystem.current.currentSelectedGameObject.name);
-        if (item != null)
-        {
-            return item;
-        }
-        else
-        {
-            return null;
         }
     }
 }

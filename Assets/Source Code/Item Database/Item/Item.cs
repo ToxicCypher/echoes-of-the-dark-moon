@@ -11,7 +11,7 @@ namespace Items
         public int quantity { get; set; }
         public ItemMetadata definition { get; set; }
 
-        public Item(string name, int quantity)
+        public Item(string name, int quantity = 1)
         {
             this.name = name;
             this.quantity = quantity;

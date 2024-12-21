@@ -154,6 +154,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cfa16dc696300740b9d69c5cf7f8d9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  title: Log
+  quantity: 3
+  speed: 7.5
 --- !u!65 &7069336282643639636
 BoxCollider:
   m_ObjectHideFlags: 0

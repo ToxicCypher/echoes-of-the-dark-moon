@@ -440,7 +440,7 @@ GameObject:
   - component: {fileID: 410766946333175884}
   - component: {fileID: 8960985269832999091}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -719,7 +719,7 @@ GameObject:
   - component: {fileID: 1303336438129769329}
   - component: {fileID: 1057249554913569991}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -864,7 +864,7 @@ GameObject:
   - component: {fileID: 5256082108500058287}
   - component: {fileID: 5645150451673072988}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1088,7 +1088,7 @@ GameObject:
   - component: {fileID: 1110449475245446408}
   - component: {fileID: 7682601391070752587}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1367,7 +1367,7 @@ GameObject:
   - component: {fileID: 517237427306655217}
   - component: {fileID: 7712565362459312582}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1512,7 +1512,7 @@ GameObject:
   - component: {fileID: 4592606256693564027}
   - component: {fileID: 21220009644128411}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1657,7 +1657,7 @@ GameObject:
   - component: {fileID: 5306714705806830845}
   - component: {fileID: 3918658820515151546}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1936,7 +1936,7 @@ GameObject:
   - component: {fileID: 6439003567058636996}
   - component: {fileID: 7434144181357766190}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2582,7 +2582,7 @@ GameObject:
   - component: {fileID: 5355667488289132487}
   - component: {fileID: 9165731538901390024}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2727,7 +2727,7 @@ GameObject:
   - component: {fileID: 4278993031925959958}
   - component: {fileID: 8202321965832961463}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3006,7 +3006,7 @@ GameObject:
   - component: {fileID: 6677960161014966492}
   - component: {fileID: 374697489700338579}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3687,7 +3687,7 @@ GameObject:
   - component: {fileID: 552889275652039553}
   - component: {fileID: 2337897562245816593}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3966,7 +3966,7 @@ GameObject:
   - component: {fileID: 1793296329944044949}
   - component: {fileID: 391885843308924214}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4111,7 +4111,7 @@ GameObject:
   - component: {fileID: 7566417052606487399}
   - component: {fileID: 3888491036987839249}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4524,7 +4524,7 @@ GameObject:
   - component: {fileID: 8911150128600302766}
   - component: {fileID: 154678993179284103}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4669,7 +4669,7 @@ GameObject:
   - component: {fileID: 3862806769999215017}
   - component: {fileID: 4429996746210434507}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5142,7 +5142,7 @@ GameObject:
   - component: {fileID: 7457316149422502096}
   - component: {fileID: 7585422380476039233}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5555,7 +5555,7 @@ GameObject:
   - component: {fileID: 417986881995311767}
   - component: {fileID: 2017170119065414576}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5799,7 +5799,7 @@ GameObject:
   - component: {fileID: 4408517421681746369}
   - component: {fileID: 6369246141535208277}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6094,7 +6094,7 @@ GameObject:
   - component: {fileID: 5613589312593088727}
   - component: {fileID: 4691957648683072911}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6507,7 +6507,7 @@ GameObject:
   - component: {fileID: 6403761322437254424}
   - component: {fileID: 8800472277418531834}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6786,7 +6786,7 @@ GameObject:
   - component: {fileID: 8114603182557346506}
   - component: {fileID: 7595219764381030013}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6931,7 +6931,7 @@ GameObject:
   - component: {fileID: 8379565728833975165}
   - component: {fileID: 4848925488478634640}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7076,7 +7076,7 @@ GameObject:
   - component: {fileID: 3243494138443460559}
   - component: {fileID: 4775059882063451637}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7221,7 +7221,7 @@ GameObject:
   - component: {fileID: 7805779011679896388}
   - component: {fileID: 6788473415763015268}
   m_Layer: 5
-  m_Name: Slot
+  m_Name: Slot 22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

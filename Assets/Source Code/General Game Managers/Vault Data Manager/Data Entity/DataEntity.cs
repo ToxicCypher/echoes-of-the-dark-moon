@@ -27,7 +27,7 @@ namespace VDM
         public string currentWeatherCondition { get; set; }
 
         /* Inventory */
-        public Dictionary<string, int> inventory { get; set; }
+        public Dictionary<string, (string, int)> inventory { get; set; } /* "Slot" { "Item Name" : Quantity }"*/
 
 
         /* Overloaded Constructor. */
@@ -43,7 +43,7 @@ namespace VDM
             string currentTimeOfDay,
             int inGameDays,
             string currentWeatherCondition,
-            Dictionary<string, int> inventory
+            Dictionary<string, (string, int)> inventory
             )
         {
             this.checkpoints = checkpoints;
@@ -71,7 +71,7 @@ namespace VDM
             this.currentTimeOfDay = "Morning";
             this.inGameDays = 1;
             this.currentWeatherCondition = "Clear";
-            this.inventory = new Dictionary<string, int> { };
+            this.inventory = new Dictionary<string, (string, int) > { };
         }
     }
 };
