@@ -1,36 +1,47 @@
 namespace Items
 {
-    /*
-     This class is purely responsible for transacting save data and encompasses the following behavior.
-        - Inventory save data initialization (First time loading).
-        - Inventory saving.
-        - Inventory loading.
-     */
+/*
+This class is purely responsible for transacting save data and encompasses the following behavior.
+- Inventory save data initialization (First time loading).
+- Inventory saving.
+- Inventory loading.
+*/
 
     using System.Collections.Generic;
+    using System;
     using VDM;
 
     public static class InventoryVault
     {
 
-        /* Load Inventory. String slot must match Inventory UI Slot naming convention.*/
+        /* Load Inventory. Populated per index. */
         public static void PopulateInventory(List<Item> inventory, int inventorySize)
         {
+            /* Check if Initialization of Inventory is needed. */
+            for (int index = Vault.Data().inventory.Count; index < inventorySize; index++)
+            {
+                Vault.Data().inventory.Add(null);
+            }
+
+            /* Iterate inventory save data. */
             for (int index = 0; index < inventorySize; index++) {
-                string slot = $"Slot {index}";
-                if (Vault.Data().inventory.ContainsKey(slot))
+
+                /* Check if inventory index is available. */
+                if (Vault.Data().inventory[index] != null)
                 {
-                    (string, int) values = Vault.Data().inventory[slot];
-                    if (values.Item1 != null && values.Item1 != "")
-                    {
-                        inventory.Add(new Item(values.Item1, values.Item2));
-                    }
+                    /* Get the tuple values if exists. */
+                    Tuple<string, int> values = Vault.Data().inventory[index];
+
+                    /* Add the save data to inventory. */
+                    inventory.Add(new Item(values.Item1, values.Item2));
                 }
                 else
                 {
-                    Vault.Data().inventory.Add(slot, (null, 0));
-                    inventory.Add(new Item(null, 0));
+                    /* Otherwise add blank inventory item values. */
+                    inventory.Add(null);
                 }
+
+                /* Break once the entire inventory is iterated upon. */
                 if (index > inventorySize - 1)
                 {
                     break;
@@ -41,24 +52,29 @@ namespace Items
         /* Save Inventory */
         public static void PersistInventory(List<Item> inventory, int inventorySize)
         {
-            int index = 0;
-            foreach (Item item in inventory)
+
+            /* Iterate inventory save data. */
+            for (int index = 0; index < inventorySize; index++)
             {
-                string slot = $"Slot {index}";
-                if (Vault.Data().inventory.ContainsKey(slot))
+
+                /* Check if inventory index is available. */
+                if (inventory[index] != null)
                 {
-                    Vault.Data().inventory[slot] = (item.name, item.quantity);
+                    /* Persist values if index slot is available. */
+                    Vault.Data().inventory[index] = Tuple.Create(inventory[index].name, inventory[index].quantity);
                 }
                 else
                 {
-                    Vault.Data().inventory.Add(slot, (item.name, item.quantity));
+                    Vault.Data().inventory[index] = null;
                 }
-                index++;
+
+                /* Break once the entire inventory is iterated upon. */
                 if (index > inventorySize - 1)
                 {
                     break;
                 }
             }
+
         }
 
 

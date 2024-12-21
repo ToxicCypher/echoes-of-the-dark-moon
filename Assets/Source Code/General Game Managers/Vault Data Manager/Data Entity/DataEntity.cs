@@ -3,8 +3,8 @@
 namespace VDM
 {
     using System.Collections.Generic;
-    using UnityEngine;
     using System;
+    using UnityEngine;
 
     [System.Serializable]
     public class DataEntity
@@ -27,7 +27,7 @@ namespace VDM
         public string currentWeatherCondition { get; set; }
 
         /* Inventory */
-        public Dictionary<string, (string, int)> inventory { get; set; } /* "Slot" { "Item Name" : Quantity }"*/
+        public List<Tuple<string, int>> inventory { get; set; } 
 
 
         /* Overloaded Constructor. */
@@ -43,7 +43,7 @@ namespace VDM
             string currentTimeOfDay,
             int inGameDays,
             string currentWeatherCondition,
-            Dictionary<string, (string, int)> inventory
+            List<Tuple<string, int>> inventory
             )
         {
             this.checkpoints = checkpoints;
@@ -71,7 +71,7 @@ namespace VDM
             this.currentTimeOfDay = "Morning";
             this.inGameDays = 1;
             this.currentWeatherCondition = "Clear";
-            this.inventory = new Dictionary<string, (string, int) > { };
+            this.inventory = new List<Tuple<string, int>> { };
         }
     }
 };

@@ -19,7 +19,7 @@ namespace Items
         {
             /* Initialize Inventory from Save Data. */
             inventory = new List<Item>();
-            InventoryVault.PopulateInventory(ref inventory, inventorySize);
+            InventoryVault.PopulateInventory(inventory, inventorySize);
         }
 
         /* Get Full Inventory. */
@@ -29,12 +29,13 @@ namespace Items
         }
 
         /* Add an Item to Inventory. Respond with success/failure. */
-        public bool AddInventoryItem(string name, int quantity = 1)
+        public (bool, Item) AddInventoryItem(string name, int quantity = 1)
         {
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
-            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return false; }
+            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
             Item item = new Item(name, quantity);
-            if (IsInventoryFull()) { return false; }
+            if (IsInventoryFull()) { return (false, item); }
+            int index = FindAvailableInventoryIndex();
             if (ItemExistsInInventory(item))
             {
                 if (item.definition.stackable)
@@ -43,19 +44,19 @@ namespace Items
                 }
                 else
                 {
-                    inventory.Add(item);
+                    inventory[index] = item;
                 }
             }
             else
             {
-                inventory.Add(item);
+                inventory[index] = item;
             }
             InventoryVault.PersistInventory(inventory, inventorySize);
-            return true;
+            return (false, item);
         }
 
         /* Remove an Item. Respond with (success/failure, item removed). */
-        public (bool, Item) RemoveInventoryItem(string name, int quantity = 1)
+        public (bool, Item) RemoveInventoryItem(string name, int index, int quantity = 1)
         {
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
             if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
@@ -68,8 +69,9 @@ namespace Items
                 }
                 else
                 {
+                    inventory[index] = null;
                     InventoryVault.PersistInventory(inventory, inventorySize);
-                    return (inventory.Remove(item), item);
+                    return (true, item);
                 }
             }
             else
@@ -78,10 +80,10 @@ namespace Items
                 return (false, item);
             }
             InventoryVault.PersistInventory(inventory, inventorySize);
-            return (true, item);
+            return (false, item);
         }
 
-        public void IncreaseItemQuantity(Item item, int quantity = 1)
+        private void IncreaseItemQuantity(Item item, int quantity = 1)
         {
             for (int i = 0; i < quantity; i++)
             {
@@ -97,7 +99,7 @@ namespace Items
             }
         }
 
-        public void DecreaseItemQuantity(Item item, int quantity = 1)
+        private void DecreaseItemQuantity(Item item, int quantity = 1)
         {
             if (item.quantity > 0)
             {
@@ -130,10 +132,11 @@ namespace Items
             return null;
         }
 
-        /* Get Inventory Item by Inventory UI Slot Name from Inventory / Vault (Not Database). */
-        public Item GetInventoryItemBySlotName(string slot)
+        /* Get Inventory Item by the Index at which it is in the Inventory. */
+        public Item GetInventoryItemByInventoryIndex(int index)
         {
-            string title = Vault.Data().inventory[slot].Item1;
+            if (inventory[index] == null) { return null; }
+            string title = inventory[index].name;
             if (title != null)
             {
                 if (ItemDatabase.VerifyDatabaseItemExists(title))
@@ -155,14 +158,14 @@ namespace Items
         public bool IsInventoryFull()
         {
             //This should accept a name and also check if there is stack space available.
-            if (inventory.Count < inventorySize)
+            foreach (Item item in inventory)
             {
-                return false;
+                if (item == null)
+                {
+                    return false;
+                }
             }
-            else
-            {
-                return true;
-            }
+            return true;
         }
 
         /* Check if Item is in Inventory already. */
@@ -174,5 +177,19 @@ namespace Items
             }
             return false;
         }
+
+        /* Find First Available Slot. */
+        public int FindAvailableInventoryIndex()
+        {
+            for (int i = 0; i < inventorySize; i++)
+            {
+                if (inventory[i] == null)
+                {
+                    return i;
+                }
+            }
+            throw new System.Exception("No availale inventory space. Check if inventory is full with IsInventoryFull first.");
+        }
+
     }
 }

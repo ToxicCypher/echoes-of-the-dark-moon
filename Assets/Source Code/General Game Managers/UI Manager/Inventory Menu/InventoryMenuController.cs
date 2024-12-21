@@ -1,5 +1,6 @@
 using Amplifi;
 using Items;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -64,8 +65,8 @@ public class InventoryMenuController : MonoBehaviour
         }
 
         AnimateCursor();
-
-        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItemBySlotName(EventSystem.current.currentSelectedGameObject.name);
+        int currentInventoryIndex = GetInventoryIndexAtCursor();
+        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItemByInventoryIndex(currentInventoryIndex);
         inventoryItemTitle.text = item != null ? item.name : "";
     }
 
@@ -75,6 +76,13 @@ public class InventoryMenuController : MonoBehaviour
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
         PlayerPackage.GameManager.SetGameState(GameState.Default);
+    }
+
+    private int GetInventoryIndexAtCursor()
+    {
+        RectTransform current = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+        int index = inventorySlots.IndexOf(current);
+        return index;
     }
 
     private void AnimateCursor()
@@ -90,11 +98,14 @@ public class InventoryMenuController : MonoBehaviour
         List<Item> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
         for (int i = 0; i < inventoryItems.Count; i++)
         {
-            Image image = inventorySlots[i].GetComponent<Image>();
-            inventorySlots[i].GetComponentInChildren<TextMeshProUGUI>().text = (inventoryItems[i].quantity > 0 && inventoryItems[i].definition.stackable) ? $"{inventoryItems[i].quantity}" : "";
-            if (image != null)
+            if (inventoryItems[i] != null)
             {
-                image.sprite = inventoryItems[i].definition.icon;
+                Image image = inventorySlots[i].GetComponent<Image>();
+                inventorySlots[i].GetComponentInChildren<TextMeshProUGUI>().text = (inventoryItems[i].quantity > 0 && inventoryItems[i].definition.stackable) ? $"{inventoryItems[i].quantity}" : "";
+                if (image != null)
+                {
+                    image.sprite = inventoryItems[i].definition.icon;
+                }
             }
         }
     }
