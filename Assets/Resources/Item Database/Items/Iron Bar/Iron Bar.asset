@@ -18,4 +18,4 @@ MonoBehaviour:
   price: 10
   description: 
   stackable: 1
-  maximumStackAmount: 60
+  maximumStackAmount: 999

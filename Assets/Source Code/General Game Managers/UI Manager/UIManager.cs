@@ -50,7 +50,7 @@ public class UIManager : MonoBehaviour
         /* Build register when the game starts. Now does not throw exception for duplicate registers, just ignores. */
         UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false));
         UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu, debugMenu }, parent: hud));
-        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud));
+        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false));
         UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu));
         UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu));
         UIRegistry.Add(debugMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: pauseMenu));

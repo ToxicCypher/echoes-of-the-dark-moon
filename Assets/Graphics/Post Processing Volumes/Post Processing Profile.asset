@@ -53,10 +53,10 @@ MonoBehaviour:
     value: 1
   temperature:
     overrideState: 0
-    value: 18
+    value: -63
   tint:
     overrideState: 0
-    value: 0
+    value: 8
   colorFilter:
     overrideState: 1
     value: {r: 1, g: 1, b: 1, a: 1}
@@ -65,7 +65,7 @@ MonoBehaviour:
     value: 0
   saturation:
     overrideState: 1
-    value: 15
+    value: 25
   brightness:
     overrideState: 0
     value: 0

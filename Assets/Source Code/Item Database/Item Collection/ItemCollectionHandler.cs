@@ -36,9 +36,8 @@ namespace Items
         {
             if (other.CompareTag(TagMap.player))
             {
-                if (PlayerPackage.InventoryManager.GetInventory().IsInventoryFull() == false)
+                if (PlayerPackage.InventoryManager.GetInventory().AddInventoryItem(gameObject.name).Item1 == true)
                 {
-                    PlayerPackage.InventoryManager.GetInventory().AddInventoryItem(gameObject.name);
                     col.enabled = false;
                     triggered = true;
                     player = other.gameObject;

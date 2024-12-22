@@ -31,85 +31,88 @@ namespace Items
         /* Add an Item to Inventory. Respond with success/failure. */
         public (bool, Item) AddInventoryItem(string name, int quantity = 1)
         {
+            /* Sanitize item name. */
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
+
+            /* Verify item is legitimate. */
             if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
+
+            /* Get the items metadata. */
             Item item = new Item(name, quantity);
-            if (IsInventoryFull()) { return (false, item); }
-            (bool, int) results = ItemExistsInInventory(item);
-            if (results.Item1)
+
+            /* Check if we can even hold the item. */
+            List<(int, int)> availableInventorySlots = new List<(int, int)>();
+            if (!IsInventorySpaceAvailable(item, out availableInventorySlots, quantity)) { return (false, item); }
+
+            /* Initialize a response and assume failure initially. */
+            (bool, Item) response = (false, item);
+
+            /* Stackable? */
+            if (item.definition.stackable)
             {
-                if (item.definition.stackable)
-                {
-                    IncreaseItemQuantity(results.Item2, quantity);
-                }
-                else
-                {
-                    int index = FindAvailableInventoryIndex();
-                    inventory[index] = item;
-                }
+                IncreaseItemQuantity(availableInventorySlots, quantity);
+                response = (true, item);
             }
+            /* Not stackable, so just add it. */
             else
             {
-                int index = FindAvailableInventoryIndex();
+                int index = FindEmptyInventoryIndex();
                 inventory[index] = item;
+                response = (true, item);
             }
+
+            /* Commit change to save data. */
             InventoryVault.PersistInventory(inventory, inventorySize);
-            return (false, item);
+            return response;
         }
+
+        private void IncreaseItemQuantity(List<(int, int)> availableInventorySlots, int quantity = 1)
+        {
+            /* Iterate each available slot. */
+            foreach ((int, int) value in availableInventorySlots)
+            {
+                /* Increase the stack amount by the quantity assigned to the slot when checking for available space. */
+                inventory[value.Item1].quantity += value.Item2;
+            }
+        }
+
+        // REVIEW INVENTORY REMOVAL CODE WHEN I START WORKING ON IT, HAS NOT BEEN READJUSTED.
 
         /* Remove an Item. Respond with (success/failure, item removed). */
-        public (bool, Item) RemoveInventoryItem(string name, int index, int quantity = 1)
-        {
-            name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
-            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
-            Item item = new Item(name, quantity);
-            (bool, int) results = ItemExistsInInventory(item);
-            if (results.Item1)
-            {
-                if (item.definition.stackable)
-                {
-                    DecreaseItemQuantity(results.Item2, quantity);
-                }
-                else
-                {
-                    inventory[index] = null;
-                    InventoryVault.PersistInventory(inventory, inventorySize);
-                    return (true, item);
-                }
-            }
-            else
-            {
-                InventoryVault.PersistInventory(inventory, inventorySize);
-                return (false, item);
-            }
-            InventoryVault.PersistInventory(inventory, inventorySize);
-            return (false, item);
-        }
+        //public (bool, Item) RemoveInventoryItem(string name, int index, int quantity = 1)
+        //{
+        //    name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
+        //    if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
+        //    Item item = new Item(name, quantity);
+        //    (bool, int) results = ItemExistsInInventory(item);
+        //    if (results.Item1)
+        //    {
+        //        if (item.definition.stackable)
+        //        {
+        //            DecreaseItemQuantity(results.Item2, quantity);
+        //        }
+        //        else
+        //        {
+        //            inventory[index] = null;
+        //            InventoryVault.PersistInventory(inventory, inventorySize);
+        //            return (true, item);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        InventoryVault.PersistInventory(inventory, inventorySize);
+        //        return (false, item);
+        //    }
+        //    InventoryVault.PersistInventory(inventory, inventorySize);
+        //    return (false, item);
+        //}
 
-        private void IncreaseItemQuantity(int itemIndex, int quantity = 1)
-        {
-            for (int i = 0; i < quantity; i++)
-            {
-                inventory[itemIndex].quantity += 1;
-            }
-
-            /* Disregarding stack limites for now. */
-            //if (item.definition.maximumStackAmount > item.quantity)
-            //{
-            //    item.quantity += quantity;
-            //    if (item.quantity > item.definition.maximumStackAmount)
-            //    {
-            //        inventory.Add(item);
-            //    }
-            //}
-        }
-
-        private void DecreaseItemQuantity(int itemIndex, int quantity = 1)
-        {
-            for (int i = 0; i < quantity; i++)
-            {
-                inventory[itemIndex].quantity -= 1;
-            }
+        //private void DecreaseItemQuantity(int itemIndex, int quantity = 1)
+        //{
+        //    for (int i = 0; i < quantity; i++)
+        //    {
+        //        inventory[itemIndex].quantity -= 1;
+        //    }
 
             /* Disregarding stack limites for now. */
             //if (item.quantity > 0)
@@ -124,7 +127,7 @@ namespace Items
             //{
             //    inventory.Remove(item);
             //}
-        }
+        //}
 
         /* Get Inventory Item by the Index at which it is in the Inventory. */
         public Item GetInventoryItemByInventoryIndex(int index)
@@ -147,18 +150,91 @@ namespace Items
             return null;
         }
 
-        /* Check if Inventory Limit is Met. */
-        public bool IsInventoryFull()
+        /* Check if Inventory Limit is Met. Return available/not-available and out's a list of slots with stack room + empty slots. */
+        public bool IsInventorySpaceAvailable(Item item, out List<(int, int)> availableInventorySlots, int quantity = 1)
         {
-            /* Ignoring stack limits for now. */
-            foreach (Item item in inventory)
+            /* Initialize a list to keep track of inventory slot indices that have room for resources. */
+            availableInventorySlots = new List<(int, int)>();
+
+            /* Gather all items of type and combine stack counts, if stackable. */
+            if (item.definition.stackable)
             {
-                if (item == null)
+                /* Gather stack quantities to calculate potential stack space. [allocated space - used space] */
+                int allocatedStackSpace = 0;
+                int usedStackSpace = 0;
+
+                /* Iterate each inventory slot. */
+                for (int index = 0; index < inventory.Count; index++)
                 {
+                    /* null (no item in inventory slot) check. */
+                    if (inventory[index] == null) { continue; }
+
+                    /* If the inventory item name is a match to what we are picking up. */
+                    if (item.name == inventory[index].name)
+                    {
+                        /* Count space availablity only when the stack is not full. */
+                        if (inventory[index].quantity < inventory[index].definition.maximumStackAmount)
+                        {
+                            allocatedStackSpace += inventory[index].definition.maximumStackAmount;
+                            usedStackSpace += inventory[index].quantity;
+
+                            /* Record the index at which space is available. */
+                            availableInventorySlots.Add((index, inventory[index].definition.maximumStackAmount - inventory[index].quantity));
+                        }
+                    }
+                }
+
+                /* Calculate availbale space. */
+                int availableStackSpace = allocatedStackSpace - usedStackSpace;
+
+                /* Check if we can hold the item on existing stacks alone. */
+                if (availableStackSpace <= quantity)
+                {
+                    return true;
+                }
+
+                /* We can't so check for spill-over slots. */
+                else
+                {
+                    /* Now we need to check if there are slots available for spill-over. */
+                    foreach (int availableInventorySlotIndex in FindAllEmptyInventoryIndices()) {
+
+                        /* Record the slot and decrement the quantity we are trying to add. */
+                        availableInventorySlots.Add((availableInventorySlotIndex, item.definition.maximumStackAmount));
+                        quantity -= item.definition.maximumStackAmount;
+
+                        /* If remainder is LTE 0, there is enough space for the item(s). */
+                        if (quantity <= 0)
+                        {
+                            return true;
+                        }
+
+                        /* Otherwise, keep iterating. */
+                    }
+
+                    /* Return false because there is not enough spill-over space. */
                     return false;
                 }
             }
-            return true;
+            /* Otherwise, just see if there is a slot available. [Non-stackable / Assume quantity is 1] */
+            else
+            {
+                /* Check for an empty. */
+                int index = FindEmptyInventoryIndex();
+
+                /* If no empty spaces, return failure. */
+                if (index == -1)
+                {
+                    return false;
+                }
+
+                /*  Otherwise add the sole index to the list of available slots. */
+                else
+                {
+                    availableInventorySlots.Add((index, 1));
+                    return true;
+                }
+            }
         }
 
         /* Check if Item is in Inventory already. Return success/failure and inventory index of existing item. */
@@ -175,17 +251,31 @@ namespace Items
             return (false, -1);
         }
 
-        /* Find First Available Slot. */
-        public int FindAvailableInventoryIndex()
+        /* Find First Available Slot. Return -1 of no slots available. */
+        public int FindEmptyInventoryIndex()
         {
-            for (int i = 0; i < inventory.Count; i++)
+            for (int index = 0; index < inventory.Count; index++)
             {
-                if (inventory[i] == null)
+                if (inventory[index] == null)
                 {
-                    return i;
+                    return index;
                 }
             }
-            throw new System.Exception("No availale inventory space. Check if inventory is full with IsInventoryFull first.");
+            return -1;
+        }
+
+        /* Find All Available Slots. Resturns list of available inventory indices. */
+        public List<int> FindAllEmptyInventoryIndices()
+        {
+            List<int> available = new List<int>();
+            for (int index = 0; index < inventory.Count; index++)
+            {
+                if (inventory[index] == null)
+                {
+                    available.Add(index);
+                }
+            }
+            return available;
         }
 
     }
