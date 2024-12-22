@@ -1,8 +1,10 @@
 namespace Items
 {
+    using System;
     using System.Collections.Generic;
     using System.Text.RegularExpressions;
     using VDM;
+    using static UnityEngine.Rendering.DebugUI;
 
     /* Will need to add checks for exceeding the maximum stack amount when adding inventory items. + inventory size checks. */
     /* Will need to add checks for going negative when removing inventory items. + inventory size checks. */
@@ -38,7 +40,7 @@ namespace Items
             if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
 
             /* Get the items metadata. */
-            Item item = new Item(name, quantity);
+            Item item = new Item(name, 0);
 
             /* Check if we can even hold the item. */
             List<(int, int)> availableInventorySlots = new List<(int, int)>();
@@ -47,30 +49,28 @@ namespace Items
             /* Initialize a response and assume failure initially. */
             (bool, Item) response = (false, item);
 
-            /* Stackable? */
-            if (item.definition.stackable)
-            {
-                IncreaseItemQuantity(availableInventorySlots, quantity);
-                response = (true, item);
-            }
-            /* Not stackable, so just add it. */
-            else
-            {
-                int index = FindEmptyInventoryIndex();
-                inventory[index] = item;
-                response = (true, item);
-            }
+            /* Increase quantity of slot(s) where defined by IsInventorySpaceAvailable function. */
+            IncreaseItemQuantity(availableInventorySlots, item, quantity);
+            response = (true, item);
 
             /* Commit change to save data. */
             InventoryVault.PersistInventory(inventory, inventorySize);
             return response;
         }
 
-        private void IncreaseItemQuantity(List<(int, int)> availableInventorySlots, int quantity = 1)
+        private void IncreaseItemQuantity(List<(int, int)> availableInventorySlots, Item item, int quantity = 1)
         {
             /* Iterate each available slot. */
             foreach ((int, int) value in availableInventorySlots)
             {
+
+                /* Check if inventory slot is empty. */
+                if (inventory[value.Item1] == null)
+                {
+                    /* Initialize the Inventory slot. */
+                    inventory[value.Item1] = item;
+                }
+
                 /* Increase the stack amount by the quantity assigned to the slot when checking for available space. */
                 inventory[value.Item1].quantity += value.Item2;
             }
@@ -150,18 +150,18 @@ namespace Items
             return null;
         }
 
-        /* Check if Inventory Limit is Met. Return available/not-available and out's a list of slots with stack room + empty slots. */
+        /* Check if Inventory Limit is Met. Return available/not-available and out's a list of slots with stack room and the amount of stack room + empty slots. */
         public bool IsInventorySpaceAvailable(Item item, out List<(int, int)> availableInventorySlots, int quantity = 1)
         {
+            /* Create a copy of quantity to decrement with. */
+            int calculatedQuantity = quantity;
+
             /* Initialize a list to keep track of inventory slot indices that have room for resources. */
             availableInventorySlots = new List<(int, int)>();
 
             /* Gather all items of type and combine stack counts, if stackable. */
             if (item.definition.stackable)
             {
-                /* Gather stack quantities to calculate potential stack space. [allocated space - used space] */
-                int allocatedStackSpace = 0;
-                int usedStackSpace = 0;
 
                 /* Iterate each inventory slot. */
                 for (int index = 0; index < inventory.Count; index++)
@@ -175,46 +175,52 @@ namespace Items
                         /* Count space availablity only when the stack is not full. */
                         if (inventory[index].quantity < inventory[index].definition.maximumStackAmount)
                         {
-                            allocatedStackSpace += inventory[index].definition.maximumStackAmount;
-                            usedStackSpace += inventory[index].quantity;
 
-                            /* Record the index at which space is available. */
-                            availableInventorySlots.Add((index, inventory[index].definition.maximumStackAmount - inventory[index].quantity));
+                            /* Get number of items that could be added to the current stack. */
+                            int currentIndexStackAvailability = inventory[index].definition.maximumStackAmount - inventory[index].quantity;
+
+                            /* If the quantity to add is greater than or equal to the available stack space. */
+                            if (calculatedQuantity >= currentIndexStackAvailability)
+                            {
+                                /* Record the index at which space is available and max the stack. */
+                                availableInventorySlots.Add((index, currentIndexStackAvailability));
+
+                                /* Remove that amount from our remaining quantity to add. */
+                                calculatedQuantity -= currentIndexStackAvailability;
+                            }
+                            /* If the stack will not be full afterwards, just assign the current calculated quantity.*/
+                            else
+                            {
+                                /* Record the index at which space is available and max the stack and return. */
+                                availableInventorySlots.Add((index, calculatedQuantity));
+                                return true;
+                            }
                         }
                     }
                 }
 
-                /* Calculate availbale space. */
-                int availableStackSpace = allocatedStackSpace - usedStackSpace;
+                /* Continue to check for spill-over slots. */
 
-                /* Check if we can hold the item on existing stacks alone. */
-                if (availableStackSpace <= quantity)
-                {
-                    return true;
-                }
+                /* Now we need to check if there are slots available for spill-over. */
+                foreach (int availableInventorySlotIndex in FindAllEmptyInventoryIndices()) {
 
-                /* We can't so check for spill-over slots. */
-                else
-                {
-                    /* Now we need to check if there are slots available for spill-over. */
-                    foreach (int availableInventorySlotIndex in FindAllEmptyInventoryIndices()) {
+                    /* Record the slot and decrement the quantity we are trying to add. */
+                    availableInventorySlots.Add((availableInventorySlotIndex, calculatedQuantity > item.definition.maximumStackAmount ? item.definition.maximumStackAmount : calculatedQuantity));
 
-                        /* Record the slot and decrement the quantity we are trying to add. */
-                        availableInventorySlots.Add((availableInventorySlotIndex, item.definition.maximumStackAmount));
-                        quantity -= item.definition.maximumStackAmount;
+                    /* Subtract from the quantity what was allocated to the current slot. */
+                    calculatedQuantity -= calculatedQuantity > item.definition.maximumStackAmount ? item.definition.maximumStackAmount : calculatedQuantity;
 
-                        /* If remainder is LTE 0, there is enough space for the item(s). */
-                        if (quantity <= 0)
-                        {
-                            return true;
-                        }
-
-                        /* Otherwise, keep iterating. */
+                    /* If remainder is LTE 0, there is enough space for the item(s). */
+                    if (calculatedQuantity <= 0)
+                    {
+                        return true;
                     }
 
-                    /* Return false because there is not enough spill-over space. */
-                    return false;
+                    /* Otherwise, keep iterating. */
                 }
+
+                /* Return false because there is not enough spill-over space. */
+                return false;
             }
             /* Otherwise, just see if there is a slot available. [Non-stackable / Assume quantity is 1] */
             else
