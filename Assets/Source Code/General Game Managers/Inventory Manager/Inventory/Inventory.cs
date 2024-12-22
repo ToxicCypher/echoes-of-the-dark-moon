@@ -35,20 +35,22 @@ namespace Items
             if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
             Item item = new Item(name, quantity);
             if (IsInventoryFull()) { return (false, item); }
-            int index = FindAvailableInventoryIndex();
-            if (ItemExistsInInventory(item))
+            (bool, int) results = ItemExistsInInventory(item);
+            if (results.Item1)
             {
                 if (item.definition.stackable)
                 {
-                    IncreaseItemQuantity(item, quantity);
+                    IncreaseItemQuantity(results.Item2, quantity);
                 }
                 else
                 {
+                    int index = FindAvailableInventoryIndex();
                     inventory[index] = item;
                 }
             }
             else
             {
+                int index = FindAvailableInventoryIndex();
                 inventory[index] = item;
             }
             InventoryVault.PersistInventory(inventory, inventorySize);
@@ -61,11 +63,12 @@ namespace Items
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
             if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
             Item item = new Item(name, quantity);
-            if (ItemExistsInInventory(item))
+            (bool, int) results = ItemExistsInInventory(item);
+            if (results.Item1)
             {
                 if (item.definition.stackable)
                 {
-                    DecreaseItemQuantity(item, quantity);
+                    DecreaseItemQuantity(results.Item2, quantity);
                 }
                 else
                 {
@@ -83,53 +86,44 @@ namespace Items
             return (false, item);
         }
 
-        private void IncreaseItemQuantity(Item item, int quantity = 1)
+        private void IncreaseItemQuantity(int itemIndex, int quantity = 1)
         {
             for (int i = 0; i < quantity; i++)
             {
-                // add one at a time here.
+                inventory[itemIndex].quantity += 1;
             }
-            if (item.definition.maximumStackAmount > item.quantity)
-            {
-                item.quantity += quantity;
-                if (item.quantity > item.definition.maximumStackAmount)
-                {
-                    inventory.Add(item);
-                }
-            }
+
+            /* Disregarding stack limites for now. */
+            //if (item.definition.maximumStackAmount > item.quantity)
+            //{
+            //    item.quantity += quantity;
+            //    if (item.quantity > item.definition.maximumStackAmount)
+            //    {
+            //        inventory.Add(item);
+            //    }
+            //}
         }
 
-        private void DecreaseItemQuantity(Item item, int quantity = 1)
+        private void DecreaseItemQuantity(int itemIndex, int quantity = 1)
         {
-            if (item.quantity > 0)
+            for (int i = 0; i < quantity; i++)
             {
-                item.quantity -= quantity;
-                if (item.quantity <= 0)
-                {
-                    inventory.Remove(item);
-                }
+                inventory[itemIndex].quantity -= 1;
             }
-            else
-            {
-                inventory.Remove(item);
-            }
-        }
 
-        /* Get Inventory Item by Name from Inventory / Vault (Not Database). */
-        public Item GetInventoryItemByName(string name)
-        {
-            name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
-            if (ItemDatabase.VerifyDatabaseItemExists(name))
-            {
-                foreach (Item item in inventory)
-                {
-                    if (item.name == name)
-                    {
-                        return item;
-                    }
-                }
-            }
-            return null;
+            /* Disregarding stack limites for now. */
+            //if (item.quantity > 0)
+            //{
+            //    item.quantity -= quantity;
+            //    if (item.quantity <= 0)
+            //    {
+            //        inventory.Remove(item);
+            //    }
+            //}
+            //else
+            //{
+            //    inventory.Remove(item);
+            //}
         }
 
         /* Get Inventory Item by the Index at which it is in the Inventory. */
@@ -153,11 +147,10 @@ namespace Items
             return null;
         }
 
-
         /* Check if Inventory Limit is Met. */
         public bool IsInventoryFull()
         {
-            //This should accept a name and also check if there is stack space available.
+            /* Ignoring stack limits for now. */
             foreach (Item item in inventory)
             {
                 if (item == null)
@@ -168,20 +161,24 @@ namespace Items
             return true;
         }
 
-        /* Check if Item is in Inventory already. */
-        public bool ItemExistsInInventory(Item item)
+        /* Check if Item is in Inventory already. Return success/failure and inventory index of existing item. */
+        public (bool, int) ItemExistsInInventory(Item item)
         {
-            if (inventory.Contains(item))
+            for (int i = 0; i < inventory.Count; i++)
             {
-                return true;
+                if (inventory[i] == null) { continue; }
+                if (inventory[i].name == item.name)
+                {
+                    return (true, i);
+                }
             }
-            return false;
+            return (false, -1);
         }
 
         /* Find First Available Slot. */
         public int FindAvailableInventoryIndex()
         {
-            for (int i = 0; i < inventorySize; i++)
+            for (int i = 0; i < inventory.Count; i++)
             {
                 if (inventory[i] == null)
                 {

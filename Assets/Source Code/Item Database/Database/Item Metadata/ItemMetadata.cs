@@ -27,7 +27,7 @@ namespace Items
         [Tooltip("If true, this item can be stacked.")]
         [SerializeField] public bool stackable;
         [Tooltip("How many of this item can be held at once.")]
-        [SerializeField] public int maximumStackAmount;
+        [SerializeField] public int maximumStackAmount = 999;
 
 
         public void ToggleRotation(GameObject obj, bool enabled)
