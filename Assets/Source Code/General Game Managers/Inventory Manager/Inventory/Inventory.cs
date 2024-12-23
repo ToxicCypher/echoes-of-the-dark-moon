@@ -138,13 +138,7 @@ namespace Items
             {
                 if (ItemDatabase.VerifyDatabaseItemExists(title))
                 {
-                    foreach (Item item in inventory)
-                    {
-                        if (item.name == title)
-                        {
-                            return item;
-                        }
-                    }
+                    return inventory[index];
                 }
             }
             return null;
