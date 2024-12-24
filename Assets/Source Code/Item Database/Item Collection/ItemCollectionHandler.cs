@@ -9,6 +9,9 @@ namespace Items
         [Tooltip("The speed at which the item will move toward the player when triggered.")]
         [SerializeField] private float speed = 7.5f;
 
+        /* Assigned Quantity */
+        private int quantity = 1;
+
         /* Internal */
         private BoxCollider col;
         private GameObject player;
@@ -36,13 +39,18 @@ namespace Items
         {
             if (other.CompareTag(TagMap.player))
             {
-                if (PlayerPackage.InventoryManager.GetInventory().AddInventoryItem(gameObject.name).Item1 == true)
+                if (PlayerPackage.InventoryManager.GetInventory().AddInventoryItem(gameObject.name, quantity: 5000).Item1 == true)
                 {
                     col.enabled = false;
                     triggered = true;
                     player = other.gameObject;
                 }
             }
+        }
+
+        private void AssignQuantity(int quantity)
+        {
+            this.quantity = quantity; 
         }
 
     }

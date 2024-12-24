@@ -50,7 +50,7 @@ namespace Items
             (bool, Item) response = (false, item);
 
             /* Increase quantity of slot(s) where defined by IsInventorySpaceAvailable function. */
-            IncreaseItemQuantity(availableInventorySlots, item, quantity);
+            IncreaseItemQuantity(availableInventorySlots, item.name);
             response = (true, item);
 
             /* Commit change to save data. */
@@ -58,7 +58,7 @@ namespace Items
             return response;
         }
 
-        private void IncreaseItemQuantity(List<(int, int)> availableInventorySlots, Item item, int quantity = 1)
+        private void IncreaseItemQuantity(List<(int, int)> availableInventorySlots, string itemName)
         {
             /* Iterate each available slot. */
             foreach ((int, int) value in availableInventorySlots)
@@ -68,7 +68,7 @@ namespace Items
                 if (inventory[value.Item1] == null)
                 {
                     /* Initialize the Inventory slot. */
-                    inventory[value.Item1] = item;
+                    inventory[value.Item1] = new Item(itemName, 0);
                 }
 
                 /* Increase the stack amount by the quantity assigned to the slot when checking for available space. */
@@ -142,6 +142,13 @@ namespace Items
                 }
             }
             return null;
+        }
+
+        public bool IsInventoryResourcesAvailable(Item item, out List<(int, int)> availableInventorySlots, int quantity = 1)
+        {
+            //TODO: the removal equivelant of IsInventorySpaceAvailable
+            availableInventorySlots = null;
+            return true;
         }
 
         /* Check if Inventory Limit is Met. Return available/not-available and out's a list of slots with stack room and the amount of stack room + empty slots. */
