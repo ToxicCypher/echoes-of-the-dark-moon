@@ -110,9 +110,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cfa16dc696300740b9d69c5cf7f8d9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: Iron Bar
-  quantity: 1
   speed: 7.5
+  quantity: 1
 --- !u!65 &854753119605976824
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -133,4 +132,4 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 5, y: 5, z: 5}
-  m_Center: {x: 0, y: 2.5, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}

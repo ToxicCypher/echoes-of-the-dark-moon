@@ -66,7 +66,7 @@ public class InventoryMenuController : MonoBehaviour
 
         AnimateCursor();
         int currentInventoryIndex = GetInventoryIndexAtCursor();
-        Item item = PlayerPackage.InventoryManager.GetInventory().GetInventoryItemByInventoryIndex(currentInventoryIndex);
+        Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(currentInventoryIndex);
         inventoryItemTitle.text = item != null ? item.name : "";
     }
 
@@ -95,7 +95,7 @@ public class InventoryMenuController : MonoBehaviour
 
     private void PopulateInventory()
     {
-        List<Item> inventoryItems = PlayerPackage.InventoryManager.GetInventory().GetAllInventoryItems();
+        List<Item> inventoryItems = PlayerPackage.InventoryManager.GetAllInventoryItems();
         for (int i = 0; i < inventoryItems.Count; i++)
         {
             if (inventoryItems[i] != null)

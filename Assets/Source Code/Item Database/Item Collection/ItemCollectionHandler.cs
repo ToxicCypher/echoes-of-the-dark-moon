@@ -10,7 +10,7 @@ namespace Items
         [SerializeField] private float speed = 7.5f;
 
         /* Assigned Quantity */
-        private int quantity = 1;
+        [SerializeField] private int quantity = 1;
 
         /* Internal */
         private BoxCollider col;
@@ -39,7 +39,7 @@ namespace Items
         {
             if (other.CompareTag(TagMap.player))
             {
-                if (PlayerPackage.InventoryManager.GetInventory().AddInventoryItem(gameObject.name, quantity: 5000).Item1 == true)
+                if (PlayerPackage.InventoryManager.AddInventoryItem(gameObject.name, quantity: quantity).Item1 == true)
                 {
                     col.enabled = false;
                     triggered = true;

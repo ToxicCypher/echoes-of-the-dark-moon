@@ -1,5 +1,6 @@
 using Cinemachine;
 using UnityEngine;
+using Items;
 using VDM;
 
 public class PlayerPackage : MonoBehaviour
