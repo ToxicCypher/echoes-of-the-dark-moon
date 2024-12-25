@@ -1,15 +1,21 @@
 namespace Items
 {
-
+    using System;
     using System.Collections.Generic;
     using System.Text.RegularExpressions;
     using UnityEngine;
-    using static UnityEditor.Progress;
 
     public class InventoryManager : MonoBehaviour
     {
+        /* Actual Inventory. */
         private List<Item> inventory;
+
+        /* Inventory size related inventory constants. */
         private const int INVENTORY_SIZE = 25;
+        private const int INVENTORY_MAX_INDEX = INVENTORY_SIZE - 1;
+
+        /* Inventory Manager delegates. */
+        public Action onInventoryUpdate;
 
         /* Initialize Inventory. */
         private void Awake()
@@ -22,6 +28,52 @@ namespace Items
         public List<Item> GetAllInventoryItems()
         {
             return inventory;
+        }
+
+        /* Switch inventory slots from one index to another. Respond with success/failure. */
+        public bool SwapInventoryItems(int toIndex, int fromIndex)
+        {
+            /* If either index is out of lower bounds, return swap failure. */
+            if (toIndex < 0 || fromIndex < 0)
+            {
+                return false;
+            }
+
+            /* If either index is out of upper bounds, return swap failure. */
+            if (toIndex > INVENTORY_MAX_INDEX  || fromIndex > INVENTORY_MAX_INDEX)
+            {
+                return false;
+            }
+            
+            /* Initialize response boolean. Assume failure. */
+            bool response = false;
+
+            /* If To and From indices are the same, just return success because there is nothing to do. */
+            if (toIndex == fromIndex)
+            {
+                response = true;
+            }
+
+            /* Pull items from inventory at each indice. */
+            Item toItem = GetInventoryItemByInventoryIndex(toIndex);
+            Item fromItem = GetInventoryItemByInventoryIndex(fromIndex);
+
+            /* If To and From items are null, just return success because there is nothing to do. */
+            if (toItem == null || fromItem == null)
+            {
+                response = true;
+            }
+
+            /* Insert each item in eachothers place. */
+            inventory[toIndex] = fromItem;
+            inventory[fromIndex] = toItem;
+
+            /* Invoke inventory change delegate. */
+            onInventoryUpdate?.Invoke();
+
+            /* Commit change to save data. */
+            InventoryVault.PersistInventory(inventory, INVENTORY_SIZE);
+            return response;        
         }
 
         /* Add an Item to Inventory. Respond with success/failure. */
@@ -46,6 +98,9 @@ namespace Items
             /* Increase quantity of slot(s) where defined by IsInventorySpaceAvailable function. */
             IncreaseItemQuantity(availableInventorySlots, item.name);
             response = (true, item);
+
+            /* Invoke inventory change delegate. */
+            onInventoryUpdate?.Invoke();
 
             /* Commit change to save data. */
             InventoryVault.PersistInventory(inventory, INVENTORY_SIZE);
@@ -93,6 +148,9 @@ namespace Items
             DecreaseItemQuantity(populatedInventorySlots);
             response = (true, item);
 
+            /* Invoke inventory change delegate. */
+            onInventoryUpdate?.Invoke();
+
             /* Commit change to save data. */
             InventoryVault.PersistInventory(inventory, INVENTORY_SIZE);
             return response;
@@ -113,21 +171,6 @@ namespace Items
                     inventory[value.Item1] = null;
                 }
             }
-        }
-
-        /* Get Inventory Item by the Index at which it is in the Inventory. */
-        public Item GetInventoryItemByInventoryIndex(int index)
-        {
-            if (inventory[index] == null) { return null; }
-            string title = inventory[index].name;
-            if (title != null)
-            {
-                if (ItemDatabase.VerifyDatabaseItemExists(title))
-                {
-                    return inventory[index];
-                }
-            }
-            return null;
         }
 
         public bool IsInventoryPopulationAvailable(Item item, out List<(int, int)> populatedInventorySlots, int quantity = 1)
@@ -298,6 +341,21 @@ namespace Items
                 }
             }
             return related;
+        }
+
+        /* Get Inventory Item by the Index at which it is in the Inventory. */
+        public Item GetInventoryItemByInventoryIndex(int index)
+        {
+            if (inventory[index] == null) { return null; }
+            string title = inventory[index].name;
+            if (title != null)
+            {
+                if (ItemDatabase.VerifyDatabaseItemExists(title))
+                {
+                    return inventory[index];
+                }
+            }
+            return null;
         }
     }
 }

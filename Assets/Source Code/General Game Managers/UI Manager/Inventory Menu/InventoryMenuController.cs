@@ -1,6 +1,5 @@
 using Amplifi;
 using Items;
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -39,6 +38,13 @@ public class InventoryMenuController : MonoBehaviour
 
         cursor.position = EventSystemUtils.GetFocusPosition();
         pointerInitialPosition = pointer.anchoredPosition;
+    }
+
+    private void Start()
+    {
+        /* (Re)Subscribe to delegates. */
+        PlayerPackage.InventoryManager.onInventoryUpdate -= PopulateInventory;
+        PlayerPackage.InventoryManager.onInventoryUpdate += PopulateInventory;
     }
 
     private void Update()
