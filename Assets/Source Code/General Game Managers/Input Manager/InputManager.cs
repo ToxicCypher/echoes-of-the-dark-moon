@@ -6,7 +6,7 @@ public class InputManager : MonoBehaviour
 {
     private PlayerInputSystem input;
 
-    /* Input Action Containers */
+    /* Player Control */
     private InputAction move;
     private InputAction look;
     private InputAction slot1;
@@ -21,11 +21,18 @@ public class InputManager : MonoBehaviour
     private InputAction slot5;
     private InputAction slot6;
 
+    /* UI Control */
+    private InputAction point;
+
+    /* Developer Panel */
+    private InputAction Debug;
+
     private void Awake()
     {
         input = new PlayerInputSystem();
         Enable();
 
+        /* Player Control */
         move = input.Player.Move;
         look = input.Player.Look;
         slot1 = input.Player.Slot1;
@@ -39,12 +46,19 @@ public class InputManager : MonoBehaviour
         slot4 = input.Player.Slot4;
         slot5 = input.Player.Slot5;
         slot6 = input.Player.Slot6;
+
+        /*UI Control*/
+        point = input.UI.Point;
+
+        /* Developer Panel */
+        Debug = input.Player.Debug;
     }
 
     public bool GetButtonPress(InputType input)
     {
         switch (input)
         {
+            /* Player Control */
             case InputType.Slot1:
                 return slot1.triggered;
             case InputType.Slot2:
@@ -65,6 +79,11 @@ public class InputManager : MonoBehaviour
                 return slot4.triggered;
             case InputType.Slot5:
                 return slot5.triggered;
+
+            /* Developer Panel */
+            case InputType.Debug:
+                return Debug.triggered;
+
             default:
                 throw new System.Exception($"InputType {input.ToString()} is not currently supported.");
         }
@@ -74,6 +93,7 @@ public class InputManager : MonoBehaviour
     {
         switch (input)
         {
+            /* Player Control */
             case InputType.Move:
                 return move;
             case InputType.Look:
@@ -100,6 +120,11 @@ public class InputManager : MonoBehaviour
                 return slot5;
             case InputType.Slot6:
                 return slot6;
+
+            /*UI Control*/
+            case InputType.Point:
+                return point;
+
             default:
                 throw new System.Exception($"InputType {input.ToString()} is not currently supported.");
         }

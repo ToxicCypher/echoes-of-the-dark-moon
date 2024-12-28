@@ -1,13 +1,11 @@
-using Amplifi;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
 
 [RequireComponent(typeof(Camera))]
 public class SceneDebugger: MonoBehaviour
 {
 
     [Header("Debug Components")]
-    [SerializeField] private GameObject globalObjectController;
+    [SerializeField] private GameObject playerPackage;
     private CharacterController controller;
 
     [Header("Gizmo Settings")]
@@ -15,19 +13,19 @@ public class SceneDebugger: MonoBehaviour
 
     private void Awake()
     {
-        string name = globalObjectController.name + "(Clone)";
+        string name = playerPackage.name + "(Clone)";
 
         /* If the GOC can't be found. */
         if (GameObject.Find(name) == false) 
         {
             /* Load the player and all GOC singeltons. */
-            GameObject reference = Instantiate(globalObjectController, gameObject.transform.position, gameObject.transform.rotation);
+            GameObject reference = Instantiate(playerPackage, gameObject.transform.position, gameObject.transform.rotation);
         }
         /* If the GOC is found. */
         else
         {
             /* Being lazy and re-initializing UIManager. */
-            //GlobalObjectController.UIManager.Restart();
+            //PlayerPackage.UIManager.Restart();
         }
         controller = PlayerPackage.Player.gameObject.GetComponent<CharacterController>();
         controller.enabled = false;

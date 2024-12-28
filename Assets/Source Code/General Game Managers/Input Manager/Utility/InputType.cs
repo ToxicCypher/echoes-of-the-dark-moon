@@ -1,5 +1,7 @@
 public enum InputType
 {
+
+    /* Player Control */
     Move,
     Look,
     Slot1,
@@ -12,5 +14,11 @@ public enum InputType
     Select,
     Slot4,
     Slot5,
-    Slot6
+    Slot6,
+    
+    /* UI Control */
+    Point,
+
+    /* Developer Panel */
+    Debug
 }

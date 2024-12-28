@@ -5,9 +5,6 @@ using UnityEngine.EventSystems;
 
 public class PauseMenuController : MonoBehaviour
 {
-    [Header("Pause Menu Configuration")]
-    [SerializeField] private GameObject debugMenuElement;
-
     /* UI Focus Tracking */
     private GameObject current;
 
@@ -21,9 +18,6 @@ public class PauseMenuController : MonoBehaviour
 
         /* Initial tracking of current EventSystem focus. */
         current = EventSystem.current.currentSelectedGameObject;
-
-        /* Toggle debug menu. */
-        debugMenuElement.SetActive(PlayerPackage.UIManager.debugMode);
     }
 
     private void Update()
@@ -113,12 +107,6 @@ public class PauseMenuController : MonoBehaviour
             }
         }
         ));
-    }
-
-    public void OnDebugMenu()
-    {
-        UIRegistry.Activate(PlayerPackage.UIManager.debugMenu);
-        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
     }
 
 }

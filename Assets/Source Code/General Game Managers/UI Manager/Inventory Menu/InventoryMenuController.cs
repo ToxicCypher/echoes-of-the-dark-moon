@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class InventoryMenuController : MonoBehaviour
@@ -71,6 +72,7 @@ public class InventoryMenuController : MonoBehaviour
         }
 
         AnimateCursor();
+        MoveCursor();
         int currentInventoryIndex = GetInventoryIndexAtCursor();
         Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(currentInventoryIndex);
         inventoryItemTitle.text = item != null ? item.name : "";
@@ -90,13 +92,17 @@ public class InventoryMenuController : MonoBehaviour
         int index = inventorySlots.IndexOf(current);
         return index;
     }
+    
+    private void MoveCursor()
+    {
+        cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
+    }
 
     private void AnimateCursor()
     {
         /* Cursor Animation. */
         float offset = Mathf.PingPong(Time.unscaledTime * pointerOscillationSpeed, 1f) * 2f - 1f;
         pointer.anchoredPosition = pointerInitialPosition + Vector3.up * (offset * 2);
-        cursor.transform.position = Vector3.Lerp(cursor.transform.position, EventSystemUtils.GetFocusPosition(), cursorMoveSpeed * Time.unscaledDeltaTime);
     }
 
     private void PopulateInventory()

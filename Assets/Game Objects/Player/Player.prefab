@@ -1240,7 +1240,7 @@ MonoBehaviour:
   animator: {fileID: 4086750322934084995}
   controller: {fileID: 2079949888697196087}
   config: {fileID: 7743359763783126701}
-  startingState: 0
+  startingState: 4
   Idle:
     speed: 0.01
   Walking:
