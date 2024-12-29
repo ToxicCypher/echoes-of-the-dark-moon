@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Amplifi;
 using System;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
@@ -80,7 +81,7 @@ public class UIManager : MonoBehaviour
             /* So create it if it does not already exist. */
             if (cursorInstance == null)
             {
-                cursorInstance = Instantiate(cursor);
+                cursorInstance = Instantiate(cursor, Mouse.current.position.ReadValue(), Quaternion.identity);
             }
         }
     }

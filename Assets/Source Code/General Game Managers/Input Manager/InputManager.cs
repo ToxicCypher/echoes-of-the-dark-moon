@@ -4,6 +4,11 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+
+    [Header("General Configuration")]
+    [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
+    [SerializeField] private bool lockCursor;
+
     private PlayerInputSystem input;
 
     /* Player Control */
@@ -29,6 +34,13 @@ public class InputManager : MonoBehaviour
 
     private void Awake()
     {
+
+        if (lockCursor)
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = false;
+        }
+
         input = new PlayerInputSystem();
         Enable();
 
