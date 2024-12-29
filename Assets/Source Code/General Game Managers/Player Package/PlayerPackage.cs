@@ -19,7 +19,7 @@ public class PlayerPackage : MonoBehaviour
     [SerializeField] private AudioManager AudioManagerRef;
     [SerializeField] private InputManager InputManagerRef;
     [SerializeField] private TemporalManager TemporalManagerRef;
-    [SerializeField] private Camera CameraRef;
+    [SerializeField] private CameraManager CameraManagerRef;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject PlayerRef;
@@ -36,7 +36,7 @@ public class PlayerPackage : MonoBehaviour
     public static StateManagerCore Player;
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
-    public static Camera Camera;
+    public static CameraManager CameraManager;
 
     void Awake()
     {
@@ -64,12 +64,12 @@ public class PlayerPackage : MonoBehaviour
         #endregion
 
         /* Prepare Camera */
-        Camera = CameraRef;
+        CameraManager = CameraManagerRef;
 
         /* Prepare & Setup Player */
         PlayerRef = Instantiate(PlayerRef, gameObject.transform.position, Quaternion.identity, gameObject.transform);
-        PlayerRef.GetComponent<StateManagerCore>().mainCamera = Camera.GetComponent<Camera>();
-        PlayerRef.GetComponent<StateManagerCore>().thirdPersonCamera = Camera.GetComponent<CinemachineFreeLook>();
+        PlayerRef.GetComponent<StateManagerCore>().mainCamera = CameraManager.Camera;
+        PlayerRef.GetComponent<StateManagerCore>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
         Player = PlayerRef.GetComponent<StateManagerCore>();
 
         /* Setup Free-Look Camera */

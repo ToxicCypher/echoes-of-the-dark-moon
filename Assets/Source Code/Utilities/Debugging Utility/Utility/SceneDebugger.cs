@@ -30,7 +30,7 @@ public class SceneDebugger: MonoBehaviour
         controller = PlayerPackage.Player.gameObject.GetComponent<CharacterController>();
         controller.enabled = false;
         PlayerPackage.Player.gameObject.transform.position = transform.position;
-        PlayerPackage.Camera.gameObject.transform.position = transform.position;
+        PlayerPackage.CameraManager.Camera.gameObject.transform.position = transform.position;
         controller.enabled = true;
         DestroyImmediate(gameObject);
     }

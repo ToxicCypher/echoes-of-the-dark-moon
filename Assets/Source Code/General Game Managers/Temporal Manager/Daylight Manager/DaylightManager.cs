@@ -114,16 +114,16 @@ public class DaylightManager : MonoBehaviour
     {
         if (duration == 0.0f)
         {
-            PlayerPackage.Camera.backgroundColor = target;
+            PlayerPackage.CameraManager.Camera.backgroundColor = target;
             yield break;
         }
 
-        PlayerPackage.Camera.clearFlags = CameraClearFlags.Color;
-        Color current = PlayerPackage.Camera.backgroundColor;
+        PlayerPackage.CameraManager.Camera.clearFlags = CameraClearFlags.Color;
+        Color current = PlayerPackage.CameraManager.Camera.backgroundColor;
         float elapsed = 0;
         while (elapsed < duration)
         {
-            PlayerPackage.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
+            PlayerPackage.CameraManager.Camera.backgroundColor = Color.Lerp(current, target, TimeUtils.GetDeltaTime(duration, ref elapsed));
             yield return null;
         }
     }
