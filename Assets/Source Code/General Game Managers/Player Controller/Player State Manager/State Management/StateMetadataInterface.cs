@@ -10,6 +10,8 @@ using UnityEngine;
 public static class StateMetadataInterface
 {
 
+    private static bool initial = true;
+
     /* State Grounded Check */
     public static bool StateIsGrounded(bool previous = false)
     {
@@ -25,7 +27,14 @@ public static class StateMetadataInterface
         }
         else
         {
-            Debug.LogWarning($"State at index {index} not available. Returning a default value of false.");
+            if (initial) 
+            {
+                initial = false;
+            }
+            else
+            {
+                Debug.LogWarning($"State at index {index} not available. Returning a default value of false.");
+            }
             return false;
         }
     }

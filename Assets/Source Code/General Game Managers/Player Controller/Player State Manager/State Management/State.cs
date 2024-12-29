@@ -5,6 +5,5 @@ public enum State
     Walking,
     Running,
     Jumping,
-    Falling,
-    Transient
+    Falling
 }

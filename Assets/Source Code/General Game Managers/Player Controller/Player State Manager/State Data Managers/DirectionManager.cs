@@ -5,7 +5,7 @@ public class DirectionManager : MonoBehaviour
     public static Vector3 direction;
 
     public static void SetDirection(Vector2 moveInput)
-    {
+    {       
         float directionModifier = StateStyleTranslator.DetermineStyleModifier();
 
         if (moveInput != Vector2.zero)

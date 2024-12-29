@@ -4,21 +4,14 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class InventoryMenuController : MonoBehaviour
 {
-
-    [Header("Cursor Configuration")]
-    [Tooltip("RectTransform that follows the cursor.")]
-    [SerializeField] private RectTransform cursor;
-    [Tooltip("The pointer within the cursos.")]
-    [SerializeField] private RectTransform pointer;
-    [Tooltip("The speed at which the cursor will move to the current selection.")]
-    [SerializeField] private float cursorMoveSpeed;
-    [Tooltip("The speed at which the pointer will oscillate.")]
-    [SerializeField] private float pointerOscillationSpeed;
+    [Header("General Configuration")]
+    [Tooltip("A reference to the cursor controller.")]
+    [SerializeField] private GameObject cursor;
+    private GameObject cursorInstance;
 
     [Header("Inventory Display Configuration")]
     [Tooltip("The name of the actively hovered inventory item.")]
@@ -26,19 +19,10 @@ public class InventoryMenuController : MonoBehaviour
     [Tooltip("A list of all inventory slots.")]
     [SerializeField] private List<RectTransform> inventorySlots;
 
-    /* UI Focus Tracking */
-    private GameObject current;
-    Vector3 pointerInitialPosition;
-
     private void OnEnable()
     {
+        cursorInstance = Instantiate(cursor);
         PopulateInventory();
-
-        /* Comission UI Steps Here. */
-        EventSystemUtils.SetFirstFocus(gameObject);
-
-        cursor.position = EventSystemUtils.GetFocusPosition();
-        pointerInitialPosition = pointer.anchoredPosition;
     }
 
     private void Start()
@@ -64,18 +48,10 @@ public class InventoryMenuController : MonoBehaviour
             return;
         }
 
-        /* Frame over frame tracking of current EventSystem focus. */
-        if (current != EventSystem.current.currentSelectedGameObject)
-        {
-            current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-        }
 
-        AnimateCursor();
-        MoveCursor();
-        int currentInventoryIndex = GetInventoryIndexAtCursor();
-        Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(currentInventoryIndex);
-        inventoryItemTitle.text = item != null ? item.name : "";
+        //int currentInventoryIndex = GetInventoryIndexAtCursor();
+        //Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(currentInventoryIndex);
+        //inventoryItemTitle.text = item != null ? item.name : "";
     }
 
     private void OnDisable()
@@ -84,6 +60,7 @@ public class InventoryMenuController : MonoBehaviour
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
         PlayerPackage.GameManager.SetGameState(GameState.Default);
+        Destroy(cursorInstance);
     }
 
     private int GetInventoryIndexAtCursor()
@@ -93,18 +70,6 @@ public class InventoryMenuController : MonoBehaviour
         return index;
     }
     
-    private void MoveCursor()
-    {
-        cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
-    }
-
-    private void AnimateCursor()
-    {
-        /* Cursor Animation. */
-        float offset = Mathf.PingPong(Time.unscaledTime * pointerOscillationSpeed, 1f) * 2f - 1f;
-        pointer.anchoredPosition = pointerInitialPosition + Vector3.up * (offset * 2);
-    }
-
     private void PopulateInventory()
     {
         List<Item> inventoryItems = PlayerPackage.InventoryManager.GetAllInventoryItems();

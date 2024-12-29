@@ -13,16 +13,6 @@ public static class AnimationManager
         PlayerPackage.Player.animator.CrossFadeInFixedTime(StateMetadataInterface.GetStateAnimation(), StateMetadataInterface.GetStateTransitionDuration(), 0);
     }
 
-    public static void EnableAnimation() /*Deprecated*/
-    {
-        PlayerPackage.Player.animator.SetBool(StateMetadataInterface.GetStateAnimation(), true);
-    }
-
-    public static void DisableAnimation() /*Deprecated*/
-    {
-        PlayerPackage.Player.animator.SetBool(StateMetadataInterface.GetStateAnimation(), false);
-    }
-
     public static IEnumerator AnimationClipTimer(AnimationClip clip, bool delay, System.Action<bool> callback)
     {
         if (delay == true)

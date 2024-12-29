@@ -47,19 +47,16 @@ public class StateManagerCore : MonoBehaviour
 
     void Update()
     {
-        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.UpdateState(this);
     }
 
     void LateUpdate()
     {
-        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.LateUpdateState(this);
     }
 
     void FixedUpdate()
     {
-        if (StateManagerFlags.PLAYER_DISABLED) { return; }
         StateHistory.currentState.FixedUpdateState(this);
     }
 

@@ -150,7 +150,7 @@ public class InputManager : MonoBehaviour
 
     public void Unsubscribe(Action<InputAction.CallbackContext> function, InputType input, InputAction action = null)
     {
-        if (action != null)
+        if (action == null)
         {
             action = GetAction(input);
         }

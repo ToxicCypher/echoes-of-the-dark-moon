@@ -32,6 +32,6 @@ public class MovementManager : MonoBehaviour
     /* General Movement */
     public static void ApplyMovement()
     {
-        PlayerPackage.Player.controller.Move(movement * Time.deltaTime);
+        PlayerPackage.Player.controller.Move((StateManagerFlags.PLAYER_DISABLED == false ? movement : Vector3.Scale(movement, Vector3.up)) * Time.deltaTime);
     }
 }

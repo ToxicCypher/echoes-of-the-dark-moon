@@ -72,3 +72,9 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/State Modules/Falling/FallingState.cs
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/State Modules/Idle/IdleState.cs
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/State Modules/Jumping/JumpingState.cs
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/State Modules/Running/RunningState.cs
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/State Modules/Walking/WalkingState.cs
+Assets/Source Code/General Game Managers/Player Controller/Player State Manager/StateManagerCore.cs

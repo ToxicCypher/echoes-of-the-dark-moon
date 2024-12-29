@@ -113,12 +113,24 @@ public class RunningState : BaseState
 
     private void OnJump(InputAction.CallbackContext context)
     {
-        jumpInput = context.ReadValueAsButton();
+        if (StateManagerFlags.PLAYER_DISABLED == true)
+        {
+            jumpInput = false;
+            return;
+        }
+        else
+        {
+            jumpInput = context.ReadValueAsButton();
+        }
     }
 
     private void OnMove(InputAction.CallbackContext context)
     {
-        if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
+        if (StateManagerFlags.PLAYER_DISABLED == true)
+        {
+            moveInput = Vector2.zero;
+        }
+        else if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
         {
             moveInput = context.ReadValue<Vector2>();
         }
