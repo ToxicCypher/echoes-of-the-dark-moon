@@ -41,7 +41,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] public float exitGameTransitionDuration;
 
     [Header("Cursor Configuration")]
-    [Tooltip("A reference to the fame object containing the Cursor Controller script.")]
+    [Tooltip("A reference to the game object containing the Cursor Controller script.")]
     [SerializeField] private GameObject cursor;
     private GameObject cursorInstance;
 
