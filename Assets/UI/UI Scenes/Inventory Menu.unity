@@ -217,8 +217,39 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1093743096391615261, guid: 87509cb0e59c35e479bbb2775ae5f0a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 421835593134499654}
   m_SourcePrefab: {fileID: 100100000, guid: 87509cb0e59c35e479bbb2775ae5f0a9, type: 3}
+--- !u!1 &421835593134499652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1093743096391615261, guid: 87509cb0e59c35e479bbb2775ae5f0a9, type: 3}
+  m_PrefabInstance: {fileID: 421835593134499651}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &421835593134499654
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421835593134499652}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

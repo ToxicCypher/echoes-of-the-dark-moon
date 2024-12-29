@@ -4621,14 +4621,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 5653104238625126283, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: lockCursor
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7521671311056486245, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: cursor
-      value: 
-      objectReference: {fileID: 5350859405878715815, guid: fc56dd448b83f2446995e93dec8fc7a4, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

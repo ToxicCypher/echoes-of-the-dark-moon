@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventoryMenuController : MonoBehaviour
+public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Inventory Display Configuration")]
     [Tooltip("The name of the actively hovered inventory item.")]
@@ -41,11 +41,6 @@ public class InventoryMenuController : MonoBehaviour
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             return;
         }
-
-
-        //int currentInventoryIndex = GetInventoryIndexAtCursor();
-        //Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(currentInventoryIndex);
-        //inventoryItemTitle.text = item != null ? item.name : "";
     }
 
     private void OnDisable()
@@ -56,9 +51,9 @@ public class InventoryMenuController : MonoBehaviour
         PlayerPackage.GameManager.SetGameState(GameState.Default);
     }
 
-    private int GetInventoryIndexAtCursor()
+    private int GetInventoryIndexAtCursor(PointerEventData eventData)
     {
-        RectTransform current = EventSystem.current.currentSelectedGameObject.GetComponent<RectTransform>();
+        RectTransform current = eventData.pointerEnter.gameObject.GetComponent<RectTransform>();
         int index = inventorySlots.IndexOf(current);
         return index;
     }
@@ -78,5 +73,21 @@ public class InventoryMenuController : MonoBehaviour
                 }
             }
         }
+    }
+
+    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
+    {
+        int index = GetInventoryIndexAtCursor(eventData);
+
+        /* Don't attempt to retrieve item information if the pointer event rect was not in the inventory list. */
+        if (index == -1) { return; }
+
+        Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(index);
+        inventoryItemTitle.text = item != null ? item.name : "";
+    }
+
+    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
+    {
+        inventoryItemTitle.text = "";
     }
 }

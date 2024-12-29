@@ -200,7 +200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Placeholder
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 82912bd4e36d23140af21eba000b0717, type: 2}
   m_sharedMaterial: {fileID: -1866283246285632971, guid: 82912bd4e36d23140af21eba000b0717, type: 2}
@@ -439,6 +439,7 @@ GameObject:
   - component: {fileID: 8066597458630105682}
   - component: {fileID: 410766946333175884}
   - component: {fileID: 8960985269832999091}
+  - component: {fileID: 1911375226675094221}
   m_Layer: 5
   m_Name: Slot 18
   m_TagString: Untagged
@@ -571,6 +572,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1911375226675094221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598410827217773991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &694786083262053055
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,6 +736,7 @@ GameObject:
   - component: {fileID: 997925279923829254}
   - component: {fileID: 1303336438129769329}
   - component: {fileID: 1057249554913569991}
+  - component: {fileID: 6693792796770052625}
   m_Layer: 5
   m_Name: Slot 4
   m_TagString: Untagged
@@ -850,6 +869,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6693792796770052625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896450607964630023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &926249127078021636
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,6 +899,7 @@ GameObject:
   - component: {fileID: 2684158039502357703}
   - component: {fileID: 5256082108500058287}
   - component: {fileID: 5645150451673072988}
+  - component: {fileID: 4444319491227385061}
   m_Layer: 5
   m_Name: Slot 10
   m_TagString: Untagged
@@ -995,6 +1032,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4444319491227385061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926249127078021636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &958398394286376960
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,7 +1094,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 8185293211861020708}
+  m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &3005753121525015315
@@ -1087,6 +1141,7 @@ GameObject:
   - component: {fileID: 445778898086521721}
   - component: {fileID: 1110449475245446408}
   - component: {fileID: 7682601391070752587}
+  - component: {fileID: 5406401030983237274}
   m_Layer: 5
   m_Name: Slot 1
   m_TagString: Untagged
@@ -1219,6 +1274,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5406401030983237274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982110778819675635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1093743096391615261
 GameObject:
   m_ObjectHideFlags: 0
@@ -1230,6 +1302,7 @@ GameObject:
   - component: {fileID: 2714617954333697001}
   - component: {fileID: 8445860445565088067}
   - component: {fileID: 509815509534161889}
+  - component: {fileID: 2933831041734940661}
   m_Layer: 5
   m_Name: Quantity
   m_TagString: Untagged
@@ -1353,6 +1426,29 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!223 &2933831041734940661
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1093743096391615261}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1180943892480772611
 GameObject:
   m_ObjectHideFlags: 0
@@ -1366,6 +1462,7 @@ GameObject:
   - component: {fileID: 8823067878387050698}
   - component: {fileID: 517237427306655217}
   - component: {fileID: 7712565362459312582}
+  - component: {fileID: 6772907210426180349}
   m_Layer: 5
   m_Name: Slot 21
   m_TagString: Untagged
@@ -1498,6 +1595,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6772907210426180349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1180943892480772611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1258236176222648828
 GameObject:
   m_ObjectHideFlags: 0
@@ -1511,6 +1625,7 @@ GameObject:
   - component: {fileID: 7229953288358522697}
   - component: {fileID: 4592606256693564027}
   - component: {fileID: 21220009644128411}
+  - component: {fileID: 7873008673263602070}
   m_Layer: 5
   m_Name: Slot 9
   m_TagString: Untagged
@@ -1643,6 +1758,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7873008673263602070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1258236176222648828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1422072371991845551
 GameObject:
   m_ObjectHideFlags: 0
@@ -1656,6 +1788,7 @@ GameObject:
   - component: {fileID: 1779403482204881304}
   - component: {fileID: 5306714705806830845}
   - component: {fileID: 3918658820515151546}
+  - component: {fileID: 2269516967420005760}
   m_Layer: 5
   m_Name: Slot 20
   m_TagString: Untagged
@@ -1788,6 +1921,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2269516967420005760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422072371991845551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1621605155709729497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1935,6 +2085,7 @@ GameObject:
   - component: {fileID: 2533499944662117294}
   - component: {fileID: 6439003567058636996}
   - component: {fileID: 7434144181357766190}
+  - component: {fileID: 3045972475681901615}
   m_Layer: 5
   m_Name: Slot 6
   m_TagString: Untagged
@@ -2067,6 +2218,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3045972475681901615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770016663615567569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1828883501459987436
 GameObject:
   m_ObjectHideFlags: 0
@@ -2581,6 +2749,7 @@ GameObject:
   - component: {fileID: 7646381331942984799}
   - component: {fileID: 5355667488289132487}
   - component: {fileID: 9165731538901390024}
+  - component: {fileID: 2598367865933783828}
   m_Layer: 5
   m_Name: Slot 8
   m_TagString: Untagged
@@ -2713,6 +2882,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2598367865933783828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2334394452967735671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &2345214865573477448
 GameObject:
   m_ObjectHideFlags: 0
@@ -2726,6 +2912,7 @@ GameObject:
   - component: {fileID: 8681598613341912844}
   - component: {fileID: 4278993031925959958}
   - component: {fileID: 8202321965832961463}
+  - component: {fileID: 7552134947572429014}
   m_Layer: 5
   m_Name: Slot 23
   m_TagString: Untagged
@@ -2858,6 +3045,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7552134947572429014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2345214865573477448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &2648274512848789179
 GameObject:
   m_ObjectHideFlags: 0
@@ -3005,6 +3209,7 @@ GameObject:
   - component: {fileID: 9110159605318585994}
   - component: {fileID: 6677960161014966492}
   - component: {fileID: 374697489700338579}
+  - component: {fileID: 7964300943471228420}
   m_Layer: 5
   m_Name: Slot 17
   m_TagString: Untagged
@@ -3137,6 +3342,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7964300943471228420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2765684556593317017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &2813339833137982810
 GameObject:
   m_ObjectHideFlags: 0
@@ -3686,6 +3908,7 @@ GameObject:
   - component: {fileID: 65708882820702839}
   - component: {fileID: 552889275652039553}
   - component: {fileID: 2337897562245816593}
+  - component: {fileID: 7373155877657499260}
   m_Layer: 5
   m_Name: Slot 14
   m_TagString: Untagged
@@ -3818,6 +4041,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7373155877657499260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3587639617458169824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &3900045299083369747
 GameObject:
   m_ObjectHideFlags: 0
@@ -3965,6 +4205,7 @@ GameObject:
   - component: {fileID: 8662614839858339367}
   - component: {fileID: 1793296329944044949}
   - component: {fileID: 391885843308924214}
+  - component: {fileID: 1414148908948086166}
   m_Layer: 5
   m_Name: Slot 19
   m_TagString: Untagged
@@ -4097,6 +4338,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1414148908948086166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249660707963580326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &4509232640085071332
 GameObject:
   m_ObjectHideFlags: 0
@@ -4110,6 +4368,7 @@ GameObject:
   - component: {fileID: 8001536786762358654}
   - component: {fileID: 7566417052606487399}
   - component: {fileID: 3888491036987839249}
+  - component: {fileID: 6037680267561076899}
   m_Layer: 5
   m_Name: Slot 5
   m_TagString: Untagged
@@ -4242,6 +4501,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6037680267561076899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4509232640085071332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &4630967772921107298
 GameObject:
   m_ObjectHideFlags: 0
@@ -4523,6 +4799,7 @@ GameObject:
   - component: {fileID: 1988144473926812408}
   - component: {fileID: 8911150128600302766}
   - component: {fileID: 154678993179284103}
+  - component: {fileID: 1820071758399649603}
   m_Layer: 5
   m_Name: Slot 3
   m_TagString: Untagged
@@ -4655,6 +4932,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1820071758399649603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4778000476367297476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &4971199055192347032
 GameObject:
   m_ObjectHideFlags: 0
@@ -4668,6 +4962,7 @@ GameObject:
   - component: {fileID: 6133676166786216758}
   - component: {fileID: 3862806769999215017}
   - component: {fileID: 4429996746210434507}
+  - component: {fileID: 1358507757761034611}
   m_Layer: 5
   m_Name: Slot 7
   m_TagString: Untagged
@@ -4800,6 +5095,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1358507757761034611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4971199055192347032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &6431496090164496248
 GameObject:
   m_ObjectHideFlags: 0
@@ -5141,6 +5453,7 @@ GameObject:
   - component: {fileID: 8868243460099333202}
   - component: {fileID: 7457316149422502096}
   - component: {fileID: 7585422380476039233}
+  - component: {fileID: 3368089938678533002}
   m_Layer: 5
   m_Name: Slot 13
   m_TagString: Untagged
@@ -5273,6 +5586,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3368089938678533002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7102178437466978879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &7186058968040454737
 GameObject:
   m_ObjectHideFlags: 0
@@ -5554,6 +5884,7 @@ GameObject:
   - component: {fileID: 1569819050387426213}
   - component: {fileID: 417986881995311767}
   - component: {fileID: 2017170119065414576}
+  - component: {fileID: 6539657028466337823}
   m_Layer: 5
   m_Name: Slot 24
   m_TagString: Untagged
@@ -5686,6 +6017,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6539657028466337823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7627318143525631072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &7888579772514333529
 GameObject:
   m_ObjectHideFlags: 0
@@ -5699,6 +6047,7 @@ GameObject:
   - component: {fileID: 3226172464594894250}
   - component: {fileID: 4408517421681746369}
   - component: {fileID: 6369246141535208277}
+  - component: {fileID: 5122034769552134385}
   m_Layer: 5
   m_Name: Slot 11
   m_TagString: Untagged
@@ -5831,6 +6180,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5122034769552134385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7888579772514333529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &7897668895703577282
 GameObject:
   m_ObjectHideFlags: 0
@@ -5842,7 +6208,6 @@ GameObject:
   - component: {fileID: 744189005113414147}
   - component: {fileID: 3742352745046356835}
   - component: {fileID: 9073409419260683583}
-  - component: {fileID: 8617905781503225629}
   - component: {fileID: 3047154083876351125}
   m_Layer: 5
   m_Name: Inventory Menu
@@ -5920,23 +6285,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
---- !u!114 &8617905781503225629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7897668895703577282}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!114 &3047154083876351125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5949,7 +6297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41dc6fec3ea94c14d808204c0aae24c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cursor: {fileID: 859688727319136873, guid: 47eb545de186f4e468952ad8198ead2e, type: 3}
   inventoryItemTitle: {fileID: 5466620032346947235}
   inventorySlots:
   - {fileID: 1493180969630454141}
@@ -5990,6 +6337,7 @@ GameObject:
   - component: {fileID: 248787762245328780}
   - component: {fileID: 5613589312593088727}
   - component: {fileID: 4691957648683072911}
+  - component: {fileID: 6078715048534618327}
   m_Layer: 5
   m_Name: Slot 0
   m_TagString: Untagged
@@ -6122,6 +6470,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6078715048534618327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8185293211861020708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8234170992416132938
 GameObject:
   m_ObjectHideFlags: 0
@@ -6403,6 +6768,7 @@ GameObject:
   - component: {fileID: 602946476618881580}
   - component: {fileID: 6403761322437254424}
   - component: {fileID: 8800472277418531834}
+  - component: {fileID: 6956106906032980544}
   m_Layer: 5
   m_Name: Slot 12
   m_TagString: Untagged
@@ -6535,6 +6901,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6956106906032980544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8484975888970088397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8537532997859615657
 GameObject:
   m_ObjectHideFlags: 0
@@ -6682,6 +7065,7 @@ GameObject:
   - component: {fileID: 5520023075254694601}
   - component: {fileID: 8114603182557346506}
   - component: {fileID: 7595219764381030013}
+  - component: {fileID: 106353392387424358}
   m_Layer: 5
   m_Name: Slot 15
   m_TagString: Untagged
@@ -6814,6 +7198,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &106353392387424358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8634594456765421341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8654642151193886989
 GameObject:
   m_ObjectHideFlags: 0
@@ -6827,6 +7228,7 @@ GameObject:
   - component: {fileID: 6518626164868547568}
   - component: {fileID: 8379565728833975165}
   - component: {fileID: 4848925488478634640}
+  - component: {fileID: 4537918654298076524}
   m_Layer: 5
   m_Name: Slot 16
   m_TagString: Untagged
@@ -6959,6 +7361,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4537918654298076524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8654642151193886989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8757049087640004573
 GameObject:
   m_ObjectHideFlags: 0
@@ -6972,6 +7391,7 @@ GameObject:
   - component: {fileID: 2680459737634580331}
   - component: {fileID: 3243494138443460559}
   - component: {fileID: 4775059882063451637}
+  - component: {fileID: 7937145731383414374}
   m_Layer: 5
   m_Name: Slot 2
   m_TagString: Untagged
@@ -7104,6 +7524,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7937145731383414374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8757049087640004573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &8925425821233498129
 GameObject:
   m_ObjectHideFlags: 0
@@ -7117,6 +7554,7 @@ GameObject:
   - component: {fileID: 5229404062798721939}
   - component: {fileID: 7805779011679896388}
   - component: {fileID: 6788473415763015268}
+  - component: {fileID: 6825528630278686458}
   m_Layer: 5
   m_Name: Slot 22
   m_TagString: Untagged
@@ -7249,6 +7687,23 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6825528630278686458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8925425821233498129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &9057145379540968743
 GameObject:
   m_ObjectHideFlags: 0
