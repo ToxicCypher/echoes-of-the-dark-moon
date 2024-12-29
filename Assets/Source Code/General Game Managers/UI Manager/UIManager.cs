@@ -3,7 +3,6 @@ using UnityEngine;
 using Amplifi;
 using System;
 
-
 public class UIManager : MonoBehaviour
 {
     /* delegates */
@@ -41,10 +40,15 @@ public class UIManager : MonoBehaviour
     [SerializeField] public float menuTransitionDuration;
     [SerializeField] public float exitGameTransitionDuration;
 
+    [Header("Cursor Configuration")]
+    [Tooltip("A reference to the fame object containing the Cursor Controller script.")]
+    [SerializeField] private GameObject cursor;
+    private GameObject cursorInstance;
+
     private void Awake()
     {
         /* Build register when the game starts. Now does not throw exception for duplicate registers, just ignores. */
-        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false));
+        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false, useCursor: false));
         UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu }, parent: hud));
         UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false));
         UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu));
@@ -56,4 +60,29 @@ public class UIManager : MonoBehaviour
         /* Provision, initial UI. */
         UIRegistry.Activate(hud);
     }
+
+    public void ToggleCursor(bool useCursor)
+    {
+        /* Check if we don't want a cursor. */
+        if (useCursor == false) {
+
+            /* If we don't, destroy the cursor if it exists. */
+            if (cursorInstance != null)
+            {
+                Destroy(cursorInstance);
+                cursorInstance = null;
+            }
+        }
+
+        /* Otherwise we do want the cursor. */
+        else
+        {
+            /* So create it if it does not already exist. */
+            if (cursorInstance == null)
+            {
+                cursorInstance = Instantiate(cursor);
+            }
+        }
+    }
+
 }

@@ -62,8 +62,9 @@ GameObject:
   - component: {fileID: 1851577119683473911}
   - component: {fileID: 6601631929517476585}
   - component: {fileID: 6414236215564981700}
+  - component: {fileID: 1331368156195922263}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: Camera Manager
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77,8 +78,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.22198486, y: -0.48063892, z: 0.12720425, w: -0.8387658}
-  m_LocalPosition: {x: -6.0577817, y: 9.719447, z: -8.880021}
+  m_LocalRotation: {x: 0.25392133, y: -0.11841561, z: 0.031339455, w: 0.9594371}
+  m_LocalPosition: {x: 8.283723, y: 0.21944714, z: -18.631628}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -409,6 +410,21 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
+--- !u!114 &1331368156195922263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 481575766006367453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c14999cbd5d4847ae432352be13463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Camera: {fileID: 6662051254786896622}
+  CinemachineFreelookCamera: {fileID: 7141900625729651686}
+  CinemachineInputProvider: {fileID: 6899811828313038399}
 --- !u!1 &1705229576828678062
 GameObject:
   m_ObjectHideFlags: 0
@@ -738,6 +754,51 @@ MonoBehaviour:
         m_Calls: []
   m_LegacyBlendHint: 0
   m_ComponentOwner: {fileID: 2167699247239994358}
+--- !u!1 &4003443834015767420
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7627635535601009646}
+  - component: {fileID: 23226465112279061}
+  m_Layer: 0
+  m_Name: Developer Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7627635535601009646
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4003443834015767420}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1731341883727244092}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &23226465112279061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4003443834015767420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2459e465ed95c41914051163968943, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panel: {fileID: 2474709037565560768, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
 --- !u!1 &4086917673493598523
 GameObject:
   m_ObjectHideFlags: 0
@@ -1238,6 +1299,7 @@ Transform:
   - {fileID: 4385370284912800260}
   - {fileID: 7040050901182049607}
   - {fileID: 2492302238111347719}
+  - {fileID: 7627635535601009646}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2166060468335363825
@@ -1262,7 +1324,7 @@ MonoBehaviour:
   AudioManagerRef: {fileID: 5500262919951765556}
   InputManagerRef: {fileID: 5653104238625126283}
   TemporalManagerRef: {fileID: 6974061047705420915}
-  CameraRef: {fileID: 6662051254786896622}
+  CameraManagerRef: {fileID: 1331368156195922263}
   PlayerRef: {fileID: 8483011136767908098, guid: 046a56350ad48ec4798bcc29a8a33f97, type: 3}
 --- !u!1 &4952894902419065468
 GameObject:
@@ -1402,6 +1464,7 @@ MonoBehaviour:
   ambienceContext: {fileID: 11400000, guid: bfedb49f2bbd8fb49b71123474fed18f, type: 2}
   menuTransitionDuration: 1
   exitGameTransitionDuration: 2.5
+  cursor: {fileID: 859688727319136873, guid: 47eb545de186f4e468952ad8198ead2e, type: 3}
 --- !u!1 &5418286248587918849
 GameObject:
   m_ObjectHideFlags: 3

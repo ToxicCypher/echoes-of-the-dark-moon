@@ -8,11 +8,6 @@ using UnityEngine.UI;
 
 public class InventoryMenuController : MonoBehaviour
 {
-    [Header("General Configuration")]
-    [Tooltip("A reference to the cursor controller.")]
-    [SerializeField] private GameObject cursor;
-    private GameObject cursorInstance;
-
     [Header("Inventory Display Configuration")]
     [Tooltip("The name of the actively hovered inventory item.")]
     [SerializeField] private TextMeshProUGUI inventoryItemTitle;
@@ -21,7 +16,6 @@ public class InventoryMenuController : MonoBehaviour
 
     private void OnEnable()
     {
-        cursorInstance = Instantiate(cursor);
         PopulateInventory();
     }
 
@@ -60,7 +54,6 @@ public class InventoryMenuController : MonoBehaviour
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
         PlayerPackage.GameManager.SetGameState(GameState.Default);
-        Destroy(cursorInstance);
     }
 
     private int GetInventoryIndexAtCursor()
