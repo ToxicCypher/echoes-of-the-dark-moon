@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Amplifi;
 using System;
-using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
@@ -13,15 +12,14 @@ public class UIManager : MonoBehaviour
     public Action<float, bool> onAmbienceVolumeChanged;
     public Action<float, bool> onSFXVolumeChanged;
 
-    /* Eventually, these scene names could be mapped to Enums. Until we have solidified UI plans, this will do. */
-    [Header("UI Scenes (UI Registry Managed)")]
+    [Header("UI Prefabs (UI Registry Managed)")]
     [SerializeField] public GameObject pauseMenu;
     [SerializeField] public GameObject inventoryMenu;
     [SerializeField] public GameObject settingsMenu;
     [SerializeField] public GameObject controlMappingMenu;
     [SerializeField] public GameObject hud;
 
-    [Header("UI Scenes (Not UI Registry Managed)")]
+    [Header("UI Prefabs (Not UI Registry Managed)")]
     [SerializeField] public GameObject scapeScene;
 
     [Header("UI Audio")]
@@ -31,6 +29,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] public AudioClip exit;
     [SerializeField] public AudioClip tick;
     [SerializeField] public AudioClip menuAudio;
+
+    [Header("UI Canvases")]
+    [SerializeField] public Canvas pauseMenuCanvas;
+    [SerializeField] public Canvas inventoryMenuCanvas;
+    [SerializeField] public Canvas settingsMenuCanvas;
+    [SerializeField] public Canvas controlMappingMenuCanvas;
+    [SerializeField] public Canvas hudCanvas;
 
     [Header("UI Audio Context")]
     [SerializeField] public AmplifiContext sfxContext;
@@ -48,12 +53,12 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        /* Build register when the game starts. Now does not throw exception for duplicate registers, just ignores. */
-        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false, useCursor: false));
-        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu }, parent: hud));
-        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false));
-        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu));
-        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu));
+        /* Build register when the game starts. Duplicate entries are ignored. */
+        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false, useCursor: false, rootCanvas: hudCanvas));
+        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu }, parent: hud, rootCanvas: pauseMenuCanvas));
+        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false, rootCanvas: inventoryMenuCanvas));
+        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu, rootCanvas: settingsMenuCanvas));
+        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu, rootCanvas: controlMappingMenuCanvas));
     }
 
     private void OnEnable()
@@ -62,26 +67,29 @@ public class UIManager : MonoBehaviour
         UIRegistry.Activate(hud);
     }
 
-    public void ToggleCursor(bool useCursor)
+    public void ToggleCursor(bool useCursor, Canvas rootCanvas)
     {
-        /* Check if we don't want a cursor. */
-        if (useCursor == false) {
 
-            /* If we don't, destroy the cursor if it exists. */
-            if (cursorInstance != null)
-            {
-                Destroy(cursorInstance);
-                cursorInstance = null;
-            }
-        }
+        /* Always destroy the cursor on UI change. */
+        Destroy(cursorInstance);
+        cursorInstance = null;
 
-        /* Otherwise we do want the cursor. */
-        else
+        /* Check if we want a cursor again. */
+        if (useCursor == true) 
         {
-            /* So create it if it does not already exist. */
+            
+            /* Cursor instance should always be null when we get here. */
             if (cursorInstance == null)
             {
-                cursorInstance = Instantiate(cursor, Mouse.current.position.ReadValue(), Quaternion.identity);
+
+                /* Get mouse pointer position in reference to the current root canvas. */
+                Vector2 result = CanvasUtils.GetMousePositionInScreenSpace(rootCanvas);
+
+                /* Instance the cursor. */
+                cursorInstance = Instantiate(cursor, rootCanvas.transform);
+
+                /* Set position of the cursor. */
+                cursorInstance.GetComponent<RectTransform>().anchoredPosition = result;
             }
         }
     }

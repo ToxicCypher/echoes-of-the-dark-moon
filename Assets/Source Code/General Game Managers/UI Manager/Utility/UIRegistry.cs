@@ -96,7 +96,7 @@ public static class UIRegistry
                             Deactivate(key);
                             ui.SetActive(true);
                             register[ui].active = true;
-                            PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor);
+                            PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor, register[ui].rootCanvas);
                             if (register[ui].stopMovement)
                             {
                                TimeUtils.SetTimeScale(0);
@@ -108,7 +108,7 @@ public static class UIRegistry
                 {
                     ui.SetActive(true);
                     register[ui].active = true;
-                    PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor);
+                    PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor, register[ui].rootCanvas);
                     if (register[ui].stopMovement)
                     {
                         TimeUtils.SetTimeScale(0);
@@ -135,7 +135,7 @@ public static class UIRegistry
                 previous = ui;
                 ui.SetActive(false);
                 register[ui].active = false;
-                PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor);
+                PlayerPackage.UIManager.ToggleCursor(register[ui].useCursor, register[ui].rootCanvas);
                 if (register[ui].stopMovement)
                 {
                     TimeUtils.SetTimeScale(1);
@@ -180,7 +180,7 @@ public static class UIRegistry
             try
             {
                 activeUI.SetActive(false);
-                PlayerPackage.UIManager.ToggleCursor(register[activeUI].useCursor);
+                PlayerPackage.UIManager.ToggleCursor(register[activeUI].useCursor, register[activeUI].rootCanvas);
             }
             catch (System.Exception exception)
             {

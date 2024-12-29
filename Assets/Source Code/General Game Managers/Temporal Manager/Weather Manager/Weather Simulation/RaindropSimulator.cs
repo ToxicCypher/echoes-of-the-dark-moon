@@ -64,7 +64,7 @@ public class RaindropSimulator : MonoBehaviour
 
     private IEnumerator SpawnParticle(GameObject particle, Vector3 position, Vector3 normal)
     {
-        GameObject instance = Instantiate(particle, position, Quaternion.LookRotation(normal));
+        GameObject instance = Instantiate(particle, position, Quaternion.LookRotation(normal), gameObject.transform);
         float alpha = instance.GetComponent<SpriteRenderer>().color.a;
         Color systemColor = main.startColor.color;
         instance.GetComponent<SpriteRenderer>().color = new Color(systemColor.r, systemColor.g, systemColor.b, alpha);

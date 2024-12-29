@@ -7,6 +7,11 @@ public class DeveloperPanel: MonoBehaviour
     [SerializeField] private GameObject panel;
     private GameObject panelInstance;
 
+    private void OnEnable()
+    {
+        /* (Un)Subscribe to/from Actions Here. [Data Feed] */
+    }
+
     private void Start()
     {
         panelInstance = null;

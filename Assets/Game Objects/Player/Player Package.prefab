@@ -247,7 +247,7 @@ MonoBehaviour:
   m_XAxis:
     Value: 0
     m_SpeedMode: 0
-    m_MaxSpeed: 300
+    m_MaxSpeed: 175
     m_AccelTime: 0.1
     m_DecelTime: 0.1
     m_InputAxisName: Mouse X
@@ -1460,6 +1460,11 @@ MonoBehaviour:
   exit: {fileID: 8300000, guid: 8407565c0071bf244b4a158e3d8f5d08, type: 3}
   tick: {fileID: 8300000, guid: 9786554109975ff4c8020403a33c2c5d, type: 3}
   menuAudio: {fileID: 8300000, guid: 8e96fd004051caf4f8ec94e46a97263d, type: 3}
+  pauseMenuCanvas: {fileID: 8091247694291721812}
+  inventoryMenuCanvas: {fileID: 8163090483193608181}
+  settingsMenuCanvas: {fileID: 6254143117145562935}
+  controlMappingMenuCanvas: {fileID: 6652879476215243197}
+  hudCanvas: {fileID: 6455104074475673891}
   sfxContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
   musicContext: {fileID: 11400000, guid: 166fe88db3e564146b519ad911f0edd9, type: 2}
   ambienceContext: {fileID: 11400000, guid: bfedb49f2bbd8fb49b71123474fed18f, type: 2}
@@ -2072,6 +2077,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 689597964042631268, guid: a242c73a784b9ba429e08d0c33dcb452, type: 3}
   m_PrefabInstance: {fileID: 1841084835738823811}
   m_PrefabAsset: {fileID: 0}
+--- !u!223 &6254143117145562935 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 5712806094887744436, guid: a242c73a784b9ba429e08d0c33dcb452, type: 3}
+  m_PrefabInstance: {fileID: 1841084835738823811}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2854104090918740637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2303,6 +2313,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7412826403441537956, guid: 84d6c692fd79b234fb1e4ca72862ecf5, type: 3}
   m_PrefabInstance: {fileID: 2854104090918740637}
   m_PrefabAsset: {fileID: 0}
+--- !u!223 &6652879476215243197 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 8919403449141461792, guid: 84d6c692fd79b234fb1e4ca72862ecf5, type: 3}
+  m_PrefabInstance: {fileID: 2854104090918740637}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4802700277995160726
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2412,6 +2427,11 @@ GameObject:
 --- !u!224 &5257246128987641493 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 744189005113414147, guid: 87509cb0e59c35e479bbb2775ae5f0a9, type: 3}
+  m_PrefabInstance: {fileID: 4802700277995160726}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &8163090483193608181 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 3742352745046356835, guid: 87509cb0e59c35e479bbb2775ae5f0a9, type: 3}
   m_PrefabInstance: {fileID: 4802700277995160726}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6557146717380289216
@@ -2525,6 +2545,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7858863723876184545, guid: 9c01ff138fd4eac4d9126cd5d9f8585f, type: 3}
   m_PrefabInstance: {fileID: 6557146717380289216}
   m_PrefabAsset: {fileID: 0}
+--- !u!223 &8091247694291721812 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 3077727497071557780, guid: 9c01ff138fd4eac4d9126cd5d9f8585f, type: 3}
+  m_PrefabInstance: {fileID: 6557146717380289216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9047750037868928360
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2629,6 +2654,11 @@ PrefabInstance:
 --- !u!224 &2051683605042538287 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7055200969024993863, guid: 086254c653d5c0d42a0f0b9aad90d1ce, type: 3}
+  m_PrefabInstance: {fileID: 9047750037868928360}
+  m_PrefabAsset: {fileID: 0}
+--- !u!223 &6455104074475673891 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 2595536064076104779, guid: 086254c653d5c0d42a0f0b9aad90d1ce, type: 3}
   m_PrefabInstance: {fileID: 9047750037868928360}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &6901764758156810920 stripped
