@@ -75,7 +75,7 @@ MonoBehaviour:
   m_ScrollWheelAction: {fileID: 1006026144552197178, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_TrackedDevicePositionAction: {fileID: 4688740187917253189, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_TrackedDeviceOrientationAction: {fileID: -4969347486096910920, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_DeselectOnBackgroundClick: 0
+  m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
   m_ScrollDeltaPerTick: 6

@@ -6,10 +6,11 @@ public class GameManager : MonoBehaviour
 
     /* Delegates */
     public Action onDefault;
+    public Action onViewingInventory;
     public Action onPause;
     public Action onCutScene;
     public Action onGameOver;
-    public Action onViewingInventory;
+    public Action onExitGame;
 
     [SerializeField] private GameState current;
 
@@ -41,6 +42,9 @@ public class GameManager : MonoBehaviour
                 break;
             case GameState.GameOver:
                 onGameOver?.Invoke();
+                break;
+            case GameState.ExitGame:
+                onExitGame?.Invoke();
                 break;
             default:
                 throw new Exception("The supplied GameState is not currently supported.");

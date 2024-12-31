@@ -30,13 +30,17 @@ public class StateManagerCore : MonoBehaviour
 
     void Start()
     {
-        /* Subscribe to Delegates */
+        /* Subscribe to Delegates [Timestoppers] */
         PlayerPackage.GameManager.onCutScene -= () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onCutScene += () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onPause -= () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onPause += () => StateManagerFlags.PLAYER_DISABLED = true;
+
+        /* Subscribe to Delegates [Not Timestoppers] */
+        PlayerPackage.GameManager.onExitGame -= () => StateManagerFlags.PLAYER_DISABLED = true;
+        PlayerPackage.GameManager.onExitGame += () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onViewingInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onViewingInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
         PlayerPackage.GameManager.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;

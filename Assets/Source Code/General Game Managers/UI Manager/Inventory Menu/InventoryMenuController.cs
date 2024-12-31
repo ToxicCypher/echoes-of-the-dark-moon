@@ -16,6 +16,9 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
 
     private void OnEnable()
     {
+        /* Since we are not using a controller (currently) block navigation events. */
+        EventSystem.current.sendNavigationEvents = false;
+
         PopulateInventory();
     }
 

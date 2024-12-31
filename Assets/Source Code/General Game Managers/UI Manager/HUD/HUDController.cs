@@ -1,6 +1,7 @@
 using Amplifi;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using VDM;
 
 public class HUDController : MonoBehaviour
@@ -12,6 +13,9 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
+        /* Since we are not using a controller (currently) block navigation events. */
+        EventSystem.current.sendNavigationEvents = false;
+
         PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
         PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
         PlayerPackage.TemporalManager.ClockManager.onStandardTimeBroadcast -= DrawStandardTimeAndDays;

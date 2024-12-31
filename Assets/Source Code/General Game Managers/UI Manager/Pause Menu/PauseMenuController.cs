@@ -3,65 +3,48 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class PauseMenuController : MonoBehaviour
+public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    /* UI Focus Tracking */
-    private GameObject current;
 
     private void OnEnable()
     {
+        /* Since we are not using a controller (currently) block navigation events. */
+        EventSystem.current.sendNavigationEvents = false;
+
         /* Enable UI Controls */
         PlayerPackage.UIManager.scapeScene.SetActive(true);
-
-        /* Handle initial focus. (Set dynamically between UI scenes) */
-        EventSystemUtils.SetFirstFocus(gameObject);
-
-        /* Initial tracking of current EventSystem focus. */
-        current = EventSystem.current.currentSelectedGameObject;
     }
 
     private void Update()
     {
-        /* Block Update events during scene transition. */
-        if (EventSystem.current.sendNavigationEvents == false) { return; }
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
 
         /* Check for input. */
         if (PlayerPackage.InputManager.GetButtonPress(InputType.Dash))
         {
-            EventSystem.current.sendNavigationEvents = false;
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
             PlayerPackage.GameManager.SetGameState(GameState.Default);
             PlayerPackage.UIManager.scapeScene.SetActive(false);
-            EventSystem.current.sendNavigationEvents = true;
             UIRegistry.Activate(PlayerPackage.UIManager.hud);
             return;
         }
         else if (PlayerPackage.InputManager.GetButtonPress(InputType.Select))
         {
-            EventSystem.current.sendNavigationEvents = false;
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
             PlayerPackage.GameManager.SetGameState(GameState.Default);
             PlayerPackage.UIManager.scapeScene.SetActive(false);
-            EventSystem.current.sendNavigationEvents = true;
             UIRegistry.Activate(PlayerPackage.UIManager.hud);
             return;
-        }
-
-        /* Frame over frame tracking of current EventSystem focus. */
-        if (current != EventSystem.current.currentSelectedGameObject)
-        {
-            current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
     }
 
     private void OnDisable()
     {
-        if (ApplicationUtils.isQuitting) { return; }
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
 
         /* Decomission UI Steps Here. */
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
@@ -70,18 +53,20 @@ public class PauseMenuController : MonoBehaviour
 
     public void OnContinue()
     {
-        EventSystem.current.sendNavigationEvents = false;
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuTransitionDuration);
         AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuTransitionDuration);
         PlayerPackage.GameManager.SetGameState(GameState.Default);
         PlayerPackage.UIManager.scapeScene.SetActive(false);
-        EventSystem.current.sendNavigationEvents = true;
         UIRegistry.Activate(PlayerPackage.UIManager.hud);
     }
 
     public void OnSettings()
     {
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+
         UIRegistry.Activate(PlayerPackage.UIManager.settingsMenu);
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
     }
@@ -89,7 +74,9 @@ public class PauseMenuController : MonoBehaviour
     /* Eventually send the game state back to the main menu. */
     public void OnExitGame()
     {
-        EventSystem.current.sendNavigationEvents = false;
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+
+        PlayerPackage.GameManager.SetGameState(GameState.ExitGame);
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         AmplifiControlTower.Decommission(PlayerPackage.UIManager.exitGameTransitionDuration);
         StartCoroutine(SceneTransitions.SimpleFade(gameObject, new Color(0, 0, 0, 0), Color.black, PlayerPackage.UIManager.exitGameTransitionDuration, () =>
@@ -107,6 +94,16 @@ public class PauseMenuController : MonoBehaviour
             }
         }
         ));
+    }
+
+    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
+    {
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
+    }
+
+    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
+    {
+
     }
 
 }

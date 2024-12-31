@@ -4,9 +4,8 @@ using UnityEngine.UI;
 using VDM;
 using TMPro;
 using Amplifi;
-using System;
 
-public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
+public class SettingsMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Settings Components")]
     [SerializeField] private Slider musicVolumeSlider;
@@ -22,18 +21,10 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
     [SerializeField] private TextMeshProUGUI screenBrightnessText;
     [SerializeField] private TextMeshProUGUI resolutionText;
 
-    /* UI Focus Tracking */
-    private GameObject current;
-
-    private bool initialized = false;
-
     private void OnEnable()
     {
-        /* Comission UI Steps Here. */
-        EventSystemUtils.SetFirstFocus(gameObject);
-
-        /* Initial tracking of current EventSystem focus. */
-        current = EventSystem.current.currentSelectedGameObject;
+        /* Since we are not using a controller (currently) block navigation events. */
+        EventSystem.current.sendNavigationEvents = false;
 
         /* Using Vault Data - Set Initial States of Settings Components/UI */
         musicVolumeSlider.value = Vault.Data().musicVolume;
@@ -41,9 +32,6 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         ambienceVolumeSlider.value = Vault.Data().ambienceVolume;
         screenBrightnessSlider.value = Vault.Data().screenBrightness;
         resolutionDropdown.value = ResolutionUtils.GetResolutionIndexFromVector2Int(Vault.Data().resolution);
-
-        /* Set Menu as Initialized. */
-        initialized = true;
     }
 
     private void Update()
@@ -53,13 +41,6 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         {
             UIRegistry.Activate(PlayerPackage.UIManager.pauseMenu);
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-        }
-
-        /* Frame over frame tracking of current EventSystem focus. */
-        if (current != EventSystem.current.currentSelectedGameObject)
-        {
-            current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
     }
 
@@ -72,37 +53,21 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
 
     public void OnMusicVolumeChanged()
     {
-        if (initialized)
-        {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
-        }
         PlayerPackage.UIManager.onMusicVolumeChanged?.Invoke(musicVolumeSlider.value, false);
     }
 
     public void OnSFXVolumeChanged()
     {
-        if (initialized)
-        {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
-        }
         PlayerPackage.UIManager.onSFXVolumeChanged?.Invoke(sfxVolumeSlider.value, false);
     }
 
     public void OnAmbienceVolumeChanged()
     {
-        if (initialized)
-        {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
-        }
         PlayerPackage.UIManager.onAmbienceVolumeChanged?.Invoke(ambienceVolumeSlider.value, false);
     }
 
     public void OnScreenBrightnessChanged()
     {
-        if (initialized)
-        {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.tick, PlayerPackage.UIManager.sfxContext);
-        }
         PlayerPackage.UIManager.onScreenBrightnessChanged?.Invoke(screenBrightnessSlider.value);
     }
 
@@ -117,51 +82,17 @@ public class SettingsMenuController : MonoBehaviour, IUpdateSelectedHandler
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
     }
 
-    public void OnUpdateSelected(BaseEventData eventData)
+    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
     {
-        if (eventData.selectedObject.name == musicVolumeSlider.name)
-        {
-            musicVolumeText.color = musicVolumeSlider.colors.selectedColor;
-        }
-        else
-        {
-            musicVolumeText.color = musicVolumeSlider.colors.normalColor;
-        }
+        TextMeshProUGUI temp;
+        if (eventData.pointerEnter.gameObject.TryGetComponent<TextMeshProUGUI>(out temp)) { return; }
 
-        if (eventData.selectedObject.name == sfxVolumeSlider.name)
-        {
-            sfxVolumeText.color = sfxVolumeSlider.colors.selectedColor;
-        }
-        else
-        {
-            sfxVolumeText.color = sfxVolumeSlider.colors.normalColor;
-        }
-
-        if (eventData.selectedObject.name == ambienceVolumeSlider.name)
-        {
-            ambienceVolumeText.color = ambienceVolumeSlider.colors.selectedColor;
-        }
-        else
-        {
-            ambienceVolumeText.color = ambienceVolumeSlider.colors.normalColor;
-        }
-
-        if (eventData.selectedObject.name == screenBrightnessSlider.name)
-        {
-            screenBrightnessText.color = screenBrightnessSlider.colors.selectedColor;
-        }
-        else
-        {
-            screenBrightnessText.color = screenBrightnessSlider.colors.normalColor;
-        }
-
-        if (eventData.selectedObject.name == resolutionDropdown.name)
-        {
-            resolutionText.color = resolutionDropdown.colors.selectedColor;
-        }
-        else
-        {
-            resolutionText.color = resolutionDropdown.colors.normalColor;
-        }
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
     }
+
+    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
+    {
+
+    }
+
 }

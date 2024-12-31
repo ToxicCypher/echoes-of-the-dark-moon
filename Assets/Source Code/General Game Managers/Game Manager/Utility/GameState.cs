@@ -4,5 +4,6 @@ public enum GameState
     Paused,
     ViewingInventory,
     Cutscene,
-    GameOver
+    GameOver,
+    ExitGame
 }

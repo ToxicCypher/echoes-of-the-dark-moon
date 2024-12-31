@@ -2,18 +2,18 @@ using Amplifi;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ControlMappingMenuController : MonoBehaviour
+public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    /* UI Focus Tracking */
-    private GameObject current;
+
+    /* TODO
+     * When selecting input, you should not be able to exit the current settings menu.
+     * Update the input prompt.
+     */
 
     private void OnEnable()
     {
-        /* Comission UI Steps Here. */
-        EventSystemUtils.SetFirstFocus(gameObject);
-
-        /* Initial tracking of current EventSystem focus. */
-        current = EventSystem.current.currentSelectedGameObject;
+        /* Since we are not using a controller (currently) block navigation events. */
+        EventSystem.current.sendNavigationEvents = false;
     }
 
     private void Update()
@@ -24,14 +24,6 @@ public class ControlMappingMenuController : MonoBehaviour
             UIRegistry.Activate(PlayerPackage.UIManager.settingsMenu);
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
         }
-
-        /* Frame over frame tracking of current EventSystem focus. */
-        if (current != EventSystem.current.currentSelectedGameObject)
-        {
-            current = EventSystemUtils.SetNextFocus(current);
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-        }
-
     }
 
     private void OnDisable()
@@ -40,4 +32,15 @@ public class ControlMappingMenuController : MonoBehaviour
         UIRegisterData data = UIRegistry.GetRegisterData(gameObject);
         UIRegistry.SetRegisterData(ui: gameObject);
     }
+
+    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
+    {
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
+    }
+
+    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
+    {
+
+    }
+
 }
