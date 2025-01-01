@@ -93,7 +93,7 @@ public class FallingState : BaseState
 
     public override void ExitState(StateManagerCore core)
     {
-
+        PlayerPackage.InputManager.Unsubscribe(OnMove, InputType.Move);
     }
 
     public override void OnCollisionEnter(StateManagerCore core, Collision collision)

@@ -4,7 +4,13 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-    private PlayerInputSystem input;
+    [Header("General Configuration")]
+    [Tooltip("The input action asset used in this game for detecting various player inputs.")]
+    public InputActionAsset asset;
+
+    /* Action Maps */
+    private InputActionMap player;
+    private InputActionMap ui;
 
     [Header("Digital Cursor Configuration")]
     [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
@@ -46,32 +52,34 @@ public class InputManager : MonoBehaviour
             Cursor.visible = false;
         }
 
-        /* Initialize input system. */
-        input = new PlayerInputSystem();
+        /* Initialize input system(s). */
+        player = asset.FindActionMap("Player", true);
+        ui = asset.FindActionMap("UI", true);
 
-        /* Enable the input system we isntanced. */
-        Enable();
+        /* Enable the input system(s) we isntanced. */
+        EnablePlayerActionMap();
+        EnableUIActionMap();
 
         /* Player Control */
-        move = input.Player.Move;
-        look = input.Player.Look;
-        slot1 = input.Player.Slot1;
-        slot2 = input.Player.Slot2;
-        slot3 = input.Player.Slot3;
-        jump = input.Player.Jump;
-        dash = input.Player.Dash;
-        attack = input.Player.Attack;
-        start = input.Player.Start;
-        select = input.Player.Select;
-        slot4 = input.Player.Slot4;
-        slot5 = input.Player.Slot5;
-        slot6 = input.Player.Slot6;
+        move = player.FindAction("Move", true);
+        look = player.FindAction("Look", true);
+        slot1 = player.FindAction("Slot1", true);
+        slot2 = player.FindAction("Slot2", true);
+        slot3 = player.FindAction("Slot3", true);
+        jump = player.FindAction("Jump", true);
+        dash = player.FindAction("Dash", true);
+        attack = player.FindAction("Attack", true);
+        start = player.FindAction("Start", true);
+        select = player.FindAction("Select", true); ;
+        slot4 = player.FindAction("Slot4", true);
+        slot5 = player.FindAction("Slot5", true);
+        slot6 = player.FindAction("Slot6", true);
 
         /*UI Control*/
-        point = input.UI.Point;
+        point = ui.FindAction("Point", true);
 
         /* Developer Panel */
-        Debug = input.Player.Debug;
+        Debug = player.FindAction("Debug", true);
     }
 
     public bool GetButtonPress(InputType input)
@@ -146,7 +154,7 @@ public class InputManager : MonoBehaviour
                 return point;
 
             default:
-                throw new System.Exception($"InputType {input.ToString()} is not currently supported.");
+                throw new Exception($"InputType {input.ToString()} is not currently supported.");
         }
     }
 
@@ -179,18 +187,34 @@ public class InputManager : MonoBehaviour
         action.canceled -= function;
     }
 
-    public PlayerInputSystem GetPlayerInputSystem()
+    public InputActionMap GetPlayerActionMap()
     {
-        return input;
+        return player;
     }
 
-    public void Enable()
+    public void EnablePlayerActionMap()
     {
-        input.Enable();
+        player.Enable();
     }
 
-    public void Disable()
+    public void DisablePlayerActionMap()
     {
-        input.Disable();
+        player.Disable();
     }
+
+    public InputActionMap GetUIActionMap()
+    {
+        return ui;
+    }
+
+    public void EnableUIActionMap()
+    {
+        ui.Enable();
+    }
+
+    public void DisableUIActionMap()
+    {
+        ui.Disable();
+    }
+
 }
