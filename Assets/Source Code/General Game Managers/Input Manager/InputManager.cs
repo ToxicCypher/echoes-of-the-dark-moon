@@ -4,13 +4,12 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-
-    [Header("General Configuration")]
-    [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
-    [SerializeField] private bool lockCursor;
-
     private PlayerInputSystem input;
 
+    [Header("Digital Cursor Configuration")]
+    [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
+    [SerializeField] private bool lockCursor;
+    
     /* Player Control */
     private InputAction move;
     private InputAction look;
@@ -32,16 +31,25 @@ public class InputManager : MonoBehaviour
     /* Developer Panel */
     private InputAction Debug;
 
+    private void Update()
+    {
+
+    }
+
     private void Awake()
     {
 
+        /* Lock the cursor the screen if specified. */
         if (lockCursor)
         {
             Cursor.lockState = CursorLockMode.Confined;
             Cursor.visible = false;
         }
 
+        /* Initialize input system. */
         input = new PlayerInputSystem();
+
+        /* Enable the input system we isntanced. */
         Enable();
 
         /* Player Control */
