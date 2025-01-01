@@ -22,6 +22,7 @@ namespace Items
         [SerializeField] public ItemType type;
         [Tooltip("How much this item will cost at a shop.")]
         [SerializeField] public float price;
+        [TextArea]
         [Tooltip("A short description about this object if needed.")]
         [SerializeField] public string description;
         [Tooltip("If true, this item can be stacked.")]

@@ -35,13 +35,6 @@ public class CursorController : MonoBehaviour
 
     private void Update()
     {
-        /* Frame over frame tracking of current EventSystem focus. */
-        //if (current != EventSystem.current.currentSelectedGameObject)
-        //{
-        //    current = EventSystemUtils.SetNextFocus(current);
-        //    AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-        //}
-
         AnimateCursor();
         cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
     }

@@ -9,8 +9,10 @@ using UnityEngine.UI;
 public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Inventory Display Configuration")]
-    [Tooltip("The name of the actively hovered inventory item.")]
+    [Tooltip("The name of the actively hovered inventory item will be output to this TMPro component.")]
     [SerializeField] private TextMeshProUGUI inventoryItemTitle;
+    [Tooltip("The description of the actively hovered inventory item will be output to this TMPro component.")]
+    [SerializeField] private TextMeshProUGUI inventoryItemDescription;
     [Tooltip("A list of all inventory slots.")]
     [SerializeField] private List<RectTransform> inventorySlots;
 
@@ -86,11 +88,23 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
         if (index == -1) { return; }
 
         Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(index);
-        inventoryItemTitle.text = item != null ? item.name : "";
+
+        if (item != null)
+        {
+            inventoryItemTitle.text = item.name;
+            inventoryItemDescription.text = item.definition.description;
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
+        }
+        else 
+        {
+            inventoryItemTitle.text = "";
+            inventoryItemDescription.text = "";
+        }
     }
 
     void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
     {
         inventoryItemTitle.text = "";
+        inventoryItemDescription.text = "";
     }
 }

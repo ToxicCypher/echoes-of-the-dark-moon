@@ -16,6 +16,6 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 3660f5b8031fee042905b053134aa10b, type: 3}
   type: 0
   price: 25
-  description: 
+  description: A standard stone.
   stackable: 1
   maximumStackAmount: 999
