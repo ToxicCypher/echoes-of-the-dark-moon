@@ -7719,18 +7719,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1637777510355167931, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1637777510355167931, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1637777510355167931, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6380954415908916339, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
       propertyPath: m_Name
       value: Developer Panel
@@ -7738,10 +7726,6 @@ PrefabInstance:
     - target: {fileID: 7624486717433050603, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7814675300770873545, guid: 08e004fafe8e85f438238e32c6587d12, type: 3}
-      propertyPath: m_fontStyle
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
