@@ -75,8 +75,6 @@ public class WalkingState : BaseState
 
     public override void ExitState(StateManagerCore core)
     {
-        PlayerPackage.InputManager.Unsubscribe(OnMove, InputType.Move);
-        PlayerPackage.InputManager.Unsubscribe(OnJump, InputType.Jump);
         jumpInput = false;
     }
 
