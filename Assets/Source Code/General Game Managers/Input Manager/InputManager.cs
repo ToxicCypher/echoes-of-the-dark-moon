@@ -6,7 +6,9 @@ public class InputManager : MonoBehaviour
 {
     [Header("General Configuration")]
     [Tooltip("The input action asset used in this game for detecting various player inputs.")]
-    public InputActionAsset asset;
+    [SerializeField] private InputActionAsset asset;
+    [Tooltip("The player input asset. We use this to control the control scheme changes.")]
+    [SerializeField] private PlayerInput input;
 
     /* Action Maps */
     private InputActionMap player;
@@ -35,7 +37,13 @@ public class InputManager : MonoBehaviour
     private InputAction point;
 
     /* Developer Panel */
-    private InputAction Debug;
+    private InputAction debug;
+
+    public void LogControlChange(PlayerInput input)
+    {
+        // THIS DELEGATE ISNT WORKING, BUT I SHOULD LOG THIS TO DEVELOPER PANEL INSTEAD.
+        Debug.Log($"Switch to Control Scheme: {input.currentControlScheme}");
+    }
 
     private void Update()
     {
@@ -44,6 +52,8 @@ public class InputManager : MonoBehaviour
 
     private void Awake()
     {
+        /* Subscribe to control scheme change events (for debugging). */
+        input.onControlsChanged += LogControlChange;
 
         /* Lock the cursor the screen if specified. */
         if (lockCursor)
@@ -79,7 +89,7 @@ public class InputManager : MonoBehaviour
         point = ui.FindAction("Point", true);
 
         /* Developer Panel */
-        Debug = player.FindAction("Debug", true);
+        debug = player.FindAction("Debug", true);
     }
 
     public bool GetButtonPress(InputType input)
@@ -110,7 +120,7 @@ public class InputManager : MonoBehaviour
 
             /* Developer Panel */
             case InputType.Debug:
-                return Debug.triggered;
+                return debug.triggered;
 
             default:
                 throw new System.Exception($"InputType {input.ToString()} is not currently supported.");

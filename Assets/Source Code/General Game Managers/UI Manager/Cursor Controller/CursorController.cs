@@ -1,10 +1,5 @@
-using Amplifi;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
-/*
- Will eventually need to deal with controller input for moving the cursor, but for now will be okay with just the mouse.
- */
 
 public class CursorController : MonoBehaviour
 {
@@ -18,25 +13,19 @@ public class CursorController : MonoBehaviour
     [Tooltip("The speed at which the pointer will oscillate.")]
     [SerializeField] private float pointerOscillationSpeed;
 
-    /* GFX Members */
+    /* GFX Animation Members */
     Vector3 pointerInitialPosition;
 
     private void OnEnable()
     {
-
-    }
-
-    private void Start()
-    {
-        /* Set starting position for pointer oscillation. */
+        /* Set Starting Positiong for Cursor Animations. */
         pointerInitialPosition = pointer.anchoredPosition;
     }
-
 
     private void Update()
     {
         AnimateCursor();
-        cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
+        MovePointer();
     }
 
     private void AnimateCursor()
@@ -45,4 +34,14 @@ public class CursorController : MonoBehaviour
         float offset = Mathf.PingPong(Time.unscaledTime * pointerOscillationSpeed, 1f) * 2f - 1f;
         pointer.anchoredPosition = pointerInitialPosition + Vector3.up * (offset * 2);
     }
+
+    private void MovePointer()
+    {
+        if (Mouse.current != null)
+        {
+            cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
+        }
+
+    }
+
 }
