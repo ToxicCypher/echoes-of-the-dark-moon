@@ -1040,11 +1040,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6761583154040148038, guid: 6e72def3dab79b34e9b17f7ec6f016b2, type: 3}
---- !u!20 &335846286 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 7868015240900847646, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-  m_PrefabInstance: {fileID: 1499626596}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &378987621
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4626,17 +4621,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 5653104238625126283, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: input
-      value: 
-      objectReference: {fileID: 2007703811}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2512594668473400196, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2007703811}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
 --- !u!1 &1525497809
 GameObject:
@@ -6835,137 +6823,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 265a3bb39ed78814198f6d3b41ebfa2a, type: 3}
---- !u!1 &2007703808 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2512594668473400196, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-  m_PrefabInstance: {fileID: 1499626596}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2007703811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2007703808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents:
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: d44da9ee-de21-484d-94a7-36e7166ad4eb
-    m_ActionName: Player/Move[/DualSenseGamepadHID/leftStick,/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d,/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 0f5396f9-900b-4824-97b3-901d05e75171
-    m_ActionName: Player/Look[/DualSenseGamepadHID/rightStick,/Mouse/delta]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: a386fe76-2f92-4b2e-a8fc-a2db7beecf3a
-    m_ActionName: Player/Slot1[/DualSenseGamepadHID/leftTrigger]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: eb325fe0-d527-4751-bad7-e47db85436f3
-    m_ActionName: Player/Slot2[/DualSenseGamepadHID/rightTrigger]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 45438d2a-c4cd-483c-9243-823183c2c1be
-    m_ActionName: Player/Jump[/DualSenseGamepadHID/buttonSouth,/Keyboard/space]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 24af99e3-f0d7-45c5-bcf7-e76875c3ec40
-    m_ActionName: Player/Dash[/DualSenseGamepadHID/buttonEast,/Mouse/rightButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: e26032e7-9476-4b77-a3bc-c76c2354529a
-    m_ActionName: Player/Attack[/DualSenseGamepadHID/buttonWest,/Mouse/leftButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: ec67b04a-af83-4c8a-aa30-9d7a2ea06ac2
-    m_ActionName: Player/Slot3[/DualSenseGamepadHID/buttonNorth]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: a67ef76a-f910-463f-9965-45f9578b818e
-    m_ActionName: Player/Start[/DualSenseGamepadHID/start,/Keyboard/escape]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: afde1073-229a-4b88-8955-2c8d62297fae
-    m_ActionName: Player/Select[/DualSenseGamepadHID/select,/Keyboard/tab]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: fa8fc21b-db7e-428a-b3f0-b8fc062d83fc
-    m_ActionName: Player/Slot4[/DualSenseGamepadHID/leftShoulder]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 474fbdbb-5736-48f3-ba99-2bb1303d4a37
-    m_ActionName: Player/Slot5[/DualSenseGamepadHID/rightShoulder]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 4a4302a2-0274-4d16-aaf2-55e16a7ac6ff
-    m_ActionName: Player/Slot6[/DualSenseGamepadHID/dpad]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: c6d09a44-033c-4c5b-a697-4d6d781c87e0
-    m_ActionName: Player/Debug[/DualSenseGamepadHID/touchpadButton,/Keyboard/backquote]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 32a09906-aa8e-426e-ace6-37ac98c625f9
-    m_ActionName: UI/Navigate[/DualSenseGamepadHID/leftStick/up,/DualSenseGamepadHID/rightStick/up,/DualSenseGamepadHID/leftStick/down,/DualSenseGamepadHID/rightStick/down,/DualSenseGamepadHID/leftStick/left,/DualSenseGamepadHID/rightStick/left,/DualSenseGamepadHID/leftStick/right,/DualSenseGamepadHID/rightStick/right,/DualSenseGamepadHID/dpad,/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 36fc5ee0-aaa9-46ea-8e7b-93e86be871b7
-    m_ActionName: UI/Submit[/Keyboard/enter,/DualSenseGamepadHID/buttonSouth]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: ecfcd2c0-602e-4f3e-82d6-5dcf47f01080
-    m_ActionName: UI/Cancel[/Keyboard/escape,/DualSenseGamepadHID/buttonEast]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6f5c2316-2bed-4ab9-a484-792253c7780c
-    m_ActionName: UI/Point[/Mouse/position,/DualSenseGamepadHID/leftStick]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 22484dbb-a82e-4e53-9c1d-aea473ed0582
-    m_ActionName: UI/Click[/Mouse/leftButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 57b36eec-f36c-459c-9dc4-99adc697bd3c
-    m_ActionName: UI/RightClick[/Mouse/rightButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 2b5ec515-76b9-4471-b9cb-496fc436f0b2
-    m_ActionName: UI/MiddleClick[/Mouse/middleButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 8b0f7cc6-9b3d-4a58-b2af-c9366aa1f2d6
-    m_ActionName: UI/ScrollWheel[/Mouse/scroll]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 56ebca92-e804-4581-96fd-0630743fb4df
-    m_ActionName: UI/TrackedDevicePosition
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 239981d3-d5b1-49dd-878b-d0c367ca91ed
-    m_ActionName: UI/TrackedDeviceOrientation
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 335846286}
 --- !u!1 &2028251260
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,10 @@ public class CursorController : MonoBehaviour
     [Tooltip("The speed at which the pointer will oscillate.")]
     [SerializeField] private float pointerOscillationSpeed;
 
+    [Header("Gamepad Cursor Configuration")]
+    [Tooltip("The speed at which the pointer will will move with the cursor.")]
+    [SerializeField] private float cursorSensetivity;
+
     /* GFX Animation Members */
     Vector3 pointerInitialPosition;
 
@@ -37,11 +41,21 @@ public class CursorController : MonoBehaviour
 
     private void MovePointer()
     {
-        if (Mouse.current != null)
+        if (PlayerPackage.InputManager.GetActiveControlScheme() == ControlScheme.Keyboard)
         {
-            cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
+            if (Mouse.current != null)
+            {
+                cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), cursorMoveSpeed * Time.unscaledDeltaTime);
+            }
         }
-
+        else if (PlayerPackage.InputManager.GetActiveControlScheme() == ControlScheme.Controller)
+        {
+            if (Gamepad.current != null)
+            {
+                Vector2 position = new Vector2(cursor.transform.position.x, cursor.transform.position.y) + (Gamepad.current.leftStick.ReadValue() * cursorSensetivity);
+                cursor.transform.position = Vector3.Lerp(cursor.transform.position, position, cursorMoveSpeed * Time.unscaledDeltaTime);
+            }
+        }
     }
 
 }

@@ -11,6 +11,7 @@ public class DeveloperPanelController: MonoBehaviour
     [SerializeField] private TextMeshProUGUI stateHistory;
     [SerializeField] private TextMeshProUGUI gameState;
     [SerializeField] private TextMeshProUGUI moveInputAverage;
+    [SerializeField] private TextMeshProUGUI controlScheme;
 
     private void Update()
     {
@@ -19,8 +20,14 @@ public class DeveloperPanelController: MonoBehaviour
 
         /* Draw Steps Here. */
         DrawStateHistory();
-        DrawGameState();
         DrawMoveInputAverage();
+    }
+
+    private void FixedUpdate()
+    {
+        /* Draw Less Urgent Info Here. */
+        DrawGameState();
+        DrawCurrentControlScheme();
     }
 
     private void DrawStateHistory()
@@ -50,4 +57,10 @@ public class DeveloperPanelController: MonoBehaviour
             panel.SetActive(active);
         }
     }
+
+    public void DrawCurrentControlScheme()
+    {
+        controlScheme.text = PlayerPackage.InputManager.GetActiveControlScheme().ToString();
+    }
+
 }

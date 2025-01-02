@@ -39,11 +39,6 @@ public class InputManager : MonoBehaviour
     /* Developer Panel */
     private InputAction debug;
 
-    public void LogControlChange(PlayerInput input)
-    {
-        // THIS DELEGATE ISNT WORKING, BUT I SHOULD LOG THIS TO DEVELOPER PANEL INSTEAD.
-        Debug.Log($"Switch to Control Scheme: {input.currentControlScheme}");
-    }
 
     private void Update()
     {
@@ -52,9 +47,6 @@ public class InputManager : MonoBehaviour
 
     private void Awake()
     {
-        /* Subscribe to control scheme change events (for debugging). */
-        input.onControlsChanged += LogControlChange;
-
         /* Lock the cursor the screen if specified. */
         if (lockCursor)
         {
@@ -227,4 +219,8 @@ public class InputManager : MonoBehaviour
         ui.Disable();
     }
 
+    public ControlScheme GetActiveControlScheme()
+    {
+        return ControlSchemeUtils.StringToControlScheme(input.currentControlScheme);
+    }
 }
