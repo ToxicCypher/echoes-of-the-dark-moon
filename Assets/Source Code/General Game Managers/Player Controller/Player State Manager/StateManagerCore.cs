@@ -51,44 +51,44 @@ public class StateManagerCore : MonoBehaviour
 
     void Update()
     {
-        StateHistory.currentState.UpdateState(this);
+        StateLineage.currentState.UpdateState(this);
     }
 
     void LateUpdate()
     {
-        StateHistory.currentState.LateUpdateState(this);
+        StateLineage.currentState.LateUpdateState(this);
     }
 
     void FixedUpdate()
     {
-        StateHistory.currentState.FixedUpdateState(this);
+        StateLineage.currentState.FixedUpdateState(this);
     }
 
     void OnCollisionEnter(Collision collision)
     {
         if (StateManagerFlags.PLAYER_DISABLED) { return; }
-        StateHistory.currentState.OnCollisionEnter(this, collision);
+        StateLineage.currentState.OnCollisionEnter(this, collision);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (StateManagerFlags.PLAYER_DISABLED) { return; }
-        StateHistory.currentState.OnTriggerEnter(this, other);
+        StateLineage.currentState.OnTriggerEnter(this, other);
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (StateManagerFlags.PLAYER_DISABLED) { return; }
-        StateHistory.currentState.OnTriggerExit(this, other);
+        StateLineage.currentState.OnTriggerExit(this, other);
     }
 
     public void SwitchState(BaseState state)
     {
-        StateHistory.targetState = StateTranslator.ToState(state);
-        StateHistory.currentState.OnDisableState(this);
-        StateHistory.currentState.ExitState(this);
-        StateHistory.currentState = state;
-        StateHistory.RecordState(StateHistory.currentState);
+        StateLineage.targetState = StateTranslator.ToState(state);
+        StateLineage.currentState.OnDisableState(this);
+        StateLineage.currentState.ExitState(this);
+        StateLineage.currentState = state;
+        StateLineage.RecordState(StateLineage.currentState);
         state.EnterState(this);
         state.OnEnableState(this);
     }

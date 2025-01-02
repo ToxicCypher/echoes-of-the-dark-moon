@@ -70,7 +70,7 @@ public class InputManager : MonoBehaviour
         dash = player.FindAction("Dash", true);
         attack = player.FindAction("Attack", true);
         start = player.FindAction("Start", true);
-        select = player.FindAction("Select", true); ;
+        select = player.FindAction("Select", true);
         slot4 = player.FindAction("Slot4", true);
         slot5 = player.FindAction("Slot5", true);
         slot6 = player.FindAction("Slot6", true);

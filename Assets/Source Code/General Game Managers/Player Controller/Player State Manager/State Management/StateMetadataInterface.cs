@@ -20,9 +20,9 @@ public static class StateMetadataInterface
         {
             index = 1;
         }
-        if (index < StateHistory.list.Count)
+        if (index < StateLineage.list.Count)
         {
-            return StateHistory.list[index].GetMetadata().GetGrounded();
+            return StateLineage.list[index].GetMetadata().GetGrounded();
 
         }
         else
@@ -42,7 +42,7 @@ public static class StateMetadataInterface
     /* Get Animation for Current State */
     public static int GetStateAnimation()
     {
-        return StateHistory.list[0].GetMetadata().GetAnimationHash();
+        return StateLineage.list[0].GetMetadata().GetAnimationHash();
     }
 
     /* Get Input Threshold for Current State */
@@ -55,22 +55,22 @@ public static class StateMetadataInterface
         }
 
         /* If not target, then get Input Threshold from current state. */
-        return StateHistory.list[0].GetMetadata().GetInputThreshold();
+        return StateLineage.list[0].GetMetadata().GetInputThreshold();
 
     }
 
     /* Get Movement Style for Current State */
     public static StateStyle GetStateStyle()
     {
-        return StateHistory.list[0].GetMetadata().GetStyle();
+        return StateLineage.list[0].GetMetadata().GetStyle();
     }
 
     /* Get Animation Transition Durations for Current State */
     public static float GetStateTransitionDuration()
     {
         float defaultTime = 0.25f;
-        State previous = StateTranslator.ToState(StateHistory.GetPreviousState());
-        Dictionary<State, float> durations = StateHistory.list[0].GetMetadata().GetTransitionDurations();
+        State previous = StateTranslator.ToState(StateLineage.GetPreviousState());
+        Dictionary<State, float> durations = StateLineage.list[0].GetMetadata().GetTransitionDurations();
         foreach (var state in durations.Keys)
         {
             if (previous == state)
@@ -84,7 +84,7 @@ public static class StateMetadataInterface
     /* Get Maximum Speed for Current State */
     public static float GetStateMaxSpeed()
     {
-        return StateHistory.list[0].GetMetadata().GetMaxSpeed();
+        return StateLineage.list[0].GetMetadata().GetMaxSpeed();
     }
 
 

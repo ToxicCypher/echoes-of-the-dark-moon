@@ -118,9 +118,9 @@ public static class StateTranslator
 
     public static void DetermineStartingState(State startingState)
     {
-        StateHistory.currentState = ToBaseState(startingState);
-        StateHistory.RecordState(StateHistory.currentState);
-        StateHistory.currentState.EnterState(PlayerPackage.Player);
-        StateHistory.currentState.OnEnableState(PlayerPackage.Player);
+        StateLineage.currentState = ToBaseState(startingState);
+        StateLineage.RecordState(StateLineage.currentState);
+        StateLineage.currentState.EnterState(PlayerPackage.Player);
+        StateLineage.currentState.OnEnableState(PlayerPackage.Player);
     }
 }

@@ -1,7 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public static class StateHistory
+public static class StateLineage
 {
     public static Queue<BaseState> history = new Queue<BaseState> { };
     public static List<BaseState> list = new List<BaseState>();

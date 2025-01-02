@@ -35,7 +35,7 @@ public class WalkingState : BaseState
     {
         jumpInput = false;
         AnimationManager.CrossfadeAnimation();
-        if (StateHistory.GetPreviousState() == core.Idle) {
+        if (StateLineage.GetPreviousState() == core.Idle) {
             SpeedManager.currentSpeed = speed * 0.5f;
         }
         PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
