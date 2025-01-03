@@ -152,4 +152,4 @@ MonoBehaviour:
   pointer: {fileID: 5139857888699833532}
   cursorMoveSpeed: 10
   pointerOscillationSpeed: 2
-  cursorSensetivity: 20
+  cursorSensetivity: 40

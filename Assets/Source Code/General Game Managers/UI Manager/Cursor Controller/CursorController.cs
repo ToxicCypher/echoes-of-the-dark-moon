@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/* Obsolete, replaced with Virtual Mouse. */
+
 public class CursorController : MonoBehaviour
 {
     [Header("Cursor Configuration")]
