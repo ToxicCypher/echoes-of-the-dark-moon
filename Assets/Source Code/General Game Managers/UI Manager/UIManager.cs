@@ -73,7 +73,7 @@ public class UIManager : MonoBehaviour
         /* Always destroy the cursor on UI change. */
         Destroy(cursorInstance);
         cursorInstance = null;
-
+            
         /* Check if we want a cursor again. */
         if (useCursor == true) 
         {
@@ -83,13 +83,13 @@ public class UIManager : MonoBehaviour
             {
 
                 /* Get mouse pointer position in reference to the current root canvas. */
-                Vector2 result = CanvasUtils.GetMousePositionInScreenSpace(rootCanvas);
+                //Vector2 result = CanvasUtils.GetMousePositionInScreenSpace(rootCanvas);
 
                 /* Instance the cursor. */
                 cursorInstance = Instantiate(cursor, rootCanvas.transform);
 
                 /* Set position of the cursor. */
-                cursorInstance.GetComponent<RectTransform>().anchoredPosition = result;
+                //cursorInstance.GetComponent<RectTransform>().anchoredPosition = result;
             }
         }
     }
