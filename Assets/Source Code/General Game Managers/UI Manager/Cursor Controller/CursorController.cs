@@ -38,7 +38,7 @@ public class CursorController : MonoBehaviour
     {
         /* Cursor Animation. */
         float offset = Mathf.PingPong(Time.unscaledTime * pointerOscillationSpeed, 1f) * 2f - 1f;
-        pointer.anchoredPosition = pointerInitialPosition + Vector3.up * (offset * 2);
+        pointer.position = pointerInitialPosition + Vector3.up * (offset * 2);
     }
 
     private void MovePointer()

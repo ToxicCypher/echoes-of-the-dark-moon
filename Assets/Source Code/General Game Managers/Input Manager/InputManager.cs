@@ -39,7 +39,6 @@ public class InputManager : MonoBehaviour
     /* Developer Panel */
     private InputAction debug;
 
-
     private void Update()
     {
 
@@ -222,5 +221,10 @@ public class InputManager : MonoBehaviour
     public ControlScheme GetActiveControlScheme()
     {
         return ControlSchemeUtils.StringToControlScheme(input.currentControlScheme);
+    }
+
+    public PlayerInput GetPlayerInputComponent()
+    {
+        return input;
     }
 }

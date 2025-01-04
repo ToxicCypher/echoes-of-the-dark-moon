@@ -860,6 +860,17 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""e685a464-1329-44bb-b726-a8aa5364f859"",
+                    ""path"": ""<Gamepad>/leftStick"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Controller"",
+                    ""action"": ""Navigate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""5cf6f7f4-d33b-4937-a936-9f24cde37ed0"",
                     ""path"": ""*/{Submit}"",
                     ""interactions"": """",
