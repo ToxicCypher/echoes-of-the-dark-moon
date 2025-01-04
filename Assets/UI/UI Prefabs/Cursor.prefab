@@ -73,7 +73,7 @@ MonoBehaviour:
         m_Action: Stick
         m_Flags: 0
       m_Flags: 0
-    m_Reference: {fileID: -718582972057470821, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+    m_Reference: {fileID: -3198563013282639675, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_LeftButtonAction:
     m_UseReference: 1
     m_Action:
@@ -93,7 +93,7 @@ MonoBehaviour:
         m_Action: Left Button
         m_Flags: 0
       m_Flags: 0
-    m_Reference: {fileID: -5917480423325359436, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+    m_Reference: {fileID: -7048459574410655019, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_MiddleButtonAction:
     m_UseReference: 0
     m_Action:
@@ -149,7 +149,7 @@ MonoBehaviour:
         m_Action: Back Button
         m_Flags: 0
       m_Flags: 0
-    m_Reference: {fileID: -7785599326963369646, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+    m_Reference: {fileID: -4405295557860545776, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
   m_ScrollWheelAction:
     m_UseReference: 0
     m_Action:
