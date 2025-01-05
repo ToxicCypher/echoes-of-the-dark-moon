@@ -38,6 +38,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] public Canvas controlMappingMenuCanvas;
     [SerializeField] public Canvas hudCanvas;
 
+    [Header("UI Input Modules")]
+    [SerializeField] public PlayerInput pauseMenuPlayerInput;
+    [SerializeField] public PlayerInput inventoryMenuPlayerInput;
+    [SerializeField] public PlayerInput settingsMenuPlayerInput;
+    [SerializeField] public PlayerInput controlMappingMenuPlayerInput;
+    [SerializeField] public PlayerInput hudPlayerInput;
+
     [Header("UI Audio Context")]
     [SerializeField] public AmplifiContext sfxContext;
     [SerializeField] public AmplifiContext musicContext;
@@ -91,5 +98,4 @@ public class UIManager : MonoBehaviour
             }
         }
     }
-
 }

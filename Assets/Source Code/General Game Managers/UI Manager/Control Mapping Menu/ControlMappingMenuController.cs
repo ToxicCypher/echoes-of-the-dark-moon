@@ -1,6 +1,7 @@
 using Amplifi;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {

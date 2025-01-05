@@ -7,8 +7,6 @@ public class InputManager : MonoBehaviour
     [Header("General Configuration")]
     [Tooltip("The input action asset used in this game for detecting various player inputs.")]
     [SerializeField] private InputActionAsset asset;
-    [Tooltip("The player input asset. We use this to control the control scheme changes.")]
-    [SerializeField] private PlayerInput input;
 
     /* Action Maps */
     private InputActionMap player;
@@ -216,15 +214,5 @@ public class InputManager : MonoBehaviour
     public void DisableUIActionMap()
     {
         ui.Disable();
-    }
-
-    public ControlScheme GetActiveControlScheme()
-    {
-        return ControlSchemeUtils.StringToControlScheme(input.currentControlScheme);
-    }
-
-    public PlayerInput GetPlayerInputComponent()
-    {
-        return input;
     }
 }

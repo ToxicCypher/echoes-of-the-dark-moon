@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 
 public static class CanvasUtils
 {
@@ -19,6 +20,18 @@ public static class CanvasUtils
 
         /* Return result. */
         return localPoint;
+    }
+
+    public static InputSystemUIInputModule GetUIInputModule(Canvas canvas)
+    {
+        InputSystemUIInputModule module = canvas.GetComponentInChildren<InputSystemUIInputModule>();
+
+        if (module == null)
+        {
+            throw new System.Exception($"Event Systems's InputSystemUIInputModule was not found on a child component of the {canvas.name} cavnas.");
+        }
+
+        return module;
     }
 
 }

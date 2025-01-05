@@ -2,6 +2,7 @@ using Amplifi;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {

@@ -4621,9 +4621,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
-    - target: {fileID: 5653104238625126283, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
-      propertyPath: lockCursor
-      value: 0
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 22.458973
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -9.280553
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.9004307
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.69673276
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.18439493
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.6701532
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.17736045
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

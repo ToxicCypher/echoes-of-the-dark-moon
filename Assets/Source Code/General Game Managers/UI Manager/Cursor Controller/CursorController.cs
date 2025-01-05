@@ -21,13 +21,14 @@ public class CursorController : MonoBehaviour
 
     private void MovePointer()
     {
-        if (PlayerPackage.InputManager.GetActiveControlScheme() == ControlScheme.Keyboard)
-        {
-            if (Mouse.current != null)
-            {
-                cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), 20 * Time.unscaledDeltaTime);
-            }
-        }
+        // i should try getting the scheme change callback working isntead. this is just extra computation.
+        //if (PlayerPackage.InputManager.GetActiveControlScheme() == ControlScheme.Keyboard)
+        //{
+            //if (Mouse.current != null)
+            //{
+            //    cursor.transform.position = Vector3.Lerp(cursor.transform.position, Mouse.current.position.ReadValue(), 20 * Time.unscaledDeltaTime);
+            //}
+        //}
     }
 
 }

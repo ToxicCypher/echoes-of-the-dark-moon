@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using VDM;
 using TMPro;
 using Amplifi;
+using UnityEngine.InputSystem;
 
 public class SettingsMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
