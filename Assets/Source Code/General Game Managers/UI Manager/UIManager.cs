@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Amplifi;
 using System;
+using UnityEngine.InputSystem;
 
 public class UIManager : MonoBehaviour
 {
@@ -82,14 +83,11 @@ public class UIManager : MonoBehaviour
             if (cursorInstance == null)
             {
 
-                /* Get mouse pointer position in reference to the current root canvas. */
-                //Vector2 result = CanvasUtils.GetMousePositionInScreenSpace(rootCanvas);
-
                 /* Instance the cursor. */
                 cursorInstance = Instantiate(cursor, rootCanvas.transform);
 
                 /* Set position of the cursor. */
-                //cursorInstance.GetComponent<RectTransform>().anchoredPosition = result;
+                cursorInstance.GetComponent<RectTransform>().position = Mouse.current.position.ReadValue();
             }
         }
     }
