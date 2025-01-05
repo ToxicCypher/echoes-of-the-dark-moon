@@ -16,8 +16,9 @@ public class CursorController : MonoBehaviour
 
     private void Update()
     {
-        MovePointer();
+        //MovePointer();
     }
+
     private void MovePointer()
     {
         if (PlayerPackage.InputManager.GetActiveControlScheme() == ControlScheme.Keyboard)
