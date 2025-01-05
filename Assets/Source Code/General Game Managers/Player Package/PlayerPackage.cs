@@ -1,4 +1,3 @@
-using Cinemachine;
 using UnityEngine;
 using Items;
 using VDM;
@@ -6,7 +5,7 @@ using VDM;
 public class PlayerPackage : MonoBehaviour
 {
     /* Singleton */
-    public static PlayerPackage Instance { get; private set; }
+    public PlayerPackage Instance { get; private set; }
 
     [Header("Monobehaviours")]
     [SerializeField] private GameManager GameManagerRef;

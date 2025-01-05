@@ -1,22 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /* Obsolete, replaced with Virtual Mouse. */
 
 public class CursorController : MonoBehaviour
 {
     [Header("Cursor Configuration")]
-    [Tooltip("RectTransform that follows the cursor.")]
+    [Tooltip("RectTransform that follows the hardware cursor.")]
     [SerializeField] private RectTransform cursor;
-
 
     private void OnEnable()
     {
+
     }
 
     private void Update()
     {
-        //MovePointer();
+        // check if hardware mouse has moved. If it has, hide the software cursor and show the hardware cursor.
     }
 
     private void MovePointer()

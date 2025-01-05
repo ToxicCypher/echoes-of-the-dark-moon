@@ -99,12 +99,13 @@ public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointer
 
     void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
     {
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
     }
 
     void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
     {
-
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
     }
 
 }

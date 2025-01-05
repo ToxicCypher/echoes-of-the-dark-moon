@@ -3,6 +3,7 @@ using UnityEngine;
 using Amplifi;
 using System;
 using UnityEngine.InputSystem;
+using Unity.VisualScripting;
 
 public class UIManager : MonoBehaviour
 {
@@ -37,13 +38,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] public Canvas settingsMenuCanvas;
     [SerializeField] public Canvas controlMappingMenuCanvas;
     [SerializeField] public Canvas hudCanvas;
-
-    [Header("UI Input Modules")]
-    [SerializeField] public PlayerInput pauseMenuPlayerInput;
-    [SerializeField] public PlayerInput inventoryMenuPlayerInput;
-    [SerializeField] public PlayerInput settingsMenuPlayerInput;
-    [SerializeField] public PlayerInput controlMappingMenuPlayerInput;
-    [SerializeField] public PlayerInput hudPlayerInput;
 
     [Header("UI Audio Context")]
     [SerializeField] public AmplifiContext sfxContext;
@@ -94,7 +88,13 @@ public class UIManager : MonoBehaviour
                 cursorInstance = Instantiate(cursor, rootCanvas.transform);
 
                 /* Set position of the cursor. */
-                cursorInstance.GetComponent<RectTransform>().position = Mouse.current.position.ReadValue();
+                RectTransform cursorGraphicRect = cursorInstance.GetComponent<RectTransform>();
+
+                if (cursorGraphicRect != null )
+                {
+                    InputSystem.Update();
+                    cursorGraphicRect.position = Mouse.current.position.ReadValue();
+                }
             }
         }
     }

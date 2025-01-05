@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+
     [Header("General Configuration")]
     [Tooltip("The input action asset used in this game for detecting various player inputs.")]
     [SerializeField] private InputActionAsset asset;
@@ -36,11 +37,6 @@ public class InputManager : MonoBehaviour
 
     /* Developer Panel */
     private InputAction debug;
-
-    private void Update()
-    {
-
-    }
 
     private void Awake()
     {
@@ -215,4 +211,5 @@ public class InputManager : MonoBehaviour
     {
         ui.Disable();
     }
+
 }

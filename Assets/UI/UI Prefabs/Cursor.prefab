@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7450667423284789014}
   - component: {fileID: 7895706834385919871}
-  - component: {fileID: 3178986056931121723}
   m_Layer: 5
   m_Name: Cursor
   m_TagString: Untagged
@@ -163,19 +162,6 @@ MonoBehaviour:
       m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
---- !u!114 &3178986056931121723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5350859405878715815}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 478dacad39bc2804d89a450453f1d9bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cursor: {fileID: 870521779577667591}
 --- !u!1 &5693978066816743121
 GameObject:
   m_ObjectHideFlags: 0
