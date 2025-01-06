@@ -60,7 +60,7 @@ public class DeveloperPanelController: MonoBehaviour
 
     public void DrawCurrentControlScheme()
     {
-        //controlScheme.text = PlayerPackage.InputManager.GetActiveControlScheme().ToString();
+        controlScheme.text = "";
     }
 
 }

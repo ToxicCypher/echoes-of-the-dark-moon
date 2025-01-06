@@ -1,6 +1,8 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Users;
 
 public class InputManager : MonoBehaviour
 {
@@ -211,5 +213,4 @@ public class InputManager : MonoBehaviour
     {
         ui.Disable();
     }
-
 }

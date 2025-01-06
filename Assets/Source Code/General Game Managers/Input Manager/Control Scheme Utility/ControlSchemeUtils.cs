@@ -1,3 +1,6 @@
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+
 public static class ControlSchemeUtils
 {
 

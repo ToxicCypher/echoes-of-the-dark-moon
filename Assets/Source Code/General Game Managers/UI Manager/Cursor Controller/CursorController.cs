@@ -18,6 +18,8 @@ public class CursorController : MonoBehaviour
     private void Update()
     {
         // check if hardware mouse has moved. If it has, hide the software cursor and show the hardware cursor.
+        // KEEP WATCHING VIDEO TUTORIAL. 
+        // I WANT TO MOVE TOGGLE CURSOR LOGIC HERE.
     }
 
     private void MovePointer()
