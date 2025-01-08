@@ -4,10 +4,9 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class InventoryMenuController : MonoBehaviour, IUserInterface
 {
     [Header("Inventory Display Configuration")]
     [Tooltip("The name of the actively hovered inventory item will be output to this TMPro component.")]
@@ -84,9 +83,19 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
         }
     }
 
-    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
+    void RestoreFirstSelected()
     {
-        int index = GetInventoryIndexAtCursor(eventData);
+        EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
+    }
+
+    void DeselectCurrentElement()
+    {
+        EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void OnPointerEnter(PointerEventData data)
+    {
+        int index = GetInventoryIndexAtCursor(data);
 
         /* Don't attempt to retrieve item information if the pointer event rect was not in the inventory list. */
         if (index == -1) { return; }
@@ -97,28 +106,22 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
         {
             inventoryItemTitle.text = item.name;
             inventoryItemDescription.text = item.definition.description;
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
         }
-        else 
+        else
         {
             inventoryItemTitle.text = "";
             inventoryItemDescription.text = "";
         }
     }
 
-    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
+    public void OnPointerExit(PointerEventData data)
     {
         inventoryItemTitle.text = "";
         inventoryItemDescription.text = "";
     }
 
-    void RestoreFirstSelected()
+    public void OnSelect(BaseEventData data)
     {
-        EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
-    }
 
-    void DeselectCurrentElement()
-    {
-        EventSystem.current.SetSelectedGameObject(null);
     }
 }

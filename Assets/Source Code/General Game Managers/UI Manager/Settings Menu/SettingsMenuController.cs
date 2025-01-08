@@ -4,9 +4,8 @@ using UnityEngine.UI;
 using VDM;
 using TMPro;
 using Amplifi;
-using UnityEngine.InputSystem;
 
-public class SettingsMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SettingsMenuController : MonoBehaviour, IUserInterface
 {
     [Header("Settings Components")]
     [SerializeField] private Slider musicVolumeSlider;
@@ -91,19 +90,6 @@ public class SettingsMenuController : MonoBehaviour, IPointerEnterHandler, IPoin
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
     }
 
-    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
-    {
-        TextMeshProUGUI temp;
-        if (eventData.pointerEnter.gameObject.TryGetComponent<TextMeshProUGUI>(out temp)) { return; }
-
-        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-    }
-
-    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
-    {
-
-    }
-
     void RestoreFirstSelected()
     {
         EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
@@ -112,6 +98,21 @@ public class SettingsMenuController : MonoBehaviour, IPointerEnterHandler, IPoin
     void DeselectCurrentElement()
     {
         EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void OnPointerEnter(PointerEventData data)
+    {
+
+    }
+
+    public void OnPointerExit(PointerEventData data)
+    {
+
+    }
+
+    public void OnSelect(BaseEventData data)
+    {
+
     }
 
 }

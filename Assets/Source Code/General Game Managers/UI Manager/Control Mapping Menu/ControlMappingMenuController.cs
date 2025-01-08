@@ -1,9 +1,8 @@
 using Amplifi;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
-public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ControlMappingMenuController : MonoBehaviour, IUserInterface
 {
 
     /* TODO
@@ -42,16 +41,6 @@ public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler,
         UIRegistry.SetRegisterData(ui: gameObject);
     }
 
-    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
-    {
-        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-    }
-
-    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
-    {
-
-    }
-
     void RestoreFirstSelected()
     {
         EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
@@ -60,6 +49,21 @@ public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler,
     void DeselectCurrentElement()
     {
         EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void OnPointerEnter(PointerEventData data)
+    {
+
+    }
+
+    public void OnPointerExit(PointerEventData data)
+    {
+
+    }
+
+    public void OnSelect(BaseEventData data)
+    {
+
     }
 
 }

@@ -7,6 +7,7 @@ public static class UIRegistry
     /* The Register <ui name, active> */
     private static Dictionary<GameObject, UIRegisterData> register = new Dictionary<GameObject, UIRegisterData>() { };
     private static GameObject previous = null;
+    private static GameObject current = null;
 
     public static void SetRegisterData(GameObject ui, List<GameObject> children = null, GameObject parent = null, string lastFocusedObject = null)
     {
@@ -22,9 +23,14 @@ public static class UIRegistry
         }
     }
 
-    public static GameObject GetPreviousUIName()
+    public static GameObject GetPreviousUI()
     {
         return previous;
+    }
+
+    public static GameObject GetCurrentUI()
+    {
+        return current;
     }
 
     public static UIRegisterData GetRegisterData(GameObject ui)
@@ -94,6 +100,7 @@ public static class UIRegistry
                         {
                             Deactivate(key);
                             ui.SetActive(true);
+                            current = ui;
                             register[ui].active = true;
                             if (register[ui].stopMovement)
                             {
@@ -105,6 +112,7 @@ public static class UIRegistry
                 else
                 {
                     ui.SetActive(true);
+                    current = ui;
                     register[ui].active = true;
                     if (register[ui].stopMovement)
                     {

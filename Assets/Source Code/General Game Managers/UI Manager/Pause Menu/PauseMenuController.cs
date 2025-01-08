@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
-public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class PauseMenuController : MonoBehaviour, IUserInterface
 {
 
     private void OnEnable()
@@ -105,17 +105,6 @@ public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointer
         ));
     }
 
-    void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
-    {
-        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
-        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
-    }
-
-    void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
-    {
-        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
-    }
-
     void RestoreFirstSelected()
     {
         EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
@@ -124,6 +113,21 @@ public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointer
     void DeselectCurrentElement()
     {
         EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void OnPointerEnter(PointerEventData data)
+    {
+
+    }
+
+    public void OnPointerExit(PointerEventData data)
+    {
+
+    }
+
+    public void OnSelect(BaseEventData data)
+    {
+
     }
 
 }
