@@ -11,10 +11,18 @@ public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler,
      * Update the input prompt.
      */
 
+    private void Start()
+    {
+        /* Subscribe to delegates. */
+        CursorHandler.onUsingControllerInUI = RestoreFirstSelected;
+        CursorHandler.onUsingControllerInUI += RestoreFirstSelected;
+        CursorHandler.onUsingMouseInUI -= DeselectCurrentElement;
+        CursorHandler.onUsingMouseInUI += DeselectCurrentElement;
+    }
+
     private void OnEnable()
     {
-        /* Since we are not using a controller (currently) block navigation events. */
-        EventSystem.current.sendNavigationEvents = false;
+        EventSystem.current.sendNavigationEvents = true;
     }
 
     private void Update()
@@ -42,6 +50,16 @@ public class ControlMappingMenuController : MonoBehaviour, IPointerEnterHandler,
     void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
     {
 
+    }
+
+    void RestoreFirstSelected()
+    {
+        EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
+    }
+
+    void DeselectCurrentElement()
+    {
+        EventSystem.current.SetSelectedGameObject(null);
     }
 
 }

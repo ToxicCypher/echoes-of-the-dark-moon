@@ -19,8 +19,7 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
 
     private void OnEnable()
     {
-        /* Since we are not using a controller (currently) block navigation events. */
-        EventSystem.current.sendNavigationEvents = false;
+        EventSystem.current.sendNavigationEvents = true;
 
         PopulateInventory();
     }
@@ -30,6 +29,10 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
         /* (Re)Subscribe to delegates. */
         PlayerPackage.InventoryManager.onInventoryUpdate -= PopulateInventory;
         PlayerPackage.InventoryManager.onInventoryUpdate += PopulateInventory;
+        CursorHandler.onUsingControllerInUI = RestoreFirstSelected;
+        CursorHandler.onUsingControllerInUI += RestoreFirstSelected;
+        CursorHandler.onUsingMouseInUI -= DeselectCurrentElement;
+        CursorHandler.onUsingMouseInUI += DeselectCurrentElement;
     }
 
     private void Update()
@@ -107,5 +110,15 @@ public class InventoryMenuController : MonoBehaviour, IPointerEnterHandler, IPoi
     {
         inventoryItemTitle.text = "";
         inventoryItemDescription.text = "";
+    }
+
+    void RestoreFirstSelected()
+    {
+        EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
+    }
+
+    void DeselectCurrentElement()
+    {
+        EventSystem.current.SetSelectedGameObject(null);
     }
 }

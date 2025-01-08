@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DeveloperPanelController: MonoBehaviour
 {
@@ -12,6 +13,12 @@ public class DeveloperPanelController: MonoBehaviour
     [SerializeField] private TextMeshProUGUI gameState;
     [SerializeField] private TextMeshProUGUI moveInputAverage;
     [SerializeField] private TextMeshProUGUI controlScheme;
+
+    private void Start()
+    {
+        /* Subscribe to delegates. */
+        PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += DrawCurrentControlScheme;
+    }
 
     private void Update()
     {
@@ -27,7 +34,6 @@ public class DeveloperPanelController: MonoBehaviour
     {
         /* Draw Less Urgent Info Here. */
         DrawGameState();
-        DrawCurrentControlScheme();
     }
 
     private void DrawStateHistory()
@@ -58,9 +64,9 @@ public class DeveloperPanelController: MonoBehaviour
         }
     }
 
-    public void DrawCurrentControlScheme()
+    private void DrawCurrentControlScheme(PlayerInput input)
     {
-        controlScheme.text = "";
+        controlScheme.text = input.currentControlScheme;
     }
 
 }

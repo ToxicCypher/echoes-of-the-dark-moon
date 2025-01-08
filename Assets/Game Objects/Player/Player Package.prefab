@@ -1853,7 +1853,7 @@ Transform:
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
   m_LocalRotation: {x: -0.18439493, y: 0.6701532, z: -0.17736045, w: -0.69673276}
-  m_LocalPosition: {x: 22.458973, y: -9.280553, z: -4.9004307}
+  m_LocalPosition: {x: 22.33242, y: 2.8, z: -5.720236}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2628,7 +2628,6 @@ GameObject:
   - component: {fileID: 8821595857617579304}
   - component: {fileID: 3442025011976098633}
   - component: {fileID: 2978477635158049645}
-  - component: {fileID: 38782132469546352}
   m_Layer: 5
   m_Name: Settings Menu
   m_TagString: Untagged
@@ -2753,36 +2752,6 @@ MonoBehaviour:
   ambienceVolumeText: {fileID: 8286776783589249121}
   screenBrightnessText: {fileID: 2029716997007977653}
   resolutionText: {fileID: 2339705426926930948}
---- !u!114 &38782132469546352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1161129730540688615}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 504824871834726498}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: UI
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &1211058773883866611
 GameObject:
   m_ObjectHideFlags: 0
@@ -4481,7 +4450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 2818193626027706422}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &504824871834726498
@@ -4822,6 +4791,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4385370284912800260}
   - component: {fileID: 5653104238625126283}
+  - component: {fileID: 5951510042546352736}
+  - component: {fileID: 5182343536134227263}
   m_Layer: 0
   m_Name: Input Manager
   m_TagString: Untagged
@@ -4857,7 +4828,53 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   asset: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  lockCursor: 0
+  input: {fileID: 5182343536134227263}
+--- !u!114 &5951510042546352736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512594668473400196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478dacad39bc2804d89a450453f1d9bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lockCursor: 1
+  cursorGraphic: {fileID: 2800000, guid: d50f5d3ab94c0e749858bd1e62c86313, type: 3}
+  cursorHotspotOffset: {x: 0, y: 0}
+  showCursor: 1
+--- !u!114 &5182343536134227263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2512594668473400196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
+  m_NotificationBehavior: 3
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &2523233059488031659
 GameObject:
   m_ObjectHideFlags: 0
@@ -6374,7 +6391,6 @@ GameObject:
   - component: {fileID: 8163090483193608181}
   - component: {fileID: 4561486433023762857}
   - component: {fileID: 7561319524076021763}
-  - component: {fileID: 8319653203758459678}
   m_Layer: 5
   m_Name: Inventory Menu
   m_TagString: Untagged
@@ -6492,36 +6508,6 @@ MonoBehaviour:
   - {fileID: 4247791543210154873}
   - {fileID: 1773599086664109742}
   - {fileID: 2493193798998470426}
---- !u!114 &8319653203758459678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3403796016351311444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 7714678243220481925}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: UI
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &3449550558927402959
 GameObject:
   m_ObjectHideFlags: 0
@@ -8666,7 +8652,6 @@ GameObject:
   - component: {fileID: 8137627437690520495}
   - component: {fileID: 6737931419017524792}
   - component: {fileID: 7655247918267547056}
-  - component: {fileID: 2102945029774453458}
   m_Layer: 5
   m_Name: Pause Menu
   m_TagString: Untagged
@@ -8772,36 +8757,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6681da8ab655e42be38a236769c30f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2102945029774453458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4030687416452240161}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 3563188297760260452}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: UI
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &4038666006136520013
 GameObject:
   m_ObjectHideFlags: 0
@@ -11657,7 +11612,6 @@ GameObject:
   - component: {fileID: 6410887646539109127}
   - component: {fileID: 5182546960727891845}
   - component: {fileID: 7834883936043080547}
-  - component: {fileID: 8917857855893167383}
   m_Layer: 5
   m_Name: Control Mapping Menu
   m_TagString: Untagged
@@ -11776,36 +11730,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
---- !u!114 &8917857855893167383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4703014590730441017}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 8001875767474330942}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: UI
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &4704548816277168743
 GameObject:
   m_ObjectHideFlags: 0
@@ -12529,22 +12453,11 @@ MonoBehaviour:
   exit: {fileID: 8300000, guid: 8407565c0071bf244b4a158e3d8f5d08, type: 3}
   tick: {fileID: 8300000, guid: 9786554109975ff4c8020403a33c2c5d, type: 3}
   menuAudio: {fileID: 8300000, guid: 8e96fd004051caf4f8ec94e46a97263d, type: 3}
-  pauseMenuCanvas: {fileID: 8091247694291721812}
-  inventoryMenuCanvas: {fileID: 8163090483193608181}
-  settingsMenuCanvas: {fileID: 6254143117145562935}
-  controlMappingMenuCanvas: {fileID: 6652879476215243197}
-  hudCanvas: {fileID: 6455104074475673891}
-  pauseMenuPlayerInput: {fileID: 2102945029774453458}
-  inventoryMenuPlayerInput: {fileID: 8319653203758459678}
-  settingsMenuPlayerInput: {fileID: 38782132469546352}
-  controlMappingMenuPlayerInput: {fileID: 8917857855893167383}
-  hudPlayerInput: {fileID: 7778802801414177313}
   sfxContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
   musicContext: {fileID: 11400000, guid: 166fe88db3e564146b519ad911f0edd9, type: 2}
   ambienceContext: {fileID: 11400000, guid: bfedb49f2bbd8fb49b71123474fed18f, type: 2}
   menuTransitionDuration: 1
   exitGameTransitionDuration: 2.5
-  cursor: {fileID: 5350859405878715815, guid: fc56dd448b83f2446995e93dec8fc7a4, type: 3}
 --- !u!1 &5037426083344146461
 GameObject:
   m_ObjectHideFlags: 0
@@ -12893,7 +12806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 7854809940102885413}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &8001875767474330942
@@ -14737,7 +14650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 3692563266257958066}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &7714678243220481925
@@ -17379,7 +17292,6 @@ GameObject:
   - component: {fileID: 4895596385403185714}
   - component: {fileID: 1350145740880205829}
   - component: {fileID: 5325217223667302138}
-  - component: {fileID: 7778802801414177313}
   m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
@@ -17494,36 +17406,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6901764758156810920}
   m_CullTransparentMesh: 1
---- !u!114 &7778802801414177313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6901764758156810920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 90a9e1e9ddd4c2347812658df6ce1730, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 5188070155000680375}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: UI
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &6917258172169318675
 GameObject:
   m_ObjectHideFlags: 0
@@ -20985,7 +20867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 3553952471840695258}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!114 &3563188297760260452

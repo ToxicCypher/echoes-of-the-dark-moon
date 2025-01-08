@@ -2,18 +2,26 @@ using Amplifi;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
 
     private void OnEnable()
     {
-        /* Since we are not using a controller (currently) block navigation events. */
-        EventSystem.current.sendNavigationEvents = false;
+        EventSystem.current.sendNavigationEvents = true;
 
         /* Enable UI Controls */
         PlayerPackage.UIManager.scapeScene.SetActive(true);
+    }
+
+    private void Start()
+    {
+        /* Subscribe to delegates. */
+        CursorHandler.onUsingControllerInUI = RestoreFirstSelected;
+        CursorHandler.onUsingControllerInUI += RestoreFirstSelected;
+        CursorHandler.onUsingMouseInUI -= DeselectCurrentElement;
+        CursorHandler.onUsingMouseInUI += DeselectCurrentElement;
     }
 
     private void Update()
@@ -106,6 +114,16 @@ public class PauseMenuController : MonoBehaviour, IPointerEnterHandler, IPointer
     void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
     {
         if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+    }
+
+    void RestoreFirstSelected()
+    {
+        EventSystem.current.SetSelectedGameObject(EventSystem.current.firstSelectedGameObject);
+    }
+
+    void DeselectCurrentElement()
+    {
+        EventSystem.current.SetSelectedGameObject(null);
     }
 
 }

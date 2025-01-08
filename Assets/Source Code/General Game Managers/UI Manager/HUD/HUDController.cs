@@ -13,7 +13,6 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
-        /* Since we are not using a controller (currently) block navigation events. */
         EventSystem.current.sendNavigationEvents = false;
 
         PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;

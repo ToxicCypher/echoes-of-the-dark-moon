@@ -1,8 +1,6 @@
 using System;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Users;
 
 public class InputManager : MonoBehaviour
 {
@@ -10,14 +8,12 @@ public class InputManager : MonoBehaviour
     [Header("General Configuration")]
     [Tooltip("The input action asset used in this game for detecting various player inputs.")]
     [SerializeField] private InputActionAsset asset;
+    [Tooltip("The Player Input used to detect control scheme changes.")]
+    [SerializeField] private PlayerInput input;
 
     /* Action Maps */
     private InputActionMap player;
     private InputActionMap ui;
-
-    [Header("Digital Cursor Configuration")]
-    [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
-    [SerializeField] private bool lockCursor;
     
     /* Player Control */
     private InputAction move;
@@ -42,13 +38,6 @@ public class InputManager : MonoBehaviour
 
     private void Awake()
     {
-        /* Lock the cursor the screen if specified. */
-        if (lockCursor)
-        {
-            Cursor.lockState = CursorLockMode.Confined;
-            Cursor.visible = false;
-        }
-
         /* Initialize input system(s). */
         player = asset.FindActionMap("Player", true);
         ui = asset.FindActionMap("UI", true);
@@ -212,5 +201,17 @@ public class InputManager : MonoBehaviour
     public void DisableUIActionMap()
     {
         ui.Disable();
+    }
+
+    public PlayerInput GetPlayerInputComponent()
+    {
+        return input;
+    }
+
+    public ControlScheme GetActiveControlScheme()
+    {
+        string scheme = input.currentControlScheme;
+        ControlScheme active = ControlSchemeUtils.StringToControlScheme(scheme);
+        return active;
     }
 }

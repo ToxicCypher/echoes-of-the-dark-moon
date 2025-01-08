@@ -32,13 +32,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] public AudioClip tick;
     [SerializeField] public AudioClip menuAudio;
 
-    [Header("UI Canvases")]
-    [SerializeField] public Canvas pauseMenuCanvas;
-    [SerializeField] public Canvas inventoryMenuCanvas;
-    [SerializeField] public Canvas settingsMenuCanvas;
-    [SerializeField] public Canvas controlMappingMenuCanvas;
-    [SerializeField] public Canvas hudCanvas;
-
     [Header("UI Audio Context")]
     [SerializeField] public AmplifiContext sfxContext;
     [SerializeField] public AmplifiContext musicContext;
@@ -48,19 +41,14 @@ public class UIManager : MonoBehaviour
     [SerializeField] public float menuTransitionDuration;
     [SerializeField] public float exitGameTransitionDuration;
 
-    [Header("Cursor Configuration")]
-    [Tooltip("A reference to the game object containing the Cursor Controller script.")]
-    [SerializeField] private GameObject cursor;
-    private GameObject cursorInstance;
-
     private void Awake()
     {
         /* Build register when the game starts. Duplicate entries are ignored. */
-        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false, useCursor: false, rootCanvas: hudCanvas));
-        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu }, parent: hud, rootCanvas: pauseMenuCanvas));
-        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false, rootCanvas: inventoryMenuCanvas));
-        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu, rootCanvas: settingsMenuCanvas));
-        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu, rootCanvas: controlMappingMenuCanvas));
+        UIRegistry.Add(hud, new UIRegisterData(children: new List<GameObject>() { pauseMenu, inventoryMenu }, parent: null, stopMovement: false));
+        UIRegistry.Add(pauseMenu, new UIRegisterData(children: new List<GameObject>() { settingsMenu }, parent: hud));
+        UIRegistry.Add(inventoryMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: hud, stopMovement: false));
+        UIRegistry.Add(settingsMenu, new UIRegisterData(children: new List<GameObject>() { controlMappingMenu }, parent: pauseMenu));
+        UIRegistry.Add(controlMappingMenu, new UIRegisterData(children: new List<GameObject>() { }, parent: settingsMenu));
     }
 
     private void OnEnable()
@@ -69,33 +57,4 @@ public class UIManager : MonoBehaviour
         UIRegistry.Activate(hud);
     }
 
-    public void ToggleCursor(bool useCursor, Canvas rootCanvas)
-    {
-
-        /* Always destroy the cursor on UI change. */
-        Destroy(cursorInstance);
-        cursorInstance = null;
-            
-        /* Check if we want a cursor again. */
-        if (useCursor == true) 
-        {
-            
-            /* Cursor instance should always be null when we get here. */
-            if (cursorInstance == null)
-            {
-
-                /* Instance the cursor. */
-                cursorInstance = Instantiate(cursor, rootCanvas.transform);
-
-                /* Set position of the cursor. */
-                RectTransform cursorGraphicRect = cursorInstance.GetComponent<RectTransform>();
-
-                if (cursorGraphicRect != null )
-                {
-                    InputSystem.Update();
-                    cursorGraphicRect.position = Mouse.current.position.ReadValue();
-                }
-            }
-        }
-    }
 }
