@@ -65,7 +65,14 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
         int index = inventorySlots.IndexOf(current);
         return index;
     }
-    
+
+    private int GetInventoryIndexAtCursor(BaseEventData eventData)
+    {
+        RectTransform current = eventData.selectedObject.gameObject.GetComponent<RectTransform>();
+        int index = inventorySlots.IndexOf(current);
+        return index;
+    }
+
     private void PopulateInventory()
     {
         List<Item> inventoryItems = PlayerPackage.InventoryManager.GetAllInventoryItems();
@@ -122,6 +129,22 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
 
     public void OnSelect(BaseEventData data)
     {
+        int index = GetInventoryIndexAtCursor(data);
 
+        /* Don't attempt to retrieve item information if the pointer event rect was not in the inventory list. */
+        if (index == -1) { return; }
+
+        Item item = PlayerPackage.InventoryManager.GetInventoryItemByInventoryIndex(index);
+
+        if (item != null)
+        {
+            inventoryItemTitle.text = item.name;
+            inventoryItemDescription.text = item.definition.description;
+        }
+        else
+        {
+            inventoryItemTitle.text = "";
+            inventoryItemDescription.text = "";
+        }
     }
 }
