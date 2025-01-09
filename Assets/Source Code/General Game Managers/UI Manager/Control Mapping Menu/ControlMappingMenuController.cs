@@ -61,7 +61,17 @@ public class ControlMappingMenuController : MonoBehaviour, IUserInterface
 
     }
 
+    public void OnPointerClick(PointerEventData data)
+    {
+
+    }
+
     public void OnSelect(BaseEventData data)
+    {
+
+    }
+
+    public void OnSubmit(BaseEventData data)
     {
 
     }

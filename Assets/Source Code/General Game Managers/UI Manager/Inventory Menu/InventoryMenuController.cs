@@ -127,6 +127,11 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
         inventoryItemDescription.text = "";
     }
 
+    public void OnPointerClick(PointerEventData data)
+    {
+
+    }
+
     public void OnSelect(BaseEventData data)
     {
         int index = GetInventoryIndexAtCursor(data);
@@ -146,5 +151,10 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
             inventoryItemTitle.text = "";
             inventoryItemDescription.text = "";
         }
+    }
+
+    public void OnSubmit(BaseEventData data)
+    {
+
     }
 }
