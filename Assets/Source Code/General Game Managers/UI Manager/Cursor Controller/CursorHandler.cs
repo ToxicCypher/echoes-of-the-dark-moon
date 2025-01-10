@@ -1,6 +1,14 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
+
+/* TODO
+ * - Schema change cooldown. 
+ *  - when scheme changes, update the cursor.
+ *  - block continuous changes / set cooldown timer.
+ *  - when timer completes, poll the current scheme and switch to it if not current.
+ */
 
 public class CursorHandler : MonoBehaviour
 {
@@ -17,8 +25,12 @@ public class CursorHandler : MonoBehaviour
     [SerializeField] private Texture2D cursorGraphic;
     [Tooltip("The offset from the center of the cursor where the cursor pointer is, A.K.A. 'hotspot'.")]
     [SerializeField] private Vector2 cursorHotspotOffset;
-    [Tooltip("Toggle the visibility of the devices cursor at run-time.")]
-    [SerializeField] private bool showCursor;
+    [SerializeField] private bool canShowCursor = false;
+
+    [Header("Cursor Control Scheme Parameters")]
+    [Tooltip("Time in which the control scheme will not affect the cursor behavior.")]
+    [SerializeField] private float cooldown;
+    private bool cooling = false;
 
     private void OnEnable()
     {
@@ -26,7 +38,19 @@ public class CursorHandler : MonoBehaviour
         PlayerPackage.InputManager.GetPlayerInputComponent().SwitchCurrentControlScheme(ControlSchemeUtils.ControlSchemeToString(ControlScheme.Controller));
 
         /* Subscribe to events. */
+        PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged -= ToggleCursor;
         PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += ToggleCursor;
+
+        PlayerPackage.GameManager.onPause -= () => { SetSoftwareCursorAvailable(); };
+        PlayerPackage.GameManager.onPause += () => { SetSoftwareCursorAvailable(); };
+        PlayerPackage.GameManager.onViewingInventory -= () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onViewingInventory += () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onDefault -= () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onDefault += () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onCutScene -= () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onCutScene += () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onGameOver -= () => { SetSoftwareCursorUnavailable(); };
+        PlayerPackage.GameManager.onGameOver += () => { SetSoftwareCursorUnavailable(); };
     }
 
     private void Start()
@@ -37,19 +61,19 @@ public class CursorHandler : MonoBehaviour
             Cursor.lockState = CursorLockMode.Confined;
         }
 
-        /* Show the cursor if specified. */
-        Cursor.visible = showCursor;
-
         /* Set the cursor graphic. */
         if (cursorGraphic != null)
         {
             Cursor.SetCursor(cursorGraphic, cursorHotspotOffset, CursorMode.Auto);
         }
 
+        /* Initially set cursor visability. */
+        Cursor.visible = false;
     }
 
     public void ToggleCursor(PlayerInput input)
     {
+        /* Detect control scheme and handle accordingly. */
         ControlScheme scheme = ControlSchemeUtils.StringToControlScheme(input.currentControlScheme);
         switch (scheme)
         {
@@ -64,4 +88,17 @@ public class CursorHandler : MonoBehaviour
         }
     }
 
+    private void SetSoftwareCursorUnavailable()
+    {
+        Cursor.visible = false;
+    }
+
+    private void SetSoftwareCursorAvailable()
+    {
+        ControlScheme scheme = PlayerPackage.InputManager.GetActiveControlScheme();
+        if (scheme == ControlScheme.Keyboard)
+        {
+            Cursor.visible = true;
+        }
+    }
 }

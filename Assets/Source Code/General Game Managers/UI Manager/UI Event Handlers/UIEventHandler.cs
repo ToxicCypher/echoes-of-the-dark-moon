@@ -11,7 +11,6 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /* OnPointerEnter */
     void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
     {
-        Debug.Log("OnPointerEnter");
         /* Base Logic. */
         TextMeshProUGUI temp;
         if (eventData.pointerEnter.gameObject.TryGetComponent<TextMeshProUGUI>(out temp)) { return; }
@@ -24,7 +23,6 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /* OnPointerExit */
     void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
     {
-        Debug.Log("OnPointerExit");
         /* Base Logic. */
 
         /* Route to UI. */
@@ -34,8 +32,6 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /* OnPointerClick */
     void IPointerClickHandler.OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log("OnPointerClick");
-
         /* Base Logic. */
         if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
@@ -47,8 +43,6 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /* OnSelect */
     void ISelectHandler.OnSelect(BaseEventData eventData)
     {
-        Debug.Log("OnSelect");
-
         /* Base Logic. */
         if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
@@ -60,8 +54,6 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     /* OnSubmit */
     void ISubmitHandler.OnSubmit(BaseEventData eventData)
     {
-        Debug.Log("OnSubmit");
-
         /* Base Logic. */
         if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
         AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);

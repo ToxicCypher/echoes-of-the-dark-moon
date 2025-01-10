@@ -41,12 +41,14 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
         {
             UIRegistry.Activate(PlayerPackage.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+            PlayerPackage.GameManager.SetGameState(GameState.Default);
             return;
         }
         else if (PlayerPackage.InputManager.GetButtonPress(InputType.Start))
         {
             UIRegistry.Activate(PlayerPackage.UIManager.hud);
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+            PlayerPackage.GameManager.SetGameState(GameState.Default);
             return;
         }
     }

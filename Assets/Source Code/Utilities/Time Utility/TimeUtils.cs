@@ -22,15 +22,15 @@ public static class TimeUtils
         return time;
     }
 
-    public static IEnumerator GenericTimer(float duration, System.Action<bool> callback)
+    public static IEnumerator GenericTimer(float duration, System.Action callback)
     {
-        yield return new WaitForSeconds(duration);
-        callback(true);
+        yield return new WaitForSecondsRealtime(duration);
+        callback();
     }
 
     public static IEnumerator TimeToLive(GameObject target, float duration)
     {
-        yield return new WaitForSeconds(duration + 10.0f);
+        yield return new WaitForSecondsRealtime(duration + 10.0f);
         GameObject.Destroy(target);
     }
 
