@@ -36,6 +36,10 @@ public class UIEventHandler: MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     {
         Debug.Log("OnPointerClick");
 
+        /* Base Logic. */
+        if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+        AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
+
         /* Route to UI. */
         UIRegistry.GetCurrentUI().GetComponent<IUserInterface>().OnPointerClick(eventData);
     }

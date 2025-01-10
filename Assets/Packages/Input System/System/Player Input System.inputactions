@@ -490,24 +490,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Submit",
-                    "type": "Button",
-                    "id": "36fc5ee0-aaa9-46ea-8e7b-93e86be871b7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Cancel",
-                    "type": "Button",
-                    "id": "ecfcd2c0-602e-4f3e-82d6-5dcf47f01080",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Point",
                     "type": "PassThrough",
                     "id": "6f5c2316-2bed-4ab9-a484-792253c7780c",
@@ -535,37 +517,10 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "MiddleClick",
-                    "type": "PassThrough",
-                    "id": "2b5ec515-76b9-4471-b9cb-496fc436f0b2",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "ScrollWheel",
-                    "type": "PassThrough",
-                    "id": "8b0f7cc6-9b3d-4a58-b2af-c9366aa1f2d6",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TrackedDevicePosition",
-                    "type": "PassThrough",
-                    "id": "56ebca92-e804-4581-96fd-0630743fb4df",
-                    "expectedControlType": "Vector3",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TrackedDeviceOrientation",
-                    "type": "PassThrough",
-                    "id": "239981d3-d5b1-49dd-878b-d0c367ca91ed",
-                    "expectedControlType": "Quaternion",
+                    "name": "Submit",
+                    "type": "Button",
+                    "id": "ba6fbf62-6588-4c33-b570-b966035f98a2",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -706,28 +661,6 @@
                 },
                 {
                     "name": "",
-                    "id": "39e92edd-f635-4442-b38f-039f3c771827",
-                    "path": "<Gamepad>/buttonSouth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Controller",
-                    "action": "LeftClick",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6f3c7433-e268-4cd5-9964-891d1b7f868f",
-                    "path": "<Mouse>/scroll",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse;Keyboard",
-                    "action": "ScrollWheel",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "aaaf4ed2-1a9a-4739-91b4-51999239df34",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",
@@ -750,34 +683,12 @@
                 },
                 {
                     "name": "",
-                    "id": "25bc5aa2-a1c7-41a8-86ae-21ab14363dc6",
-                    "path": "<Mouse>/middleButton",
+                    "id": "1c951045-a7bc-499b-ae56-b4485366a606",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse;Keyboard",
-                    "action": "MiddleClick",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "297163eb-4ddd-481b-8c1b-323ccfd24932",
-                    "path": "<XRController>/devicePosition",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR;Controller",
-                    "action": "TrackedDevicePosition",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "309ffd8e-bf68-4c6a-a80c-bbfff59cfa17",
-                    "path": "<XRController>/deviceRotation",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "XR;Controller",
-                    "action": "TrackedDeviceOrientation",
+                    "groups": ";Controller",
+                    "action": "Submit",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
