@@ -28,10 +28,10 @@ public class InventoryMenuController : MonoBehaviour, IUserInterface
         /* (Re)Subscribe to delegates. */
         PlayerPackage.InventoryManager.onInventoryUpdate -= PopulateInventory;
         PlayerPackage.InventoryManager.onInventoryUpdate += PopulateInventory;
-        CursorHandler.onUsingControllerInUI = RestoreFirstSelected;
-        CursorHandler.onUsingControllerInUI += RestoreFirstSelected;
-        CursorHandler.onUsingMouseInUI -= DeselectCurrentElement;
-        CursorHandler.onUsingMouseInUI += DeselectCurrentElement;
+        CursorController.onUsingControllerInUI = RestoreFirstSelected;
+        CursorController.onUsingControllerInUI += RestoreFirstSelected;
+        CursorController.onUsingMouseInUI -= DeselectCurrentElement;
+        CursorController.onUsingMouseInUI += DeselectCurrentElement;
     }
 
     private void Update()

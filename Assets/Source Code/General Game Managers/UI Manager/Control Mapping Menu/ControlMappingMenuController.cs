@@ -13,10 +13,10 @@ public class ControlMappingMenuController : MonoBehaviour, IUserInterface
     private void Start()
     {
         /* Subscribe to delegates. */
-        CursorHandler.onUsingControllerInUI = RestoreFirstSelected;
-        CursorHandler.onUsingControllerInUI += RestoreFirstSelected;
-        CursorHandler.onUsingMouseInUI -= DeselectCurrentElement;
-        CursorHandler.onUsingMouseInUI += DeselectCurrentElement;
+        CursorController.onUsingControllerInUI = RestoreFirstSelected;
+        CursorController.onUsingControllerInUI += RestoreFirstSelected;
+        CursorController.onUsingMouseInUI -= DeselectCurrentElement;
+        CursorController.onUsingMouseInUI += DeselectCurrentElement;
     }
 
     private void OnEnable()
