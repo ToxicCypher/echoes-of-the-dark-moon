@@ -1,7 +1,5 @@
 namespace UserInterface
 {
-    using Player;
-    using System;
     using UnityEngine;
     using UnityEngine.InputSystem;
 
@@ -64,14 +62,13 @@ namespace UserInterface
             switch (scheme)
             {
                 case ControlScheme.Keyboard:
-                    StateLineage.currentState.SetSelectedElement(scheme);
                     Cursor.visible = true;
                     break;
                 case ControlScheme.Controller:
-                    StateLineage.currentState.SetSelectedElement(scheme);
                     Cursor.visible = false;
                     break;
             }
+            StartCoroutine(StateLineage.currentState.SetSelectedElement(scheme));
         }
 
         private void SetSoftwareCursorUnavailable()

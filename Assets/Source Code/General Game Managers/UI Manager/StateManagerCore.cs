@@ -3,6 +3,7 @@ namespace UserInterface
     using Amplifi;
     using System;
     using UnityEngine;
+    using UnityEngine.EventSystems;
 
     public class StateManagerCore : MonoBehaviour
     {
@@ -63,7 +64,7 @@ namespace UserInterface
             StateLineage.RecordState(StateLineage.currentState);
             StateLineage.currentState.EnterState(this);
             StateLineage.currentState.OnEnableState(this);
-            SetSelectedElement(PlayerPackage.InputManager.GetActiveControlScheme());
+            StartCoroutine(StateLineage.currentState.SetSelectedElement(PlayerPackage.InputManager.GetActiveControlScheme()));
         }
 
     }

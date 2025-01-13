@@ -1,4 +1,5 @@
 using UnityEngine.EventSystems;
+using System.Collections.Generic;
 
 namespace UserInterface
 {
@@ -32,6 +33,6 @@ namespace UserInterface
         public abstract void OnSubmit(BaseEventData data);
 
         /* Event System Tasks */
-        public abstract void SetSelectedElement(ControlScheme scheme);
+        public abstract System.Collections.IEnumerator SetSelectedElement(ControlScheme scheme);
     }
 }

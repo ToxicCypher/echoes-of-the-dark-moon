@@ -2,6 +2,7 @@ namespace UserInterface
 {
     using Amplifi;
     using System;
+    using System.Collections;
     using UnityEngine;
     using UnityEngine.EventSystems;
     using UnityEngine.InputSystem;
@@ -91,8 +92,11 @@ namespace UserInterface
 
         }
 
-        public override void SetSelectedElement(ControlScheme scheme)
+        public override IEnumerator SetSelectedElement(ControlScheme scheme)
         {
+            /* Wait for a frame to update EventSystem. */
+            yield return new WaitForEndOfFrame();
+
             if (scheme == ControlScheme.Controller)
             {
                 EventSystem.current.SetSelectedGameObject(firstSelected);
