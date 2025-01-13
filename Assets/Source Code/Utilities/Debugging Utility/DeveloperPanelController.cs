@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Player;
 
 public class DeveloperPanelController: MonoBehaviour
 {

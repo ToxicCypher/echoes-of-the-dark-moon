@@ -17,7 +17,11 @@ public enum InputType
     Slot6,
     
     /* UI Control */
+    Navigate,
     Point,
+    LeftClick,
+    RightClick,
+    Submit,
 
     /* Developer Panel */
     Debug

@@ -31,7 +31,11 @@ public class InputManager : MonoBehaviour
     private InputAction slot6;
 
     /* UI Control */
+    private InputAction navigate;
     private InputAction point;
+    private InputAction leftClick;
+    private InputAction rightClick;
+    private InputAction submit;
 
     /* Developer Panel */
     private InputAction debug;
@@ -62,7 +66,11 @@ public class InputManager : MonoBehaviour
         slot6 = player.FindAction("Slot6", true);
 
         /*UI Control*/
+        navigate = ui.FindAction("Navigate", true);
         point = ui.FindAction("Point", true);
+        leftClick = ui.FindAction("LeftClick", true);
+        rightClick = ui.FindAction("RightClick", true);
+        submit = ui.FindAction("Submit", true);
 
         /* Developer Panel */
         debug = player.FindAction("Debug", true);
@@ -93,6 +101,18 @@ public class InputManager : MonoBehaviour
                 return slot4.triggered;
             case InputType.Slot5:
                 return slot5.triggered;
+
+            /*UI Control*/
+            case InputType.Navigate:
+                return navigate.triggered;
+            case InputType.Point:
+                return point.triggered;
+            case InputType.LeftClick:
+                return leftClick.triggered;
+            case InputType.RightClick:
+                return rightClick.triggered;
+            case InputType.Submit:
+                return submit.triggered;
 
             /* Developer Panel */
             case InputType.Debug:
@@ -136,8 +156,16 @@ public class InputManager : MonoBehaviour
                 return slot6;
 
             /*UI Control*/
+            case InputType.Navigate:
+                return navigate;
             case InputType.Point:
                 return point;
+            case InputType.LeftClick:
+                return leftClick;
+            case InputType.RightClick:
+                return rightClick;
+            case InputType.Submit:
+                return submit;
 
             default:
                 throw new Exception($"InputType {input.ToString()} is not currently supported.");

@@ -1,6 +1,7 @@
 using UnityEngine;
 using Items;
 using VDM;
+using Player;
 
 public class PlayerPackage : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class PlayerPackage : MonoBehaviour
 
     [Header("Monobehaviours")]
     [SerializeField] private GameManager GameManagerRef;
-    [SerializeField] private UIManager UIManagerRef;
+    [SerializeField] private UserInterface.StateManagerCore UIManagerRef;
     [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
     [SerializeField] private ScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
@@ -25,14 +26,14 @@ public class PlayerPackage : MonoBehaviour
 
     /* Monobehaviour References. */
     public static GameManager GameManager;
-    public static UIManager UIManager;
+    public static UserInterface.StateManagerCore UIManager;
     public static AsyncScenesManager AsyncScenesManager;
     public static ScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;
     public static AudioManager AudioManager;
-    public static StateManagerCore Player;
+    public static Player.StateManagerCore Player;
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
     public static CameraManager CameraManager;
