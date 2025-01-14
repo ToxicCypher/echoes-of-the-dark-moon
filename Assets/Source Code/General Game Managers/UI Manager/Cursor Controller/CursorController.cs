@@ -15,6 +15,7 @@ namespace UserInterface
         [Tooltip("The offset from the center of the cursor where the cursor pointer is, A.K.A. 'hotspot'.")]
         [SerializeField] private Vector2 cursorHotspotOffset;
         [Tooltip("A prefab containing the cursor that will follow the controller navigation.")]
+        private bool cursorAvailable = true;
 
         private void OnEnable()
         {
@@ -27,8 +28,8 @@ namespace UserInterface
 
             PlayerPackage.GameManager.onPause -= () => { SetSoftwareCursorAvailable(); };
             PlayerPackage.GameManager.onPause += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.onViewingInventory -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onViewingInventory += () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.onViewingInventory -= () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.onViewingInventory += () => { SetSoftwareCursorAvailable(); };
             PlayerPackage.GameManager.onDefault -= () => { SetSoftwareCursorUnavailable(); };
             PlayerPackage.GameManager.onDefault += () => { SetSoftwareCursorUnavailable(); };
             PlayerPackage.GameManager.onCutScene -= () => { SetSoftwareCursorUnavailable(); };
@@ -51,12 +52,12 @@ namespace UserInterface
                 Cursor.SetCursor(cursorGraphic, cursorHotspotOffset, CursorMode.Auto);
             }
 
-            /* Initially set cursor visability. */
-            Cursor.visible = false;
         }
 
         public void ToggleCursor(PlayerInput input)
         {
+            if (!cursorAvailable) { return; }
+
             /* Detect control scheme and handle accordingly. */
             ControlScheme scheme = ControlSchemeUtils.StringToControlScheme(input.currentControlScheme);
             switch (scheme)
@@ -74,6 +75,7 @@ namespace UserInterface
         private void SetSoftwareCursorUnavailable()
         {
             Cursor.visible = false;
+            cursorAvailable = false;
         }
 
         private void SetSoftwareCursorAvailable()
@@ -83,6 +85,7 @@ namespace UserInterface
             {
                 Cursor.visible = true;
             }
+            cursorAvailable = true;
         }
     } 
 }

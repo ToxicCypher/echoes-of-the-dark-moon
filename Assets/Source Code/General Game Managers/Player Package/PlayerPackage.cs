@@ -88,6 +88,9 @@ public class PlayerPackage : MonoBehaviour
         InputManager = InputManagerRef;
         TemporalManager = TemporalManagerRef;
 
+        /* Initially Set Game State. */
+        GameManager.SetGameState(GameState.Default);
+
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);
     }
