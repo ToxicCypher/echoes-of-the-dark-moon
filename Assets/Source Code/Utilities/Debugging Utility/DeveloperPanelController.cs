@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Player;
+using System.Collections.Generic;
 
 public class DeveloperPanelController: MonoBehaviour
 {
@@ -15,10 +16,23 @@ public class DeveloperPanelController: MonoBehaviour
     [SerializeField] private TextMeshProUGUI moveInputAverage;
     [SerializeField] private TextMeshProUGUI controlScheme;
 
+    [Header("Logging Components")]
+    [SerializeField] private TextMeshProUGUI logContent;
+    [SerializeField] private int persistedLogCount;
+    private Queue<string> logs;
+
+
     private void Start()
     {
         /* Subscribe to delegates. */
+        PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged -= DrawCurrentControlScheme;
         PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += DrawCurrentControlScheme;
+
+        Application.logMessageReceived -= DrawLogs;
+        Application.logMessageReceived += DrawLogs;
+
+        /* Initialize Logs list. */
+        logs = new Queue<string>();
     }
 
     private void Update()
@@ -70,4 +84,36 @@ public class DeveloperPanelController: MonoBehaviour
         controlScheme.text = input.currentControlScheme;
     }
 
+    private void DrawLogs(string logString, string stackTrace, LogType type)
+    {
+        if (type == LogType.Log)
+        {
+            logs.Enqueue($"{logString}");
+        }
+        else if (type == LogType.Warning)
+        {
+            logs.Enqueue($"<color=yellow>{logString}</color>");
+        }
+        else if (type == LogType.Error)
+        {
+            logs.Enqueue($"<color=red>{logString}</color>");
+        }
+        else if (type == LogType.Exception)
+        {
+            logs.Enqueue($"<color=red>{logString}\n{stackTrace}</color>");
+        }
+
+        while (logs.Count > persistedLogCount)
+        {
+            logs.Dequeue();
+        }
+
+        logContent.text = string.Join("\n", logs);
+    }
 }
+
+/*
+ * Update the GameManager to be a state machine so I can have a debug mode when in the debug menu.
+ * Then with this, I can tell the game to let me use the cursor in this mode.
+ * Well then I would be able to be in multiple modes game states because of pause and inventory...
+ */
