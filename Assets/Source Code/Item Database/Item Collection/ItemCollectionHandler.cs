@@ -1,6 +1,7 @@
 namespace Items
 {
 
+    using Amplifi;
     using UnityEngine;
 
     public class ItemCollectionHandler : MonoBehaviour
@@ -8,6 +9,12 @@ namespace Items
         [Header("Collection Configuration")]
         [Tooltip("The speed at which the item will move toward the player when triggered.")]
         [SerializeField] private float speed = 7.5f;
+
+        [Header("Audio Components")]
+        [Tooltip("The SFX that will play when an item is picked up.")]
+        [SerializeField] private AudioClip soundEffect;
+        [Tooltip("The Amplifi Context used to control the behavior of the sound effect.")]
+        [SerializeField] private AmplifiContext soundEffectContext;
 
         /* Assigned Quantity */
         [SerializeField] private int quantity = 1;
@@ -29,10 +36,10 @@ namespace Items
                 transform.position = Vector3.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
                 if (Vector3.Distance(player.transform.position, transform.position) <= 0.1f)
                 {
+                    AmplifiEngine.Core.InvokeSoundEffect(soundEffect, soundEffectContext);
                     Destroy(gameObject);
                 }
             }
-
         }
 
         private void OnTriggerEnter(Collider other)

@@ -112,6 +112,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 7.5
+  soundEffect: {fileID: 8300000, guid: a94f057489ceaef4ab14651dba5494b3, type: 3}
+  soundEffectContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
   quantity: 1
 --- !u!65 &1057319995398795979
 BoxCollider:
