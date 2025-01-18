@@ -116,4 +116,6 @@ public class DeveloperPanelController: MonoBehaviour
  * Update the GameManager to be a state machine so I can have a debug mode when in the debug menu.
  * Then with this, I can tell the game to let me use the cursor in this mode.
  * Well then I would be able to be in multiple modes game states because of pause and inventory...
+ * 
+ * Add log stacking logic so we don't flood the logs, just increment a number next to the log if it is a duplicate.
  */

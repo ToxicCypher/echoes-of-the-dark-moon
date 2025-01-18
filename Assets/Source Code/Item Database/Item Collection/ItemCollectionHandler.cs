@@ -2,6 +2,7 @@ namespace Items
 {
 
     using Amplifi;
+    using TMPro;
     using UnityEngine;
 
     public class ItemCollectionHandler : MonoBehaviour
@@ -15,6 +16,10 @@ namespace Items
         [SerializeField] private AudioClip soundEffect;
         [Tooltip("The Amplifi Context used to control the behavior of the sound effect.")]
         [SerializeField] private AmplifiContext soundEffectContext;
+
+        [Header("UI Components")]
+        [Tooltip("text component, displaying the stack quantity of the grounded item.")]
+        [SerializeField] private TextMeshPro quantityDisplay;
 
         /* Assigned Quantity */
         [SerializeField] private int quantity = 1;
@@ -38,6 +43,17 @@ namespace Items
                 {
                     AmplifiEngine.Core.InvokeSoundEffect(soundEffect, soundEffectContext);
                     Destroy(gameObject);
+                }
+            }
+            else
+            {
+                if (quantity > 1)
+                {
+                    quantityDisplay.text = $"{quantity.ToString()}x";
+                }
+                else
+                {
+                    quantityDisplay.text = "";
                 }
             }
         }
