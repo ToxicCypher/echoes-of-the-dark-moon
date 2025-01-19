@@ -2021,7 +2021,7 @@ Transform:
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
   m_LocalRotation: {x: -0.18439493, y: 0.6701532, z: -0.17736045, w: -0.69673276}
-  m_LocalPosition: {x: 22.33242, y: 5.1000004, z: -5.7202454}
+  m_LocalPosition: {x: 22.43, y: 5.0999966, z: -5.720251}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2165,7 +2165,7 @@ MonoBehaviour:
   m_YAxis:
     Value: 0.7
     m_SpeedMode: 0
-    m_MaxSpeed: 2
+    m_MaxSpeed: 0
     m_AccelTime: 0.2
     m_DecelTime: 0.1
     m_InputAxisName: Mouse Y
@@ -2217,12 +2217,12 @@ MonoBehaviour:
   m_BindingMode: 5
   m_SplineCurvature: 0.2
   m_Orbits:
-  - m_Height: 6
+  - m_Height: 5
     m_Radius: 8
-  - m_Height: 2
-    m_Radius: 6
-  - m_Height: 0.4
-    m_Radius: 3
+  - m_Height: 5
+    m_Radius: 8
+  - m_Height: 5
+    m_Radius: 8
   m_LegacyHeadingBias: 3.4028235e+38
   m_Rigs:
   - {fileID: 2623821582931540367}
@@ -4147,7 +4147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 3.7522283, z: -7.1624002}
+  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -9463,7 +9463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 3.7522283, z: -7.1624002}
+  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -11963,7 +11963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 3.7522283, z: -7.1624002}
+  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
