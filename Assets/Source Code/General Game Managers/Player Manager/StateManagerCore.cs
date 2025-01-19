@@ -1,7 +1,6 @@
 namespace Player
 {
     using Cinemachine;
-    using System.Collections.Generic;
     using UnityEngine;
 
     [RequireComponent(typeof(StateManagerConfig))]
