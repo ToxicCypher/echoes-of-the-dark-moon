@@ -2,19 +2,18 @@ namespace Items
 {
 
     using UnityEngine;
-    using System.IO;
 
-    /*
-     This class provides accessibility to ItemMetadata objects by name.
-     */
-
-    public static class ItemDatabase
+    public class ItemDatabaseManager: MonoBehaviour
     {
 
+        [Header("Configuration")]
+        [Tooltip("A list of ItemMetadata objects that can appear in-game.")]
+        [SerializeField] private ItemCatalog catalog;
+
         /* Retrieve ItemMetadata from Database by name */
-        public static ItemMetadata GetItemDatabaseRecord(string title)
+        public ItemMetadata GetItemDatabaseRecord(string title)
         {
-            ItemMetadata candidate = Resources.Load<ItemMetadata>($"Item Database/Items/{title}/{title}");
+            ItemMetadata candidate = catalog.GetItemByName(title);
             if (candidate == null) { return null; }
             if (candidate.name == title)
             {
@@ -30,13 +29,6 @@ namespace Items
                 return instance;
             }
             return null;
-        }
-
-        /* Check if Scriptable Object Item Metadata Exists in Resources. */
-        public static bool VerifyDatabaseItemExists(string title)
-        {
-            string path = Path.Combine(Application.dataPath, "Resources", "Item Database", "Items", title, $"{title}.asset");
-            return File.Exists(path);
         }
     }
 }

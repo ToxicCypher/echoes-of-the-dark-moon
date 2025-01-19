@@ -82,9 +82,6 @@ namespace Items
             /* Sanitize item name. */
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
 
-            /* Verify item is legitimate. */
-            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
-
             /* Get the items metadata. */
             Item item = new Item(name, 0);
 
@@ -130,9 +127,6 @@ namespace Items
         {
             /* Sanitize item name. */
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
-
-            /* Verify item is legitimate. */
-            if (!ItemDatabase.VerifyDatabaseItemExists(name)) { return (false, null); }
 
             /* Get the items metadata. */
             Item item = new Item(name, 0);
@@ -350,10 +344,7 @@ namespace Items
             string title = inventory[index].name;
             if (title != null)
             {
-                if (ItemDatabase.VerifyDatabaseItemExists(title))
-                {
-                    return inventory[index];
-                }
+                return inventory[index];
             }
             return null;
         }

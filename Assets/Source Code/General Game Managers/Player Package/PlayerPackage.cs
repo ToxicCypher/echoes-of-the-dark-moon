@@ -14,6 +14,7 @@ public class PlayerPackage : MonoBehaviour
     [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
     [SerializeField] private ScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
+    [SerializeField] private ItemDatabaseManager ItemDatabaseManagerRef;
     [SerializeField] private InventoryManager InventoryManagerRef;
     [SerializeField] private GraphicsManager GraphicsManagerRef;
     [SerializeField] private AudioManager AudioManagerRef;
@@ -30,6 +31,7 @@ public class PlayerPackage : MonoBehaviour
     public static AsyncScenesManager AsyncScenesManager;
     public static ScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
+    public static ItemDatabaseManager ItemDatabaseManager;
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;
     public static AudioManager AudioManager;
@@ -82,6 +84,7 @@ public class PlayerPackage : MonoBehaviour
         AsyncScenesManager = AsyncScenesManagerRef;
         ScenesManager = ScenesManagerRef;
         MaterialManager = MaterialManagerRef;
+        ItemDatabaseManager = ItemDatabaseManagerRef;
         InventoryManager = InventoryManagerRef;
         GraphicsManager = GraphicsManagerRef;
         AudioManager = AudioManagerRef;

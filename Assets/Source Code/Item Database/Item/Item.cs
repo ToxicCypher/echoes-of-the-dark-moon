@@ -15,7 +15,7 @@ namespace Items
         {
             this.name = name;
             this.quantity = quantity;
-            definition = ItemDatabase.GetItemDatabaseRecord(name);
+            definition = PlayerPackage.ItemDatabaseManager.GetItemDatabaseRecord(name);
         }
 
     }
