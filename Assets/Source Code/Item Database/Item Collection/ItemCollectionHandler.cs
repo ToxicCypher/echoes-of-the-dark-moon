@@ -17,12 +17,9 @@ namespace Items
         [Tooltip("The Amplifi Context used to control the behavior of the sound effect.")]
         [SerializeField] private AmplifiContext soundEffectContext;
 
-        [Header("UI Components")]
-        [Tooltip("text component, displaying the stack quantity of the grounded item.")]
-        [SerializeField] private TextMeshPro quantityDisplay;
-
-        /* Assigned Quantity */
-        [SerializeField] private int quantity = 1;
+        [Header("Quantity Components")]
+        [Tooltip("Reference to this items ItemQuantityHandler component/script.")]
+        [SerializeField] private ItemQuantityHandler itemQuantityHandler;
 
         /* Internal */
         private BoxCollider col;
@@ -45,24 +42,13 @@ namespace Items
                     Destroy(gameObject);
                 }
             }
-            else
-            {
-                if (quantity > 1)
-                {
-                    quantityDisplay.text = $"{quantity.ToString()}x";
-                }
-                else
-                {
-                    quantityDisplay.text = "";
-                }
-            }
         }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other.CompareTag(TagMap.player))
             {
-                if (PlayerPackage.InventoryManager.AddInventoryItem(gameObject.name, quantity: quantity).Item1 == true)
+                if (PlayerPackage.InventoryManager.AddInventoryItem(gameObject.name, quantity: itemQuantityHandler.GetQuantity()).Item1 == true)
                 {
                     col.enabled = false;
                     triggered = true;
@@ -70,12 +56,6 @@ namespace Items
                 }
             }
         }
-
-        private void AssignQuantity(int quantity)
-        {
-            this.quantity = quantity; 
-        }
-
     }
 
 }

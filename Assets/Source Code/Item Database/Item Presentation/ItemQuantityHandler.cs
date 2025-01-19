@@ -3,18 +3,21 @@ namespace Items
     using TMPro;
     using UnityEngine;
 
-    public class ItemCountHandler : MonoBehaviour
+    public class ItemQuantityHandler : MonoBehaviour
     {
 
         /* Private Members. */
         private float distance = 18.0f;
-        private TextMeshPro quantityDisplay; /* Same reference as ItemCollectionHandler.quantityDisplay */
+
+        [Header("UI Components")]
+        [Tooltip("text component, displaying the stack quantity of the grounded item.")]
+        [SerializeField] private TextMeshPro quantityDisplay;
+
+        [Header("Quantity Parameters")]
+        [SerializeField] private int quantity = 1;
 
         private void Start()
         {
-            /* On start, get the quantity label component. */
-            quantityDisplay = GetComponent<TextMeshPro>();
-
             /* Check if item is not configured with a quantity label. */
             if (quantityDisplay == null )
             {
@@ -39,6 +42,25 @@ namespace Items
                     quantityDisplay.enabled = false;
                 }
             }
+
+            /* Update the TMPro components text attribute depending on the quantity. */
+            if (quantity > 1)
+            {
+                quantityDisplay.text = $"{quantity.ToString()}x";
+            }
+            else
+            {
+                quantityDisplay.text = "";
+            }
+        }
+
+        public void AssignQuantity(int quantity)
+        {
+            this.quantity = quantity;
+        }
+
+        public int GetQuantity() { 
+            return quantity;
         }
     }
 }
