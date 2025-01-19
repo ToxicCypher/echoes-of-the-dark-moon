@@ -1,12 +1,15 @@
 using UnityEngine;
-
-/* This should eventually be made more dynamic so it will work with NPC's, Enemies, etc. (NavMeshAgent) */
+using UnityEngine.AI;
 
 public class FootstepController: MonoBehaviour
 {
-    [Header("Footstep Particle System")]
+    [Header("Footstep System Configuration")]
     [Tooltip("Particle System for footstep dust.")]
     [SerializeField] private ParticleSystem dust;
+    [Tooltip("The CharacterController containing the velocity attribute. Can be null if NavMeshAgent is provided.")]
+    [SerializeField] private CharacterController controller;
+    [Tooltip("The NavMeshAgent containing the velocity attribute. Can be null if CharacterController is provided.")]
+    [SerializeField] private NavMeshAgent agent;
 
     [Header("Particle Adjustment Configuration")]
     [Range(0,1)]
@@ -19,20 +22,28 @@ public class FootstepController: MonoBehaviour
     /* Private Members. */
     private ParticleSystem.MainModule main;
     private ParticleSystem.EmissionModule emission;
-    private CharacterController controller;
+    private float magnitude = 0.0f;
 
     private void Start()
     {
         /* Set module references that we want access to. */
         main = dust.main;
         emission = dust.emission;
-        controller = PlayerPackage.Player.GetComponent<CharacterController>();
     }
 
     private void Update()
     {
-        /* Each frame, poll the current movement speed. If controller is not grounded, magnitude should be considered 0.0f. */
-        float magnitude = controller.isGrounded ? controller.velocity.magnitude : 0.0f;
+        /* Each frame, poll the current movement velocity. */
+        if (controller != null)
+        {
+            /* Set magnitude to 0 if the player is not grounded based on the CharacterController. */
+            magnitude = controller.isGrounded ? controller.velocity.magnitude : 0.0f;
+        }
+        else
+        {
+            /* Set magnitude based on the NavMeshAgent */
+            magnitude = agent.velocity.magnitude;
+        }
 
         /* Set values based on movement magnitude. */
         main.startLifetime = magnitude * startLifeTimeAdjustmentStrength;

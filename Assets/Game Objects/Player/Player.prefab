@@ -1286,6 +1286,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dust: {fileID: 8825356498389313835}
+  controller: {fileID: 2079949888697196087}
+  agent: {fileID: 0}
   startLifeTimeAdjustmentStrength: 0.25
   rateOverTimeAdjustmentStrength: 1
   startSizeAdjustmentStrength: 0.4
