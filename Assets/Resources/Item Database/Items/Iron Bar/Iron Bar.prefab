@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8928536490118846487}
-  - component: {fileID: 993507483153448314}
   - component: {fileID: 7528922006825773416}
   - component: {fileID: 7019598369983223452}
   - component: {fileID: 2657986700278222543}
@@ -39,20 +38,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0.75}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &993507483153448314
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2261587945755784391}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d96546217a26a143aa7344e6771eafa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  quantityDisplay: {fileID: 7019598369983223452}
-  quantity: 1
 --- !u!23 &7528922006825773416
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -214,10 +199,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 811458688523341467}
-  - component: {fileID: 5477063840068375864}
-  - component: {fileID: 3115430274735098622}
   - component: {fileID: -2837774388543688606}
   - component: {fileID: 3312904675335123333}
+  - component: {fileID: 8896952548059131638}
+  - component: {fileID: 5477063840068375864}
+  - component: {fileID: 3115430274735098622}
   - component: {fileID: 854753119605976824}
   m_Layer: 0
   m_Name: Iron Bar
@@ -242,6 +228,48 @@ Transform:
   - {fileID: 8928536490118846487}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-2837774388543688606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4636014037907444831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06feb3a03bb00f045b85036fa1184c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3312904675335123333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4636014037907444831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cfa16dc696300740b9d69c5cf7f8d9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 7.5
+  soundEffect: {fileID: 8300000, guid: a94f057489ceaef4ab14651dba5494b3, type: 3}
+  soundEffectContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
+  itemQuantityHandler: {fileID: 8896952548059131638}
+--- !u!114 &8896952548059131638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4636014037907444831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d96546217a26a143aa7344e6771eafa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quantityDisplay: {fileID: 7019598369983223452}
+  quantity: 1
 --- !u!33 &5477063840068375864
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -292,34 +320,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &-2837774388543688606
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4636014037907444831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06feb3a03bb00f045b85036fa1184c50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &3312904675335123333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4636014037907444831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4cfa16dc696300740b9d69c5cf7f8d9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 7.5
-  soundEffect: {fileID: 8300000, guid: a94f057489ceaef4ab14651dba5494b3, type: 3}
-  soundEffectContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
-  itemQuantityHandler: {fileID: 993507483153448314}
 --- !u!65 &854753119605976824
 BoxCollider:
   m_ObjectHideFlags: 0

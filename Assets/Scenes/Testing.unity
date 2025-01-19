@@ -7235,6 +7235,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1181204785}
     m_Modifications:
+    - target: {fileID: 1559408174448741306, guid: 265a3bb39ed78814198f6d3b41ebfa2a, type: 3}
+      propertyPath: quantity
+      value: 823
+      objectReference: {fileID: 0}
     - target: {fileID: 5162383092419649003, guid: 265a3bb39ed78814198f6d3b41ebfa2a, type: 3}
       propertyPath: m_Name
       value: Log (1)

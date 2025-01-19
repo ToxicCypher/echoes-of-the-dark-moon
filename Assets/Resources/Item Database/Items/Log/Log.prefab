@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2865813997796697115}
-  - component: {fileID: 2024662238661844194}
   - component: {fileID: 7543084085130979378}
   - component: {fileID: 2395544954084783153}
   - component: {fileID: 1467725694535721471}
@@ -39,20 +38,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0.75}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2024662238661844194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1983870641315665762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1d96546217a26a143aa7344e6771eafa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  quantityDisplay: {fileID: 2395544954084783153}
-  quantity: 1
 --- !u!23 &7543084085130979378
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -214,10 +199,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7002586603989644471}
-  - component: {fileID: -1297950975568999822}
   - component: {fileID: 4865945651584576848}
   - component: {fileID: -883561024788092634}
+  - component: {fileID: 1559408174448741306}
   - component: {fileID: 7069336282643639636}
+  - component: {fileID: -1297950975568999822}
   - component: {fileID: -8773037862918126608}
   m_Layer: 0
   m_Name: Log
@@ -242,14 +228,6 @@ Transform:
   - {fileID: 2865813997796697115}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &-1297950975568999822
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5162383092419649003}
-  m_Mesh: {fileID: 5700193381349220432, guid: aabe063b5ae80eb46910ce1480f646b1, type: 3}
 --- !u!114 &4865945651584576848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,7 +255,21 @@ MonoBehaviour:
   speed: 7.5
   soundEffect: {fileID: 8300000, guid: a94f057489ceaef4ab14651dba5494b3, type: 3}
   soundEffectContext: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
-  itemQuantityHandler: {fileID: 2024662238661844194}
+  itemQuantityHandler: {fileID: 1559408174448741306}
+--- !u!114 &1559408174448741306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5162383092419649003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d96546217a26a143aa7344e6771eafa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quantityDisplay: {fileID: 2395544954084783153}
+  quantity: 1
 --- !u!65 &7069336282643639636
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -299,6 +291,14 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5, y: 5, z: 5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &-1297950975568999822
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5162383092419649003}
+  m_Mesh: {fileID: 5700193381349220432, guid: aabe063b5ae80eb46910ce1480f646b1, type: 3}
 --- !u!23 &-8773037862918126608
 MeshRenderer:
   m_ObjectHideFlags: 0
