@@ -1,4 +1,4 @@
-namespace Player
+namespace TCG.Player
 {
     using System.Collections.Generic;
     using System.Linq;

@@ -1,5 +1,7 @@
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Input;
     using UnityEngine;
     using UnityEngine.InputSystem;
 

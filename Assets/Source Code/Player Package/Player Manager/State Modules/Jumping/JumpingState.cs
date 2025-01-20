@@ -1,5 +1,7 @@
-namespace Player
+namespace TCG.Player
 {
+
+    using TCG.Input;
     using System.Collections.Generic;
     using UnityEngine;
     using UnityEngine.InputSystem;

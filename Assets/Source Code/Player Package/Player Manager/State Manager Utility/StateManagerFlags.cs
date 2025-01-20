@@ -1,4 +1,4 @@
-namespace Player
+namespace TCG.Player
 {
 	public static class StateManagerFlags
 	{

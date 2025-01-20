@@ -1,31 +1,34 @@
-using Items;
-using System.Collections.Generic;
-using UnityEngine;
-
-/* This scriptable object should be used to define the content of a shop, or potention contents of a chest, etc. */
-
-[CreateAssetMenu(fileName = "Item Catalog", menuName = "Inventory/Item Catalog")]
-public class ItemCatalog : ScriptableObject
+namespace TCG.Items
 {
 
-    [Header("Item Catalog")]
-    [Tooltip("All items that are by default available in this catalog. May be a shop or some other method of getting items.")]
-    [SerializeField] private List<ItemMetadata> catalog;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    public List<ItemMetadata> GetItems()
-    {
-        return catalog; 
-    }
+    /* This scriptable object should be used to define the content of a shop, or potention contents of a chest, etc. */
 
-    public ItemMetadata GetItemByName(string title)
+    [CreateAssetMenu(fileName = "Item Catalog", menuName = "Inventory/Item Catalog")]
+    public class ItemCatalog : ScriptableObject
     {
-        foreach (ItemMetadata item in catalog)
+
+        [Header("Item Catalog")]
+        [Tooltip("All items that are by default available in this catalog. May be a shop or some other method of getting items.")]
+        [SerializeField] private List<ItemMetadata> catalog;
+
+        public List<ItemMetadata> GetItems()
         {
-            if (item.name == title)
-            {
-                return item;
-            }
+            return catalog;
         }
-        return null;
-    }
+
+        public ItemMetadata GetItemByName(string title)
+        {
+            foreach (ItemMetadata item in catalog)
+            {
+                if (item.name == title)
+                {
+                    return item;
+                }
+            }
+            return null;
+        }
+    } 
 }

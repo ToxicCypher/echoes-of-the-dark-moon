@@ -1,4 +1,4 @@
-namespace Items
+namespace TCG.Items
 {
 
     using Amplifi;
@@ -25,6 +25,7 @@ namespace Items
         private BoxCollider col;
         private GameObject player;
         private bool triggered = false;
+        private Vector3 collectionScale = new Vector3(0.5f, 0.5f, 0.5f);
 
         private void Awake()
         {
@@ -36,6 +37,7 @@ namespace Items
             if (triggered)
             {
                 transform.position = Vector3.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
+                transform.localScale = Vector3.MoveTowards(transform.localScale, collectionScale, (speed * 0.5f) * Time.deltaTime);
                 if (Vector3.Distance(player.transform.position, transform.position) <= 0.1f)
                 {
                     AmplifiEngine.Core.InvokeSoundEffect(soundEffect, soundEffectContext);

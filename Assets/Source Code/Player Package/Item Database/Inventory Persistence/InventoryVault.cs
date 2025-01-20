@@ -1,4 +1,4 @@
-namespace Items
+namespace TCG.Items
 {
 /*
 This class is purely responsible for transacting save data and encompasses the following behavior.

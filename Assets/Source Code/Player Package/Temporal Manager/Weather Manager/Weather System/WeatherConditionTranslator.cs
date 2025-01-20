@@ -1,33 +1,36 @@
-public static class WeatherConditionTranslator
+namespace TCG.Temporal
 {
-
-    public static WeatherCondition? StringToWeatherCondition(string name)
+    public static class WeatherConditionTranslator
     {
-        switch (name)
-        {
-            case "Clear":
-                return WeatherCondition.Clear;
-            case "Raining":
-                return WeatherCondition.Raining;
-            case "Storming":
-                return WeatherCondition.Storming;
-            default:
-                throw new System.Exception($"Weather Condition '{name}' is not supported.");
-        }
-    }
 
-    public static string WeatherConditionToString(WeatherCondition? condition)
-    {
-        switch (condition)
+        public static WeatherCondition? StringToWeatherCondition(string name)
         {
-            case WeatherCondition.Clear:
-                return "Clear";
-            case WeatherCondition.Raining:
-                return "Raining";
-            case WeatherCondition.Storming:
-                return "Storming";
-            default:
-                throw new System.Exception($"Weather Condition '{condition.ToString()}' is not supported.");
+            switch (name)
+            {
+                case "Clear":
+                    return WeatherCondition.Clear;
+                case "Raining":
+                    return WeatherCondition.Raining;
+                case "Storming":
+                    return WeatherCondition.Storming;
+                default:
+                    throw new System.Exception($"Weather Condition '{name}' is not supported.");
+            }
         }
-    }
+
+        public static string WeatherConditionToString(WeatherCondition? condition)
+        {
+            switch (condition)
+            {
+                case WeatherCondition.Clear:
+                    return "Clear";
+                case WeatherCondition.Raining:
+                    return "Raining";
+                case WeatherCondition.Storming:
+                    return "Storming";
+                default:
+                    throw new System.Exception($"Weather Condition '{condition.ToString()}' is not supported.");
+            }
+        }
+    } 
 }

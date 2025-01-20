@@ -1,5 +1,8 @@
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Input;
+    using TCG.Game;
     using Amplifi;
     using System;
     using System.Collections;

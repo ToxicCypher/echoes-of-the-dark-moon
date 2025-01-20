@@ -1,7 +1,16 @@
 using UnityEngine;
-using Items;
+using TCG.Temporal;
+using TCG.Material;
+using TCG.Graphics;
+using TCG.Player;
+using TCG.Camera;
+using TCG.Scenes;
+using TCG.Audio;
+using TCG.Input;
+using TCG.Items;
+using TCG.Game;
+using TCG.UI;
 using VDM;
-using Player;
 
 public class PlayerPackage : MonoBehaviour
 {
@@ -10,7 +19,7 @@ public class PlayerPackage : MonoBehaviour
 
     [Header("Monobehaviours")]
     [SerializeField] private GameManager GameManagerRef;
-    [SerializeField] private UserInterface.StateManagerCore UIManagerRef;
+    [SerializeField] private TCG.UI.StateManagerCore UIManagerRef;
     [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
     [SerializeField] private ScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
@@ -27,7 +36,7 @@ public class PlayerPackage : MonoBehaviour
 
     /* Monobehaviour References. */
     public static GameManager GameManager;
-    public static UserInterface.StateManagerCore UIManager;
+    public static TCG.UI.StateManagerCore UIManager;
     public static AsyncScenesManager AsyncScenesManager;
     public static ScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
@@ -35,7 +44,7 @@ public class PlayerPackage : MonoBehaviour
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;
     public static AudioManager AudioManager;
-    public static Player.StateManagerCore Player;
+    public static TCG.Player.StateManagerCore Player;
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
     public static CameraManager CameraManager;
@@ -70,13 +79,13 @@ public class PlayerPackage : MonoBehaviour
 
         /* Prepare & Setup Player */
         PlayerRef = Instantiate(PlayerRef, gameObject.transform.position, Quaternion.identity, gameObject.transform);
-        PlayerRef.GetComponent<StateManagerCore>().mainCamera = CameraManager.Camera;
-        PlayerRef.GetComponent<StateManagerCore>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
-        Player = PlayerRef.GetComponent<StateManagerCore>();
+        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().mainCamera = CameraManager.Camera;
+        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
+        Player = PlayerRef.GetComponent<TCG.Player.StateManagerCore>();
 
         /* Setup Free-Look Camera */
-        PlayerRef.GetComponent<StateManagerCore>().thirdPersonCamera.LookAt = PlayerRef.transform;
-        PlayerRef.GetComponent<StateManagerCore>().thirdPersonCamera.Follow = PlayerRef.transform;
+        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera.LookAt = PlayerRef.transform;
+        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera.Follow = PlayerRef.transform;
 
         /* Setup Managers */
         GameManager = GameManagerRef;

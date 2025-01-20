@@ -1,13 +1,17 @@
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Input;
+    using TCG.Game;
+    using TCG.Temporal;
     using Amplifi;
-    using System;
+    using VDM;
     using TMPro;
+    using System;
     using System.Collections;
     using UnityEngine;
     using UnityEngine.EventSystems;
     using UnityEngine.InputSystem;
-    using VDM;
 
     [Serializable]
     public class HUDState : BaseState

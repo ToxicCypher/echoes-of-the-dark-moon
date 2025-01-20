@@ -2,7 +2,7 @@
  * The general need for this is to be able to track item quantity. 
  */
 
-namespace Items
+namespace TCG.Items
 {
     public class Item
     {

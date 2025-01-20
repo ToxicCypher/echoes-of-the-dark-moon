@@ -1,9 +1,13 @@
-public enum GameState
+namespace TCG.Game
 {
-    Default,
-    Paused,
-    ViewingInventory,
-    Cutscene,
-    GameOver,
-    ExitGame
+    public enum GameState
+    {
+        Default,
+        Paused,
+        ViewingInventory,
+        Cutscene,
+        GameOver,
+        ExitGame
+    }
+
 }

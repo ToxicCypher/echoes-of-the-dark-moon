@@ -1,5 +1,8 @@
-public enum ControlScheme
+namespace TCG.Input
 {
-    Keyboard,
-    Controller
+	public enum ControlScheme
+	{
+		Keyboard,
+		Controller
+	} 
 }

@@ -1,7 +1,7 @@
 /* This class will contain metadata and any other details about game items. */
 /* This is more of a backend class for Item. */
 
-namespace Items
+namespace TCG.Items
 {
     using UnityEngine;
 

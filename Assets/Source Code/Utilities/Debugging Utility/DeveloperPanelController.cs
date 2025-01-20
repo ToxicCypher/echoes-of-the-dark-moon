@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Player;
+using TCG.Player;
+using TCG.Input;
 using System.Collections.Generic;
 
 public class DeveloperPanelController: MonoBehaviour

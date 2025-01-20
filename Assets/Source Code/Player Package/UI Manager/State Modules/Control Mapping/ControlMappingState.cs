@@ -1,11 +1,13 @@
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Input;
     using Amplifi;
     using System;
     using System.Collections;
     using UnityEngine;
-    using UnityEngine.EventSystems;
     using UnityEngine.InputSystem;
+    using UnityEngine.EventSystems;
 
     [Serializable]
     public class ControlMappingState : BaseState

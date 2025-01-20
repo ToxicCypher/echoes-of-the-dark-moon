@@ -1,5 +1,7 @@
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Game;
     using Amplifi;
     using TMPro;
     using UnityEngine;

@@ -1,8 +1,9 @@
-using UnityEngine.EventSystems;
-using System.Collections.Generic;
-
-namespace UserInterface
+namespace TCG.UI
 {
+
+    using TCG.Input;
+    using UnityEngine.EventSystems;
+    
     public abstract class BaseState
     {
 

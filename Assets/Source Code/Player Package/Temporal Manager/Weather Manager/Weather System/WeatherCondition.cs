@@ -1,6 +1,9 @@
-public enum WeatherCondition
+namespace TCG.Temporal
 {
-    Clear,
-    Raining,
-    Storming
+    public enum WeatherCondition
+    {
+        Clear,
+        Raining,
+        Storming
+    } 
 }

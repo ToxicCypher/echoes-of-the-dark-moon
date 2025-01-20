@@ -1,4 +1,4 @@
-namespace Player
+namespace TCG.Player
 {
     [System.Serializable]
     public enum State

@@ -1,4 +1,4 @@
-namespace Player
+namespace TCG.Player
 {
     using UnityEngine;
     using System.Collections;

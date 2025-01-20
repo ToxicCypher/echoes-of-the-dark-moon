@@ -1,4 +1,4 @@
-namespace UserInterface
+namespace TCG.UI
 {
     [System.Serializable]
     public enum State

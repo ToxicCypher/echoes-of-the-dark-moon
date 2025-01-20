@@ -1,4 +1,4 @@
-namespace Items
+namespace TCG.Items
 {
     public enum ItemType
     {

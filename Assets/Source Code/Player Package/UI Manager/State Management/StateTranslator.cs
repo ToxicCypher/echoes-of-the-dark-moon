@@ -1,4 +1,4 @@
-namespace UserInterface
+namespace TCG.UI
 {
     using UnityEngine;
 

@@ -1,9 +1,8 @@
-namespace UserInterface
+namespace TCG.UI
 {
     using Amplifi;
     using System;
     using UnityEngine;
-    using UnityEngine.EventSystems;
 
     public class StateManagerCore : MonoBehaviour
     {

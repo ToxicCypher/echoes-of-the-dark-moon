@@ -1,4 +1,4 @@
-namespace Items
+namespace TCG.Items
 {
     using TMPro;
     using UnityEngine;

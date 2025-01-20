@@ -1,29 +1,32 @@
-using Cinemachine;
-using UnityEngine;
-
-public class CameraManager : MonoBehaviour
+namespace TCG.Camera
 {
-    [Header("Camera Components")]
-    [SerializeField] public Camera Camera;
-    [SerializeField] public CinemachineFreeLook CinemachineFreelookCamera;
-    [SerializeField] public CinemachineInputProvider CinemachineInputProvider;
+    using Cinemachine;
+    using UnityEngine;
 
-    private void Start()
+    public class CameraManager : MonoBehaviour
     {
-        /* Subscribe to Game State Delegate(s) */
-        PlayerPackage.GameManager.onViewingInventory -= DisableCameraLook;
-        PlayerPackage.GameManager.onViewingInventory += DisableCameraLook;
-        PlayerPackage.GameManager.onDefault -= EnableCameraLook;
-        PlayerPackage.GameManager.onDefault += EnableCameraLook;
-    }
+        [Header("Camera Components")]
+        [SerializeField] public Camera Camera;
+        [SerializeField] public CinemachineFreeLook CinemachineFreelookCamera;
+        [SerializeField] public CinemachineInputProvider CinemachineInputProvider;
 
-    private void EnableCameraLook()
-    {
-        CinemachineInputProvider.enabled = true;
-    }
+        private void Start()
+        {
+            /* Subscribe to Game State Delegate(s) */
+            PlayerPackage.GameManager.onViewingInventory -= DisableCameraLook;
+            PlayerPackage.GameManager.onViewingInventory += DisableCameraLook;
+            PlayerPackage.GameManager.onDefault -= EnableCameraLook;
+            PlayerPackage.GameManager.onDefault += EnableCameraLook;
+        }
 
-    private void DisableCameraLook()
-    {
-        CinemachineInputProvider.enabled = false;
-    }
+        private void EnableCameraLook()
+        {
+            CinemachineInputProvider.enabled = true;
+        }
+
+        private void DisableCameraLook()
+        {
+            CinemachineInputProvider.enabled = false;
+        }
+    } 
 }

@@ -1,32 +1,35 @@
-using UnityEngine.SceneManagement;
-using System.Collections.Generic;
-using UnityEngine;
-
-public static class SceneUtils
+namespace TCG.Scenes
 {
+    using UnityEngine.SceneManagement;
+    using System.Collections.Generic;
+    using UnityEngine;
 
-    public static List<string> GetScenesInBuild()
+    public static class SceneUtils
     {
-        List<string> scenes = new List<string>();
-        for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings; i++)
-        {
-            string path = SceneUtility.GetScenePathByBuildIndex(i);
-            scenes.Add(System.IO.Path.GetFileNameWithoutExtension(path));
-        }
-        return scenes;
-    }
 
-    public static GameObject FindTargetLoadingZone()
-    {
-        SceneLoadingZone[] scripts = GameObject.FindObjectsOfType<SceneLoadingZone>();
-        foreach (SceneLoadingZone script in scripts)
+        public static List<string> GetScenesInBuild()
         {
-            string scene = script.GetSceneToLoad();
-            if (scene == "Placeholder => Previous Scene Name") //TODO
+            List<string> scenes = new List<string>();
+            for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings; i++)
             {
-                return script.gameObject;
+                string path = SceneUtility.GetScenePathByBuildIndex(i);
+                scenes.Add(System.IO.Path.GetFileNameWithoutExtension(path));
             }
+            return scenes;
         }
-        return null;
-    }
+
+        public static GameObject FindTargetLoadingZone()
+        {
+            SceneLoadingZone[] scripts = GameObject.FindObjectsOfType<SceneLoadingZone>();
+            foreach (SceneLoadingZone script in scripts)
+            {
+                string scene = script.GetSceneToLoad();
+                if (scene == "Placeholder => Previous Scene Name") //TODO
+                {
+                    return script.gameObject;
+                }
+            }
+            return null;
+        }
+    } 
 }

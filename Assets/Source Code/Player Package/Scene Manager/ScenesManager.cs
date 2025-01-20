@@ -1,12 +1,15 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class ScenesManager : MonoBehaviour
+namespace TCG.Scenes
 {
+    using UnityEngine;
+    using UnityEngine.SceneManagement;
 
-    public void LoadScene(string name)
+    public class ScenesManager : MonoBehaviour
     {
-        SceneManager.LoadScene(name);
-    }
 
+        public void LoadScene(string name)
+        {
+            SceneManager.LoadScene(name);
+        }
+
+    } 
 }
