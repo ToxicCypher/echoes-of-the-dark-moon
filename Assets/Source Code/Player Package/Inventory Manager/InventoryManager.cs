@@ -76,8 +76,8 @@ namespace TCG.Items
             return response;        
         }
 
-        /* Add an Item to Inventory. Respond with success/failure. */
-        public (bool, Item) AddInventoryItem(string name, int quantity = 1)
+        /* Add an Item to Inventory. Respond with success/failure and remainder. */
+        public (bool, Item, int) AddInventoryItem(string name, int quantity = 1)
         {
             /* Sanitize item name. */
             name = Regex.Replace(name, "\\(.*?\\)", string.Empty).Trim();
@@ -85,16 +85,19 @@ namespace TCG.Items
             /* Get the items metadata. */
             Item item = new Item(name, 0);
 
-            /* Check if we can even hold the item. */
+            /* Initialize out variables to hold available slots and remainder. */
+            int remainder = 0;
             List<(int, int)> availableInventorySlots = new List<(int, int)>();
-            if (!IsInventorySpaceAvailable(item, out availableInventorySlots, quantity)) { return (false, item); }
+
+            /* Check if we can even hold the item. */
+            if (!IsInventorySpaceAvailable(item, out availableInventorySlots, out remainder, quantity)) { return (false, item, remainder); }
 
             /* Initialize a response and assume failure initially. */
-            (bool, Item) response = (false, item);
+            (bool, Item, int) response = (false, item, remainder);
 
             /* Increase quantity of slot(s) where defined by IsInventorySpaceAvailable function. */
             IncreaseItemQuantity(availableInventorySlots, item.name);
-            response = (true, item);
+            response = (true, item, remainder);
 
             /* Invoke inventory change delegate. */
             onInventoryUpdate?.Invoke();
@@ -202,10 +205,13 @@ namespace TCG.Items
         }
 
         /* Check if Inventory Limit is Met. Return available/not-available and out's a list of slots with stack room and the amount of stack room + empty slots. */
-        public bool IsInventorySpaceAvailable(Item item, out List<(int, int)> availableInventorySlots, int quantity = 1)
+        public bool IsInventorySpaceAvailable(Item item, out List<(int, int)> availableInventorySlots, out int remainder, int quantity = 1)
         {
             /* Create a copy of quantity to decrement with. */
             int calculatedQuantity = quantity;
+
+            /* Initialize the remainder count to 0. */
+            remainder = 0;
 
             /* Initialize a list to keep track of inventory slot indices that have room for resources. */
             availableInventorySlots = new List<(int, int)>();
@@ -271,8 +277,20 @@ namespace TCG.Items
                     /* Otherwise, keep iterating. */
                 }
 
-                /* Return false because there is not enough spill-over space. */
-                return false;
+                /* By the time we get here, if the quantity has not reduced at all, there is absolutely no space available so return false. */
+
+                if (calculatedQuantity == quantity)
+                {
+                    return false;
+                }
+                else
+                {
+                    /* If we made it here, set the remainder. before returning. */
+                    remainder = calculatedQuantity;
+
+                    /* Return true because there is not enough spill-over space. but we will leave the remainder on the ground after pickup. */
+                    return true;
+                }
             }
             /* Otherwise, just see if there is a slot available. [Non-stackable / Assume quantity is 1] */
             else

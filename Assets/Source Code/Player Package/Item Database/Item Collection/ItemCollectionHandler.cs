@@ -50,8 +50,32 @@ namespace TCG.Items
         {
             if (other.CompareTag(TagMap.player))
             {
-                if (PlayerPackage.InventoryManager.AddInventoryItem(gameObject.name, quantity: itemQuantityHandler.GetQuantity()).Item1 == true)
+
+                /* Check how the item can be best added to the inventory. (fully, with remainder, not possible, etc.)  */
+                (bool, Item, int) result = PlayerPackage.InventoryManager.AddInventoryItem(gameObject.name, quantity: itemQuantityHandler.GetQuantity());
+
+                /* Lets pull the values out of the result for better readability. */
+                bool success = result.Item1;
+                int remainder = result.Item3;
+
+                /* If it is true that the item can be added. */
+                if (success == true)
                 {
+
+                    /* To what extent can the item be added. Check if we need to deal with a remainder. WHAT IS LEFT ON THE GROUND. */
+                    if (remainder > 0)
+                    {
+                        /* We need to clone the existing object. */
+                        GameObject clone = Instantiate(gameObject, gameObject.transform.position, gameObject.transform.rotation, gameObject.transform.parent);
+                    
+                        /* Now we need to assign the remainder quantity to the clone. */
+                        clone.GetComponent<ItemQuantityHandler>().AssignQuantity(remainder);
+                    }
+
+                    /* Now we need to calculate what we actually picked up before we actually do so. WHAT WE ACTUALLY PICKED UP. */
+                    itemQuantityHandler.AssignQuantity(itemQuantityHandler.GetQuantity() - remainder);
+
+                    /* Regardless of remainder, this particular resource needs to be consumed. */
                     col.enabled = false;
                     triggered = true;
                     player = other.gameObject;
