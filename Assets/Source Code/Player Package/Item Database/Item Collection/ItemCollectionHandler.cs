@@ -2,7 +2,6 @@ namespace TCG.Items
 {
 
     using Amplifi;
-    using TMPro;
     using UnityEngine;
 
     public class ItemCollectionHandler : MonoBehaviour
@@ -32,6 +31,15 @@ namespace TCG.Items
             col = GetComponent<BoxCollider>();
         }
 
+        private void Start()
+        {
+            /* Initially, do not allow for the item to be picked up. */
+            col.enabled = false;
+            StartCoroutine(TimeUtils.GenericTimer(3.0f, () => {
+                col.enabled = true;
+            }));
+        }
+
         private void Update()
         {
             if (triggered)
@@ -46,8 +54,10 @@ namespace TCG.Items
             }
         }
 
-        private void OnTriggerStay(Collider other)
+        private void OnTriggerEnter(Collider other)
         {
+            Debug.Log("Check");
+
             if (other.CompareTag(TagMap.player))
             {
 
@@ -76,12 +86,23 @@ namespace TCG.Items
                     itemQuantityHandler.AssignQuantity(itemQuantityHandler.GetQuantity() - remainder);
 
                     /* Regardless of remainder, this particular resource needs to be consumed. */
-                    col.enabled = false;
+                    Destroy(col);
                     triggered = true;
                     player = other.gameObject;
                 }
+
+                /* If we cannot pick this up, ignore checking again for a period of time. */
+                else if (col != null)
+                {
+                    /* Start a cooldown so the pickup logic isn't triggered over and over. */
+                    col.enabled = false;
+                    StartCoroutine(TimeUtils.GenericTimer(1.0f, () => {
+                        col.enabled = true;
+                    }));
+                }
             }
         }
+
     }
 
 }
