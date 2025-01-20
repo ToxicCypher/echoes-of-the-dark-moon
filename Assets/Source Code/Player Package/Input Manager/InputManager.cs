@@ -169,6 +169,10 @@ namespace TCG.Input
                 case InputType.Submit:
                     return submit;
 
+                /* Developer Panel */
+                case InputType.Debug:
+                    return debug;
+
                 default:
                     throw new Exception($"InputType {input.ToString()} is not currently supported.");
             }

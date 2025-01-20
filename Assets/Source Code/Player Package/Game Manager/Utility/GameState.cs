@@ -7,7 +7,8 @@ namespace TCG.Game
         ViewingInventory,
         Cutscene,
         GameOver,
-        ExitGame
+        ExitGame,
+        DeveloperMode
     }
 
 }

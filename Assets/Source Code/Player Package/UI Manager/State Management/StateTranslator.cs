@@ -32,6 +32,10 @@ namespace TCG.UI
                     {
                         return State.Inventory;
                     }
+                case DeveloperPanelState:
+                    {
+                        return State.DeveloperPanel;
+                    }
                 default:
                     {
                         if (state == null && initialized == true)
@@ -78,6 +82,10 @@ namespace TCG.UI
                     {
                         return PlayerPackage.UIManager.Inventory;
                     }
+                case (State.DeveloperPanel):
+                    {
+                        return PlayerPackage.UIManager.DeveloperPanel;
+                    }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
@@ -109,6 +117,10 @@ namespace TCG.UI
                 case ("Inventory"):
                     {
                         return PlayerPackage.UIManager.Inventory;
+                    }
+                case ("DeveloperPanel"):
+                    {
+                        return PlayerPackage.UIManager.DeveloperPanel;
                     }
                 default:
                     {

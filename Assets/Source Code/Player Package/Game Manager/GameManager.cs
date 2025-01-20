@@ -13,6 +13,7 @@ namespace TCG.Game
         public Action onCutScene;
         public Action onGameOver;
         public Action onExitGame;
+        public Action onDeveloperMode;
 
         [SerializeField] private GameState current;
 
@@ -47,6 +48,9 @@ namespace TCG.Game
                     break;
                 case GameState.ExitGame:
                     onExitGame?.Invoke();
+                    break;
+                case GameState.DeveloperMode:
+                    onDeveloperMode?.Invoke();
                     break;
                 default:
                     throw new Exception("The supplied GameState is not currently supported.");

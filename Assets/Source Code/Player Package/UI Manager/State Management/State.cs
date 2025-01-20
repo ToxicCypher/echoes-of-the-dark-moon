@@ -7,7 +7,8 @@ namespace TCG.UI
         Pause,
         Settings,
         ControlMapping,
-        Inventory
+        Inventory,
+        DeveloperPanel
     }
 
 }

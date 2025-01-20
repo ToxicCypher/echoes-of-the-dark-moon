@@ -43,6 +43,7 @@ namespace TCG.UI
             /* Subscribe to Input Callbacks. */
             PlayerPackage.InputManager.Subscribe(OnStart, InputType.Start, started: true);
             PlayerPackage.InputManager.Subscribe(OnSelect, InputType.Select, started: true);
+            PlayerPackage.InputManager.Subscribe(OnDebug, InputType.Debug, started: true);
 
             /* Subscribe to Delegates. */
             PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
@@ -78,6 +79,7 @@ namespace TCG.UI
             /* Unsubscribe from Input Callbacks. */
             PlayerPackage.InputManager.Unsubscribe(OnStart, InputType.Start);
             PlayerPackage.InputManager.Unsubscribe(OnSelect, InputType.Select);
+            PlayerPackage.InputManager.Unsubscribe(OnDebug, InputType.Debug);
 
             /* Unsubscribe from Delegates. */
             PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
@@ -152,6 +154,12 @@ namespace TCG.UI
             AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(PlayerPackage.UIManager.menuAudio, PlayerPackage.UIManager.menuAudioTransitionDuration, false, PlayerPackage.UIManager.musicContext);
             AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetMenuingMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
             PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Pause);
+        }
+
+        private void OnDebug(InputAction.CallbackContext context)
+        {
+            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
+            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.DeveloperPanel);
         }
     }
 

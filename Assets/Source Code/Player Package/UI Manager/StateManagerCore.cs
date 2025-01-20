@@ -33,6 +33,7 @@ namespace TCG.UI
         [SerializeField] public SettingsState Settings;
         [SerializeField] public ControlMappingState ControlMapping;
         [SerializeField] public InventoryState Inventory;
+        [SerializeField] public DeveloperPanelState DeveloperPanel;
 
         void Start()
         {
