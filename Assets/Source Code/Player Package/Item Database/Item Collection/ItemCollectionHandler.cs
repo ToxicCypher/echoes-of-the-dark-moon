@@ -56,8 +56,6 @@ namespace TCG.Items
 
         private void OnTriggerEnter(Collider other)
         {
-            Debug.Log("Check");
-
             if (other.CompareTag(TagMap.player))
             {
 
