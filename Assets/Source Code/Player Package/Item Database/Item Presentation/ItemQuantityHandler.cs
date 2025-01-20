@@ -6,15 +6,15 @@ namespace TCG.Items
     public class ItemQuantityHandler : MonoBehaviour
     {
 
-        /* Private Members. */
-        private float distance = 18.0f;
-
         [Header("UI Components")]
         [Tooltip("text component, displaying the stack quantity of the grounded item.")]
         [SerializeField] private TextMeshPro quantityDisplay;
 
         [Header("Quantity Parameters")]
         [SerializeField] private int quantity = 1;
+
+        /* Private Members */
+        private float threshold = 0.2f; /* Show within normalized distance. */
 
         private void Start()
         {
@@ -26,21 +26,20 @@ namespace TCG.Items
         }
 
         private void Update()
-        {
+        { 
+            /* Get normalized distance between resource and player. */
+            float distance = Vector3.Distance(gameObject.transform.position, PlayerPackage.Player.transform.position);
+
+            distance = MathUtils.NormalizeFloat(distance);
+
             /* Show the quantity when the player is close enough. */
-            if (Vector3.Distance(gameObject.transform.position, PlayerPackage.Player.transform.position) <= distance)
+            if (distance <= threshold)
             {
-                if (quantityDisplay.isActiveAndEnabled == false)
-                {
-                    quantityDisplay.enabled = true;
-                }
+                quantityDisplay.color = new Color(quantityDisplay.color.r, quantityDisplay.color.g, quantityDisplay.color.b, (threshold - distance) * 5.0f);
             }
             else
             {
-                if (quantityDisplay.isActiveAndEnabled == true)
-                {
-                    quantityDisplay.enabled = false;
-                }
+                quantityDisplay.color = new Color(quantityDisplay.color.r, quantityDisplay.color.g, quantityDisplay.color.b, 0.0f);
             }
 
             /* Update the TMPro components text attribute depending on the quantity. */

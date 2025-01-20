@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public static class MathUtils
 {
@@ -21,6 +23,11 @@ public static class MathUtils
                 return false;
             }
         }
+    }
+
+    public static float NormalizeFloat(float value)
+    {
+        return (value - 0.0f) / (100.0f - 0.0f);
     }
 
 }
