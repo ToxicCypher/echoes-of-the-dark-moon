@@ -11,6 +11,7 @@ namespace TCG.UI
     using System.Collections.Generic;
     using TMPro;
     using TCG.Player;
+    using Unity.VisualScripting;
 
     [Serializable]
     public class DeveloperPanelState : BaseState
@@ -34,6 +35,10 @@ namespace TCG.UI
         [SerializeField] private TextMeshProUGUI logContent;
         [SerializeField] private int persistedLogCount;
         private Queue<string> logs;
+
+        [Header("Marker Colors")]
+        [SerializeField] private Color fresh;
+        [SerializeField] private Color stale;
 
         public override void EnterState(StateManagerCore core)
         {
@@ -151,10 +156,15 @@ namespace TCG.UI
 
         private void DrawStateHistory()
         {
+            int steps = 10;
+            int i = 0;
             stateHistory.text = "";
             foreach (Player.BaseState state in Player.StateLineage.GetFullHistory())
             {
-                stateHistory.text += $"{state + "\n"}";
+                float t = i / (float)(steps - 1);
+                Color result = Color.Lerp(fresh, stale, t);
+                stateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
+                i++;
             }
         }
 
@@ -175,6 +185,8 @@ namespace TCG.UI
 
         private void DrawLogs(string logString, string stackTrace, LogType type)
         {
+            /* This should handle duplicate logs. */
+
             if (type == LogType.Log)
             {
                 logs.Enqueue($"{logString}");

@@ -32454,6 +32454,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Package
       objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.fresh.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.fresh.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.fresh.g
+      value: 0.8113208
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.fresh.r
+      value: 0.0763596
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.stale.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.stale.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.stale.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5584867083866969868, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
+      propertyPath: DeveloperPanel.stale.r
+      value: 0.16981131
+      objectReference: {fileID: 0}
     - target: {fileID: 6663452748473178767, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
