@@ -163,7 +163,7 @@ namespace Amplifi
                 {
                     yield break;
                 }
-                source.volume = Mathf.Lerp(initialCurrentVolume, 0.0f, TimeUtils.GetDeltaTime(duration, ref elapsed));
+                source.volume = Mathf.Lerp(initialCurrentVolume, 0.0f, TimeUtils.GetUnscaledDeltaTime(duration, ref elapsed));
                 yield return null;
             }
             source.volume = 0.0f;
