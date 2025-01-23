@@ -15,7 +15,7 @@ namespace TCG.Player
         /* Queue the Current State */
         public static void RecordState(BaseState state)
         {
-            if (history.Count > maximum)
+            if (history.Count >= maximum)
             {
                 history.Dequeue();
             }
