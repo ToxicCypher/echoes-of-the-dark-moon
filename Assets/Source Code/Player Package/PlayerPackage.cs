@@ -18,8 +18,8 @@ public class PlayerPackage : MonoBehaviour
     public PlayerPackage Instance { get; private set; }
 
     [Header("Monobehaviours")]
-    [SerializeField] private GameManager GameManagerRef;
-    [SerializeField] private TCG.UI.StateManagerCore UIManagerRef;
+    [SerializeField] private GameStateManager GameManagerRef;
+    [SerializeField] private UIStateManager UIManagerRef;
     [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
     [SerializeField] private ScenesManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
@@ -35,8 +35,8 @@ public class PlayerPackage : MonoBehaviour
     [SerializeField] private GameObject PlayerRef;
 
     /* Monobehaviour References. */
-    public static GameManager GameManager;
-    public static TCG.UI.StateManagerCore UIManager;
+    public static GameStateManager GameManager;
+    public static UIStateManager UIManager;
     public static AsyncScenesManager AsyncScenesManager;
     public static ScenesManager ScenesManager;
     public static MaterialManager MaterialManager;
@@ -44,7 +44,7 @@ public class PlayerPackage : MonoBehaviour
     public static InventoryManager InventoryManager;
     public static GraphicsManager GraphicsManager;
     public static AudioManager AudioManager;
-    public static TCG.Player.StateManagerCore Player;
+    public static PlayerStateManager Player;
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
     public static CameraManager CameraManager;
@@ -79,13 +79,13 @@ public class PlayerPackage : MonoBehaviour
 
         /* Prepare & Setup Player */
         PlayerRef = Instantiate(PlayerRef, gameObject.transform.position, Quaternion.identity, gameObject.transform);
-        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().mainCamera = CameraManager.Camera;
-        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
-        Player = PlayerRef.GetComponent<TCG.Player.StateManagerCore>();
+        PlayerRef.GetComponent<PlayerStateManager>().mainCamera = CameraManager.Camera;
+        PlayerRef.GetComponent<PlayerStateManager>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
+        Player = PlayerRef.GetComponent<PlayerStateManager>();
 
         /* Setup Free-Look Camera */
-        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera.LookAt = PlayerRef.transform;
-        PlayerRef.GetComponent<TCG.Player.StateManagerCore>().thirdPersonCamera.Follow = PlayerRef.transform;
+        PlayerRef.GetComponent<PlayerStateManager>().thirdPersonCamera.LookAt = PlayerRef.transform;
+        PlayerRef.GetComponent<PlayerStateManager>().thirdPersonCamera.Follow = PlayerRef.transform;
 
         /* Setup Managers */
         GameManager = GameManagerRef;
@@ -99,9 +99,6 @@ public class PlayerPackage : MonoBehaviour
         AudioManager = AudioManagerRef;
         InputManager = InputManagerRef;
         TemporalManager = TemporalManagerRef;
-
-        /* Initially Set Game State. */
-        GameManager.SetGameState(GameState.Default);
 
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);

@@ -7,24 +7,24 @@ namespace TCG.Player
     {
         public abstract StateMetadata GetMetadata();
 
-        public abstract void OnEnableState(StateManagerCore core);
+        public abstract void OnEnableState(PlayerStateManager core);
 
-        public abstract void EnterState(StateManagerCore core);
+        public abstract void EnterState(PlayerStateManager core);
 
-        public abstract void ExitState(StateManagerCore core);
+        public abstract void ExitState(PlayerStateManager core);
 
-        public abstract void OnDisableState(StateManagerCore core);
+        public abstract void OnDisableState(PlayerStateManager core);
 
-        public abstract void UpdateState(StateManagerCore core);
+        public abstract void UpdateState(PlayerStateManager core);
 
-        public abstract void LateUpdateState(StateManagerCore core);
+        public abstract void LateUpdateState(PlayerStateManager core);
 
-        public abstract void FixedUpdateState(StateManagerCore core);
+        public abstract void FixedUpdateState(PlayerStateManager core);
 
-        public abstract void OnCollisionEnter(StateManagerCore core, Collision collision);
+        public abstract void OnCollisionEnter(PlayerStateManager core, Collision collision);
 
-        public abstract void OnTriggerEnter(StateManagerCore core, Collider other);
+        public abstract void OnTriggerEnter(PlayerStateManager core, Collider other);
 
-        public abstract void OnTriggerExit(StateManagerCore core, Collider other);
+        public abstract void OnTriggerExit(PlayerStateManager core, Collider other);
     } 
 }

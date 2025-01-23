@@ -7,7 +7,7 @@ namespace TCG.Player
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(BoxCollider))]
     [RequireComponent(typeof(Animator))]
-    public class StateManagerCore : MonoBehaviour
+    public class PlayerStateManager : MonoBehaviour
     {
         [Header("Shared Components")]
         [Tooltip("Reference to the camera that is rendering the scene.")]
@@ -32,20 +32,20 @@ namespace TCG.Player
         void Start()
         {
             /* Subscribe to Delegates [Timestoppers] */
-            PlayerPackage.GameManager.onCutScene -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onCutScene += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onPause -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onPause += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Cutscene.onCutscene -= () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Cutscene.onCutscene += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.GameOver.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.GameOver.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Paused.onPaused -= () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Paused.onPaused += () => StateManagerFlags.PLAYER_DISABLED = true;
 
             /* Subscribe to Delegates [Not Timestoppers] */
-            PlayerPackage.GameManager.onExitGame -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onExitGame += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onViewingInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onViewingInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
-            PlayerPackage.GameManager.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
+            PlayerPackage.GameManager.Exiting.onExitingGame -= () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Exiting.onExitingGame += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Inventory.onInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Inventory.onInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Default.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
+            PlayerPackage.GameManager.Default.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
 
             StateTranslator.DetermineStartingState(startingState);
         }
@@ -85,13 +85,19 @@ namespace TCG.Player
 
         public void SwitchState(BaseState state)
         {
-            StateLineage.targetState = StateTranslator.ToState(state);
-            StateLineage.currentState.OnDisableState(this);
-            StateLineage.currentState.ExitState(this);
+            /* Exiting Current State. */
+            /* Is there a state to exit? */
+            if (StateLineage.currentState != null)
+            {
+                StateLineage.currentState.OnDisableState(this);
+                StateLineage.currentState.ExitState(this);
+            }
+
+            /* Entering New State. */
             StateLineage.currentState = state;
             StateLineage.RecordState(StateLineage.currentState);
-            state.EnterState(this);
-            state.OnEnableState(this);
+            StateLineage.currentState.EnterState(this);
+            StateLineage.currentState.OnEnableState(this);
         }
     }
 }

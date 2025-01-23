@@ -33,12 +33,12 @@ namespace TCG.UI
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button exitGameButton;
 
-        public override void EnterState(StateManagerCore core)
+        public override void EnterState(UIStateManager core)
         {
             if (StateLineage.GetPreviousState() == core.HUD)
             {
                 /* Set Game State */
-                PlayerPackage.GameManager.SetGameState(GameState.Paused);
+                PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Paused);
 
                 /* Set Time Scale. */
                 TimeUtils.SetTimeScale(0);
@@ -57,30 +57,30 @@ namespace TCG.UI
             exitGameButton.onClick.AddListener(OnExitGame);
         }
 
-        public override void OnEnableState(StateManagerCore core)
+        public override void OnEnableState(UIStateManager core)
         {
             /* Allow Event System Navigation. */
             EventSystem.current.sendNavigationEvents = true;
         }
 
-        public override void UpdateState(StateManagerCore core)
+        public override void UpdateState(UIStateManager core)
         {
 
         }
 
-        public override void LateUpdateState(StateManagerCore core)
+        public override void LateUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void FixedUpdateState(StateManagerCore core)
+        public override void FixedUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void OnDisableState(StateManagerCore core)
+        public override void OnDisableState(UIStateManager core)
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
             /* Disable the UI. */
             userInterface.SetActive(false);
@@ -95,7 +95,7 @@ namespace TCG.UI
             exitGameButton.onClick.RemoveAllListeners();
         }
 
-        public override void ExitState(StateManagerCore core)
+        public override void ExitState(UIStateManager core)
         {
             /* Reset Event System. */
             EventSystem.current.SetSelectedGameObject(null);
@@ -143,7 +143,7 @@ namespace TCG.UI
 
         public void OnContinue()
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
@@ -153,7 +153,7 @@ namespace TCG.UI
 
         public void OnSettings()
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
             PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Settings);
@@ -162,9 +162,9 @@ namespace TCG.UI
         /* Eventually send the game state back to the main menu. */
         public void OnExitGame()
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             EventSystem.current.sendNavigationEvents = false;
-            PlayerPackage.GameManager.SetGameState(GameState.ExitGame);
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Exiting);
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiControlTower.Decommission(exitGameTransitionDuration);
             PlayerPackage.UIManager.StartCoroutine(SceneTransitions.SimpleFade(userInterface, new Color(0, 0, 0, 0), Color.black, exitGameTransitionDuration, () =>
@@ -186,7 +186,7 @@ namespace TCG.UI
 
         private void OnSelect(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
@@ -195,7 +195,7 @@ namespace TCG.UI
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
             AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
             AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);

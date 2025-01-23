@@ -34,7 +34,7 @@ namespace TCG.UI
         void IPointerClickHandler.OnPointerClick(PointerEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
@@ -44,7 +44,7 @@ namespace TCG.UI
         void ISelectHandler.OnSelect(BaseEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
@@ -54,7 +54,7 @@ namespace TCG.UI
         void ISubmitHandler.OnSubmit(BaseEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == GameState.ExitGame) { return; }
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */

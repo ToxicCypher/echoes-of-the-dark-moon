@@ -4,7 +4,7 @@ namespace TCG.UI
     using System;
     using UnityEngine;
 
-    public class StateManagerCore : MonoBehaviour
+    public class UIStateManager : MonoBehaviour
     {
         /* delegates */
         public Action<float> onScreenBrightnessChanged;
@@ -57,9 +57,15 @@ namespace TCG.UI
 
         public void SwitchState(BaseState state)
         {
-            StateLineage.targetState = StateTranslator.ToState(state);
-            StateLineage.currentState.OnDisableState(this);
-            StateLineage.currentState.ExitState(this);
+            /* Exiting Current State. */
+            /* Is there a state to exit? */
+            if (StateLineage.currentState != null)
+            {
+                StateLineage.currentState.OnDisableState(this);
+                StateLineage.currentState.ExitState(this);
+            }
+
+            /* Entering New State. */
             StateLineage.currentState = state;
             StateLineage.RecordState(StateLineage.currentState);
             StateLineage.currentState.EnterState(this);

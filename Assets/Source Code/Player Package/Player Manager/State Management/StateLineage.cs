@@ -10,7 +10,6 @@ namespace TCG.Player
         public static List<BaseState> list = new List<BaseState>();
 
         public static BaseState currentState;
-        public static State targetState;
 
         /* Queue the Current State */
         public static void RecordState(BaseState state)

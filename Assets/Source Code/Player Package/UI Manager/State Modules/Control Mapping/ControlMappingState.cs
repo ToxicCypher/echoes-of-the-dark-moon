@@ -21,7 +21,7 @@ namespace TCG.UI
         [Tooltip("The first selected game object supplied to the Event System under certain conditions.")]
         [SerializeField] private GameObject firstSelected;
 
-        public override void EnterState(StateManagerCore core)
+        public override void EnterState(UIStateManager core)
         {
             /* Set Time Scale. */
             TimeUtils.SetTimeScale(0);
@@ -33,28 +33,28 @@ namespace TCG.UI
             PlayerPackage.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
         }
 
-        public override void OnEnableState(StateManagerCore core)
+        public override void OnEnableState(UIStateManager core)
         {
             /* Allow Event System Navigation. */
             EventSystem.current.sendNavigationEvents = true;
         }
 
-        public override void UpdateState(StateManagerCore core)
+        public override void UpdateState(UIStateManager core)
         {
 
         }
 
-        public override void LateUpdateState(StateManagerCore core)
+        public override void LateUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void FixedUpdateState(StateManagerCore core)
+        public override void FixedUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void OnDisableState(StateManagerCore core)
+        public override void OnDisableState(UIStateManager core)
         {
             /* Disable the UI. */
             userInterface.SetActive(false);
@@ -63,7 +63,7 @@ namespace TCG.UI
             PlayerPackage.InputManager.Unsubscribe(OnDash, InputType.Dash);
         }
 
-        public override void ExitState(StateManagerCore core)
+        public override void ExitState(UIStateManager core)
         {
             /* Reset Event System. */
             EventSystem.current.SetSelectedGameObject(null);

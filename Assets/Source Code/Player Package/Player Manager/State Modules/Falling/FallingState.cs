@@ -34,7 +34,7 @@ namespace TCG.Player
             );
         }
 
-        public override void EnterState(StateManagerCore core)
+        public override void EnterState(PlayerStateManager core)
         {
             AnimationManager.CrossfadeAnimation();
             if (StateMetadataInterface.StateIsGrounded(previous: true) == true)
@@ -56,12 +56,12 @@ namespace TCG.Player
             PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
         }
 
-        public override void OnEnableState(StateManagerCore core)
+        public override void OnEnableState(PlayerStateManager core)
         {
 
         }
 
-        public override void UpdateState(StateManagerCore core)
+        public override void UpdateState(PlayerStateManager core)
         {
             RotationManager.SetRotation(moveInput);
             if (core.controller.velocity.y > 0.0f)
@@ -79,42 +79,42 @@ namespace TCG.Player
             StateCheck(core);
         }
 
-        public override void LateUpdateState(StateManagerCore core)
+        public override void LateUpdateState(PlayerStateManager core)
         {
 
         }
 
-        public override void FixedUpdateState(StateManagerCore core)
+        public override void FixedUpdateState(PlayerStateManager core)
         {
 
         }
 
-        public override void OnDisableState(StateManagerCore core)
+        public override void OnDisableState(PlayerStateManager core)
         {
 
         }
 
-        public override void ExitState(StateManagerCore core)
+        public override void ExitState(PlayerStateManager core)
         {
 
         }
 
-        public override void OnCollisionEnter(StateManagerCore core, Collision collision)
+        public override void OnCollisionEnter(PlayerStateManager core, Collision collision)
         {
 
         }
 
-        public override void OnTriggerEnter(StateManagerCore core, Collider other)
+        public override void OnTriggerEnter(PlayerStateManager core, Collider other)
         {
 
         }
 
-        public override void OnTriggerExit(StateManagerCore core, Collider other)
+        public override void OnTriggerExit(PlayerStateManager core, Collider other)
         {
 
         }
 
-        private void StateCheck(StateManagerCore core)
+        private void StateCheck(PlayerStateManager core)
         {
             if (core.controller.isGrounded == true)
             {

@@ -5,9 +5,6 @@ namespace TCG.UI
     public static class StateTranslator
     {
 
-        /* Disregard ToState Errors on First Frame. */
-        private static bool initialized = false;
-
         public static State ToState(BaseState state)
         {
             switch (state)
@@ -38,21 +35,8 @@ namespace TCG.UI
                     }
                 default:
                     {
-                        if (state == null && initialized == true)
-                        {
-                            Debug.LogWarning($"[StateTranslator.ToState]: 'state' is null, defaulting return value to {State.HUD}.");
-                            return State.HUD;
-                        }
-                        else if (state == null && initialized == false)
-                        {
-                            initialized = true;
-                            return State.HUD;
-                        }
-                        else
-                        {
-                            Debug.LogWarning($"[StateTranslator.ToState]: No suitable case found for {state}.");
-                            return State.HUD;
-                        }
+                        Debug.LogWarning($"[StateTranslator.ToState]: No suitable case found for {state}.");
+                        return State.HUD;
                     }
 
             }

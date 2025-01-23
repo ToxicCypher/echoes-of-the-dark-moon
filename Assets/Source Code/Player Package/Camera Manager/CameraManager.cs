@@ -13,10 +13,10 @@ namespace TCG.Camera
         private void Start()
         {
             /* Subscribe to Game State Delegate(s) */
-            PlayerPackage.GameManager.onViewingInventory -= DisableCameraLook;
-            PlayerPackage.GameManager.onViewingInventory += DisableCameraLook;
-            PlayerPackage.GameManager.onDefault -= EnableCameraLook;
-            PlayerPackage.GameManager.onDefault += EnableCameraLook;
+            PlayerPackage.GameManager.Inventory.onInventory -= DisableCameraLook;
+            PlayerPackage.GameManager.Inventory.onInventory += DisableCameraLook;
+            PlayerPackage.GameManager.Default.onDefault -= EnableCameraLook;
+            PlayerPackage.GameManager.Default.onDefault += EnableCameraLook;
         }
 
         private void EnableCameraLook()

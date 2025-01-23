@@ -34,10 +34,10 @@ namespace TCG.UI
         [SerializeField] private List<RectTransform> inventorySlots;
 
 
-        public override void EnterState(StateManagerCore core)
+        public override void EnterState(UIStateManager core)
         {
             /* Set Game State */
-            PlayerPackage.GameManager.SetGameState(GameState.ViewingInventory);
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Inventory);
 
             /* Set Time Scale. */
             TimeUtils.SetTimeScale(1);
@@ -53,7 +53,7 @@ namespace TCG.UI
             PlayerPackage.InventoryManager.onInventoryUpdate += PopulateInventory;
         }
 
-        public override void OnEnableState(StateManagerCore core)
+        public override void OnEnableState(UIStateManager core)
         {
             /* Allow Event System Navigation. */
             EventSystem.current.sendNavigationEvents = true;
@@ -61,25 +61,25 @@ namespace TCG.UI
             PopulateInventory();
         }
 
-        public override void UpdateState(StateManagerCore core)
+        public override void UpdateState(UIStateManager core)
         {
 
         }
 
-        public override void LateUpdateState(StateManagerCore core)
+        public override void LateUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void FixedUpdateState(StateManagerCore core)
+        public override void FixedUpdateState(UIStateManager core)
         {
 
         }
 
-        public override void OnDisableState(StateManagerCore core)
+        public override void OnDisableState(UIStateManager core)
         {
             /* Return GameState to Default. */
-            PlayerPackage.GameManager.SetGameState(GameState.Default);
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
 
             /* Disable the UI. */
             userInterface.SetActive(false);
@@ -92,7 +92,7 @@ namespace TCG.UI
             PlayerPackage.InventoryManager.onInventoryUpdate -= PopulateInventory;
         }
 
-        public override void ExitState(StateManagerCore core)
+        public override void ExitState(UIStateManager core)
         {
             /* Reset Event System. */
             EventSystem.current.SetSelectedGameObject(null);

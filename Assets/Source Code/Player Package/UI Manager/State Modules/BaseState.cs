@@ -8,19 +8,19 @@ namespace TCG.UI
     {
 
         /* Monobehaviour Functions */
-        public abstract void OnEnableState(StateManagerCore core);
+        public abstract void OnEnableState(UIStateManager core);
 
-        public abstract void EnterState(StateManagerCore core);
+        public abstract void EnterState(UIStateManager core);
 
-        public abstract void ExitState(StateManagerCore core);
+        public abstract void ExitState(UIStateManager core);
 
-        public abstract void OnDisableState(StateManagerCore core);
+        public abstract void OnDisableState(UIStateManager core);
 
-        public abstract void UpdateState(StateManagerCore core);
+        public abstract void UpdateState(UIStateManager core);
 
-        public abstract void LateUpdateState(StateManagerCore core);
+        public abstract void LateUpdateState(UIStateManager core);
 
-        public abstract void FixedUpdateState(StateManagerCore core);
+        public abstract void FixedUpdateState(UIStateManager core);
 
         /* Selectable Input Events */
         public abstract void OnPointerEnter(PointerEventData data);

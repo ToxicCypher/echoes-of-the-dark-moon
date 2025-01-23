@@ -1,13 +1,14 @@
 namespace TCG.Game
 {
-    public enum GameState
+    [System.Serializable]
+    public enum State
     {
         Default,
         Paused,
-        ViewingInventory,
+        Inventory,
         Cutscene,
+        Exiting,
         GameOver,
-        ExitGame,
         DeveloperMode
     }
 

@@ -28,16 +28,16 @@ namespace TCG.UI
             PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged -= ToggleCursor;
             PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += ToggleCursor;
 
-            PlayerPackage.GameManager.onPause -= () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.onPause += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.onViewingInventory -= () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.onViewingInventory += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.onDefault -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onDefault += () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onCutScene -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onCutScene += () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onGameOver -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.onGameOver += () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.Paused.onPaused -= () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.Paused.onPaused += () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.Inventory.onInventory -= () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.Inventory.onInventory += () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.Default.onDefault -= () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.Default.onDefault += () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.Cutscene.onCutscene -= () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.Cutscene.onCutscene += () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.GameOver.onGameOver -= () => { SetSoftwareCursorUnavailable(); };
+            PlayerPackage.GameManager.GameOver.onGameOver += () => { SetSoftwareCursorUnavailable(); };
         }
 
         private void Start()
