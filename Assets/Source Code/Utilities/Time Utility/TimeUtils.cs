@@ -22,6 +22,20 @@ public static class TimeUtils
         return time;
     }
 
+    public static float GetDynamicDeltaTime(float duration, ref float elapsed)
+    {
+        if (Time.timeScale == 0)
+        {
+            elapsed += Time.unscaledDeltaTime;
+        }
+        else
+        {
+            elapsed += Time.deltaTime;
+        }
+        float time = Mathf.Clamp01(elapsed / duration);
+        return time;
+    }
+
     public static IEnumerator GenericTimer(float duration, System.Action callback)
     {
         yield return new WaitForSecondsRealtime(duration);

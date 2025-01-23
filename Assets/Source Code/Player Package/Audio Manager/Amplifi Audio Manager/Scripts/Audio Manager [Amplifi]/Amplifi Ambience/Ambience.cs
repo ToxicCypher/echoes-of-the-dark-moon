@@ -78,7 +78,7 @@ namespace Amplifi
             float initialVolume = source.volume;
             while (elapsed < duration)
             {
-                source.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDeltaTime(duration, ref elapsed));
+                source.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDynamicDeltaTime(duration, ref elapsed));
                 yield return null;
             }
             source.volume = targetVolume;

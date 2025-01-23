@@ -207,7 +207,7 @@ namespace Amplifi
             float initialVolume = current.volume;
             while (current.volume > targetVolume)
             {
-                current.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetUnscaledDeltaTime(duration, ref elapsed));
+                current.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDynamicDeltaTime(duration, ref elapsed));
                 yield return null;
             }
             current.volume = targetVolume;
@@ -241,7 +241,7 @@ namespace Amplifi
             float initialVolume = next.volume;
             while (next.volume < targetVolume)
             {
-                next.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetUnscaledDeltaTime(duration, ref elapsed));
+                next.volume = Mathf.Lerp(initialVolume, targetVolume, TimeUtils.GetDynamicDeltaTime(duration, ref elapsed));
                 yield return null;
             }
             next.volume = targetVolume;
@@ -266,7 +266,7 @@ namespace Amplifi
             float initialVolume = source.volume;
             while (source.volume != 0.0f) 
             {
-                source.volume = Mathf.Lerp(initialVolume, 0.0f, TimeUtils.GetUnscaledDeltaTime(1.0f, ref elapsed));
+                source.volume = Mathf.Lerp(initialVolume, 0.0f, TimeUtils.GetDynamicDeltaTime(1.0f, ref elapsed));
                 yield return null;
             }
             source.volume = 0.0f;
