@@ -32,7 +32,7 @@ namespace TCG.Player
                 inputThreshold: 0.25f,
                 transitionDurations: new Dictionary<State, float>
                 {
-                { State.Idle, 0.1f },
+                { State.Idling, 0.1f },
                 { State.Walking, 0.1f },
                 { State.Running, 0.1f }
                 }
@@ -121,7 +121,7 @@ namespace TCG.Player
                 }
                 else
                 {
-                    core.SwitchState(core.Idle);
+                    core.SwitchState(core.Idling);
                     return;
                 }
             }

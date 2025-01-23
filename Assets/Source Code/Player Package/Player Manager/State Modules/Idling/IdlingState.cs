@@ -7,7 +7,7 @@ namespace TCG.Player
     using UnityEngine.InputSystem;
 
     [System.Serializable]
-    public class IdleState : BaseState
+    public class IdlingState : BaseState
     {
         [Header("Movement Variables")]
         [Tooltip("The movement speed applied in this state.")]

@@ -3,7 +3,7 @@ namespace TCG.Player
     [System.Serializable]
     public enum State
     {
-        Idle,
+        Idling,
         Walking,
         Running,
         Jumping,

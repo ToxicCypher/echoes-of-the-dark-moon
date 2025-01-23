@@ -27,7 +27,7 @@ namespace TCG.Player
                 inputThreshold: 0.2f,
                 transitionDurations: new Dictionary<State, float>
                 {
-                { State.Idle, 0.025f },
+                { State.Idling, 0.025f },
                 { State.Running, 0.5f },
                 { State.Falling, 0.1f },
                 { State.Jumping, 0.1f }
@@ -39,7 +39,7 @@ namespace TCG.Player
         {
             jumpInput = false;
             AnimationManager.CrossfadeAnimation();
-            if (StateLineage.GetPreviousState() == core.Idle)
+            if (StateLineage.GetPreviousState() == core.Idling)
             {
                 SpeedManager.currentSpeed = speed * 0.5f;
             }
@@ -112,9 +112,9 @@ namespace TCG.Player
                 return;
             }
 
-            if (SpeedManager.currentSpeed <= core.Idle.speed)
+            if (SpeedManager.currentSpeed <= core.Idling.speed)
             {
-                core.SwitchState(core.Idle);
+                core.SwitchState(core.Idling);
                 return;
             }
 

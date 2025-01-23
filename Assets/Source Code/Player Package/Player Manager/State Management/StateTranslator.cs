@@ -9,9 +9,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case IdleState:
+                case IdlingState:
                     {
-                        return State.Idle;
+                        return State.Idling;
                     }
                 case WalkingState:
                     {
@@ -32,7 +32,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToState]: No suitable case found for {state}.");
-                        return State.Idle;
+                        return State.Idling;
                     }
 
             }
@@ -42,9 +42,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case (State.Idle):
+                case (State.Idling):
                     {
-                        return PlayerPackage.Player.Idle;
+                        return PlayerPackage.Player.Idling;
                     }
                 case (State.Walking):
                     {
@@ -65,7 +65,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Idle;
+                        return PlayerPackage.Player.Idling;
                     }
             }
         }
@@ -74,9 +74,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case ("Idle"):
+                case ("Idling"):
                     {
-                        return PlayerPackage.Player.Idle;
+                        return PlayerPackage.Player.Idling;
                     }
                 case ("Walking"):
                     {
@@ -97,7 +97,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Idle;
+                        return PlayerPackage.Player.Idling;
                     }
             }
         }

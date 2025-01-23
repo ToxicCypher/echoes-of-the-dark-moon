@@ -130,7 +130,7 @@ namespace TCG.Player
                 }
                 else
                 {
-                    core.SwitchState(core.Idle);
+                    core.SwitchState(core.Idling);
                     return;
                 }
             }
