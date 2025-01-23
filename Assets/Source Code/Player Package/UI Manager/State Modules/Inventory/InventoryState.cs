@@ -78,9 +78,6 @@ namespace TCG.UI
 
         public override void OnDisableState(UIStateManager core)
         {
-            /* Return GameState to Default. */
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
-
             /* Disable the UI. */
             userInterface.SetActive(false);
 

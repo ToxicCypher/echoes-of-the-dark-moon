@@ -4,18 +4,19 @@ namespace TCG.Game
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using Unity.VisualScripting;
 
     public static class StateLineage
     {
         public static Queue<BaseState> history = new Queue<BaseState> { };
         public static List<BaseState> list = new List<BaseState>();
-
         public static BaseState currentState;
+        public static int maximum = 5;
 
         /* Queue the Current State */
         public static void RecordState(BaseState state)
         {
-            if (history.Count > 10)
+            if (history.Count > maximum)
             {
                 history.Dequeue();
             }

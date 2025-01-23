@@ -26,8 +26,9 @@ namespace TCG.UI
         [SerializeField] private GameObject firstSelected;
 
         [Header("Panel UI Components")]
-        [SerializeField] private TextMeshProUGUI stateHistory;
-        [SerializeField] private TextMeshProUGUI gameState;
+        [SerializeField] private TextMeshProUGUI playerStateHistory;
+        [SerializeField] private TextMeshProUGUI gameStateHistory;
+        [SerializeField] private TextMeshProUGUI uiStateHistory;
         [SerializeField] private TextMeshProUGUI moveInputAverage;
         [SerializeField] private TextMeshProUGUI controlScheme;
 
@@ -42,6 +43,9 @@ namespace TCG.UI
 
         public override void EnterState(UIStateManager core)
         {
+            /* Set Game State */
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.DeveloperMode);
+
             /* Set Time Scale. */
             TimeUtils.SetTimeScale(1);
 
@@ -72,7 +76,7 @@ namespace TCG.UI
         public override void UpdateState(UIStateManager core)
         {
             /* Draw Steps Here. */
-            DrawStateHistory();
+            DrawPlayerStateHistory();
             DrawMoveInputAverage();
         }
 
@@ -84,7 +88,8 @@ namespace TCG.UI
         public override void FixedUpdateState(UIStateManager core)
         {
             /* Draw Less Urgent Info Here. */
-            DrawGameState();
+            DrawGameStateHistory();
+            DrawUIStateHistory();
         }
 
         public override void OnDisableState(UIStateManager core)
@@ -154,23 +159,46 @@ namespace TCG.UI
             PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
         }
 
-        private void DrawStateHistory()
+        private void DrawPlayerStateHistory()
         {
-            int steps = 10;
+            int steps = Player.StateLineage.maximum;
             int i = 0;
-            stateHistory.text = "";
+            playerStateHistory.text = "";
             foreach (Player.BaseState state in Player.StateLineage.GetFullHistory())
             {
                 float t = i / (float)(steps - 1);
                 Color result = Color.Lerp(fresh, stale, t);
-                stateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
+                playerStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
                 i++;
             }
         }
 
-        private void DrawGameState()
+        private void DrawGameStateHistory()
         {
-            gameState.text = PlayerPackage.GameManager.GetGameState().ToString();
+            int steps = Game.StateLineage.maximum;
+            int i = 0;
+            gameStateHistory.text = "";
+            foreach (Game.BaseState state in Game.StateLineage.GetFullHistory())
+            {
+                float t = i / (float)(steps - 1);
+                Color result = Color.Lerp(fresh, stale, t);
+                gameStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
+                i++;
+            }
+        }
+
+        private void DrawUIStateHistory()
+        {
+            int steps = UI.StateLineage.maximum;
+            int i = 0;
+            uiStateHistory.text = "";
+            foreach (UI.BaseState state in UI.StateLineage.GetFullHistory())
+            {
+                float t = i / (float)(steps - 1);
+                Color result = Color.Lerp(fresh, stale, t);
+                uiStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
+                i++;
+            }
         }
 
         private void DrawMoveInputAverage()
