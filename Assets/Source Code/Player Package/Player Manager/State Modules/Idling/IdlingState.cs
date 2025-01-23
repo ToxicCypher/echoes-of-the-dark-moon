@@ -21,7 +21,7 @@ namespace TCG.Player
         {
             return new StateMetadata(
                 grounded: true,
-                animation: "Idle",
+                animation: "Idling",
                 style: StateStyle.Grounded,
                 maxSpeed: speed,
                 inputThreshold: 0.0f,
