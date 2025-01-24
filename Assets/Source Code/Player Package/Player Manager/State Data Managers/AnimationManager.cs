@@ -15,6 +15,16 @@ namespace TCG.Player
             PlayerPackage.Player.animator.CrossFadeInFixedTime(StateMetadataInterface.GetStateAnimation(), StateMetadataInterface.GetStateTransitionDuration(), 0);
         }
 
+        public static void SetBlendParameters(string parameter, float value)
+        {
+            PlayerPackage.Player.animator.SetFloat(parameter, value);
+        }
+
+        public static void ToggleRootMotion()
+        {
+            PlayerPackage.Player.animator.applyRootMotion = StateMetadataInterface.GetFullMetadata().GetUseRootMotion();
+        }
+
         public static IEnumerator AnimationClipTimer(AnimationClip clip, bool delay, System.Action<bool> callback)
         {
             if (delay == true)

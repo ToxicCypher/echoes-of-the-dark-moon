@@ -23,7 +23,9 @@ namespace TCG.Player
         {
             return new StateMetadata(
                 grounded: false,
+                useRootMotion: false,
                 animation: "Falling",
+                blendParameters: null,
                 style: StateStyle.Airborne,
                 maxSpeed: speed,
                 inputThreshold: 0.25f,
@@ -37,6 +39,7 @@ namespace TCG.Player
         public override void EnterState(PlayerStateManager core)
         {
             AnimationManager.CrossfadeAnimation();
+            AnimationManager.ToggleRootMotion();
             if (StateMetadataInterface.StateIsGrounded(previous: true) == true)
             {
                 MovementManager.movement.y *= 0.5f;

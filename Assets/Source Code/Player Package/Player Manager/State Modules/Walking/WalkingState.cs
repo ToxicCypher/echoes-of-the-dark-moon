@@ -21,7 +21,9 @@ namespace TCG.Player
         {
             return new StateMetadata(
                 grounded: true,
+                useRootMotion: true,
                 animation: "Walking",
+                blendParameters: null,
                 style: StateStyle.Grounded,
                 maxSpeed: speed,
                 inputThreshold: 0.2f,
@@ -39,6 +41,7 @@ namespace TCG.Player
         {
             jumpInput = false;
             AnimationManager.CrossfadeAnimation();
+            AnimationManager.ToggleRootMotion();
             if (StateLineage.GetPreviousState() == core.Idling)
             {
                 SpeedManager.currentSpeed = speed * 0.5f;

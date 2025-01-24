@@ -26,7 +26,9 @@ namespace TCG.Player
         {
             return new StateMetadata(
                 grounded: false,
+                useRootMotion: false,
                 animation: "Jumping",
+                blendParameters: null,
                 style: StateStyle.Airborne,
                 maxSpeed: speed,
                 inputThreshold: 0.25f,
@@ -43,6 +45,7 @@ namespace TCG.Player
         {
             jumpInput = true;
             AnimationManager.CrossfadeAnimation();
+            AnimationManager.ToggleRootMotion();
             PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
             PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
         }

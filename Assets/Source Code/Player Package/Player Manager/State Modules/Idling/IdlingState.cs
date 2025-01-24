@@ -21,7 +21,9 @@ namespace TCG.Player
         {
             return new StateMetadata(
                 grounded: true,
+                useRootMotion: true,
                 animation: "Idling",
+                blendParameters: null,
                 style: StateStyle.Grounded,
                 maxSpeed: speed,
                 inputThreshold: 0.0f,
@@ -37,6 +39,7 @@ namespace TCG.Player
         {
             jumpInput = false;
             AnimationManager.CrossfadeAnimation();
+            AnimationManager.ToggleRootMotion();
             PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
             PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
         }

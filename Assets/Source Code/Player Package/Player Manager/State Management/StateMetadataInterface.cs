@@ -90,7 +90,7 @@ namespace TCG.Player
         }
 
 
-        /* Get Full Metadata for Target State */
+        /* Get Full Metadata for Target State, Return Current State Metadata if no Target Specified. */
         public static StateMetadata GetFullMetadata(State? target = null)
         {
             if (target != null)
@@ -99,7 +99,7 @@ namespace TCG.Player
             }
             else
             {
-                throw new System.Exception("Target state was not provided.");
+                return StateLineage.list[0].GetMetadata();
             }
         }
     }
