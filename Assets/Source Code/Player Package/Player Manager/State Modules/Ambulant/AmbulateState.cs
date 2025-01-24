@@ -7,12 +7,15 @@ namespace TCG.Player
     using UnityEngine.InputSystem;
 
     [System.Serializable]
-    public class WalkingState : BaseState
+    public class AmbulateState : BaseState
     {
         [Header("Movement Variables")]
         [Tooltip("The movement speed applied in this state.")]
-        [Range(0.0f, 100.0f)]
+        [Range(0.01f, 100.0f)]
         [SerializeField] public float speed;
+        [Tooltip("The maximum movement speed the player can reach in this state.")]
+        [Range(0.01f, 100.0f)]
+        [SerializeField] public float maxSpeed;
 
         private Vector2 moveInput;
         private bool jumpInput;
@@ -22,15 +25,12 @@ namespace TCG.Player
             return new StateMetadata(
                 grounded: true,
                 useRootMotion: true,
-                animation: "Walking",
-                blendParameters: null,
+                animation: "Idling",
+                blendParameter: "Ambulation",
                 style: StateStyle.Grounded,
-                maxSpeed: speed,
-                inputThreshold: 0.2f,
+                maxSpeed: maxSpeed,
                 transitionDurations: new Dictionary<State, float>
                 {
-                { State.Idling, 0.025f },
-                { State.Running, 0.5f },
                 { State.Falling, 0.1f },
                 { State.Jumping, 0.1f }
                 }
@@ -42,10 +42,6 @@ namespace TCG.Player
             jumpInput = false;
             AnimationManager.CrossfadeAnimation();
             AnimationManager.ToggleRootMotion();
-            if (StateLineage.GetPreviousState() == core.Idling)
-            {
-                SpeedManager.currentSpeed = speed * 0.5f;
-            }
             PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
             PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
         }
@@ -63,6 +59,7 @@ namespace TCG.Player
             SpeedManager.SetSmoothSpeed(speed, moveInput);
             SpeedManager.ApplySpeed();
             MovementManager.ApplyMovement();
+            AnimationManager.SetBlendParameter(GetMetadata().GetBlendTreeParameter(), SpeedManager.currentSpeed);
             StateCheck(core);
         }
 
@@ -84,6 +81,7 @@ namespace TCG.Player
         public override void ExitState(PlayerStateManager core)
         {
             jumpInput = false;
+            AnimationManager.SetBlendParameter(GetMetadata().GetBlendTreeParameter(), 0.0f);
         }
 
         public override void OnCollisionEnter(PlayerStateManager core, Collision collision)
@@ -114,18 +112,6 @@ namespace TCG.Player
                 core.SwitchState(core.Falling);
                 return;
             }
-
-            if (SpeedManager.currentSpeed <= core.Idling.speed)
-            {
-                core.SwitchState(core.Idling);
-                return;
-            }
-
-            if (moveInput.magnitude > StateMetadataInterface.GetStateInputThreshold(target: State.Running) && SpeedManager.currentSpeed >= speed)
-            {
-                core.SwitchState(core.Running);
-                return;
-            }
         }
 
         private void OnJump(InputAction.CallbackContext context)
@@ -147,13 +133,9 @@ namespace TCG.Player
             {
                 moveInput = Vector2.zero;
             }
-            else if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
-            {
-                moveInput = context.ReadValue<Vector2>();
-            }
             else
             {
-                moveInput = Vector2.zero;
+                moveInput = context.ReadValue<Vector2>();
             }
             MoveInputTracker.RecordMoveInput(moveInput);
         }

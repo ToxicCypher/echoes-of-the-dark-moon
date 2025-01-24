@@ -13,6 +13,9 @@ namespace TCG.Player
         [Tooltip("The movement speed applied in this state.")]
         [Range(0.0f, 100.0f)]
         [SerializeField] private float speed;
+        [Tooltip("The maximum movement speed the player can reach in this state.")]
+        [Range(0.01f, 100.0f)]
+        [SerializeField] public float maxSpeed;
         [Tooltip("The type of jump behaviour the player will exhibit.")]
         [SerializeField] public Fall fallStyle;
         private float gravityMagnitude;
@@ -25,10 +28,9 @@ namespace TCG.Player
                 grounded: false,
                 useRootMotion: false,
                 animation: "Falling",
-                blendParameters: null,
+                blendParameter: null,
                 style: StateStyle.Airborne,
-                maxSpeed: speed,
-                inputThreshold: 0.25f,
+                maxSpeed: maxSpeed,
                 transitionDurations: new Dictionary<State, float>
                 {
                 { State.Jumping, 0.5f }
@@ -121,21 +123,8 @@ namespace TCG.Player
         {
             if (core.controller.isGrounded == true)
             {
-                if (SpeedManager.currentSpeed >= core.Walking.speed)
-                {
-                    core.SwitchState(core.Running);
-                    return;
-                }
-                else if (SpeedManager.currentSpeed > 0.0f)
-                {
-                    core.SwitchState(core.Walking);
-                    return;
-                }
-                else
-                {
-                    core.SwitchState(core.Idling);
-                    return;
-                }
+                core.SwitchState(core.Ambulate);
+                return;
             }
         }
 
@@ -144,14 +133,11 @@ namespace TCG.Player
             if (StateManagerFlags.PLAYER_DISABLED == true)
             {
                 moveInput = Vector2.zero;
-            }
-            else if (context.ReadValue<Vector2>().magnitude >= StateMetadataInterface.GetStateInputThreshold(target: State.Walking))
-            {
-                moveInput = context.ReadValue<Vector2>();
+                return;
             }
             else
             {
-                moveInput = Vector2.zero;
+                moveInput = context.ReadValue<Vector2>();
             }
             MoveInputTracker.RecordMoveInput(moveInput);
         }

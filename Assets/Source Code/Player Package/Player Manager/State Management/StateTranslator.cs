@@ -9,17 +9,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case IdlingState:
+                case AmbulateState:
                     {
-                        return State.Idling;
-                    }
-                case WalkingState:
-                    {
-                        return State.Walking;
-                    }
-                case RunningState:
-                    {
-                        return State.Running;
+                        return State.Ambulate;
                     }
                 case JumpingState:
                     {
@@ -32,7 +24,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToState]: No suitable case found for {state}.");
-                        return State.Idling;
+                        return State.Ambulate;
                     }
 
             }
@@ -42,17 +34,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case (State.Idling):
+                case (State.Ambulate):
                     {
-                        return PlayerPackage.Player.Idling;
-                    }
-                case (State.Walking):
-                    {
-                        return PlayerPackage.Player.Walking;
-                    }
-                case (State.Running):
-                    {
-                        return PlayerPackage.Player.Running;
+                        return PlayerPackage.Player.Ambulate;
                     }
                 case (State.Jumping):
                     {
@@ -65,7 +49,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Idling;
+                        return PlayerPackage.Player.Ambulate;
                     }
             }
         }
@@ -74,17 +58,9 @@ namespace TCG.Player
         {
             switch (state)
             {
-                case ("Idling"):
+                case ("Ambulate"):
                     {
-                        return PlayerPackage.Player.Idling;
-                    }
-                case ("Walking"):
-                    {
-                        return PlayerPackage.Player.Walking;
-                    }
-                case ("Running"):
-                    {
-                        return PlayerPackage.Player.Running;
+                        return PlayerPackage.Player.Ambulate;
                     }
                 case ("Jumping"):
                     {
@@ -97,7 +73,7 @@ namespace TCG.Player
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Idling;
+                        return PlayerPackage.Player.Ambulate;
                     }
             }
         }

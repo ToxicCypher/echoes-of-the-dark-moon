@@ -15,7 +15,7 @@ namespace TCG.Player
             PlayerPackage.Player.animator.CrossFadeInFixedTime(StateMetadataInterface.GetStateAnimation(), StateMetadataInterface.GetStateTransitionDuration(), 0);
         }
 
-        public static void SetBlendParameters(string parameter, float value)
+        public static void SetBlendParameter(string parameter, float value)
         {
             PlayerPackage.Player.animator.SetFloat(parameter, value);
         }

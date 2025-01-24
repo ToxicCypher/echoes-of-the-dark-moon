@@ -23,9 +23,7 @@ namespace TCG.Player
         [SerializeField] private State startingState;
 
         [Header("State Definitions")]
-        [SerializeField] public IdlingState Idling;
-        [SerializeField] public WalkingState Walking;
-        [SerializeField] public RunningState Running;
+        [SerializeField] public AmbulateState Ambulate;
         [SerializeField] public JumpingState Jumping;
         [SerializeField] public FallingState Falling;
 

@@ -1243,18 +1243,17 @@ MonoBehaviour:
   controller: {fileID: 2079949888697196087}
   config: {fileID: 7743359763783126701}
   startingState: 0
-  Idling:
-    speed: 0
-  Walking:
-    speed: 2
-  Running:
+  Ambulate:
     speed: 4
+    maxSpeed: 4
   Jumping:
-    speed: 4
+    speed: 3
+    maxSpeed: 4
     jumpPower: 10
     jumpStyle: 0
   Falling:
-    speed: 4
+    speed: 2.75
+    maxSpeed: 4
     fallStyle: 0
 --- !u!114 &7743359763783126701
 MonoBehaviour:

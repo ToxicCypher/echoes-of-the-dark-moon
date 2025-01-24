@@ -47,20 +47,6 @@ namespace TCG.Player
             return StateLineage.list[0].GetMetadata().GetAnimationHash();
         }
 
-        /* Get Input Threshold for Current State */
-        public static float GetStateInputThreshold(State? target = null)
-        {
-            /* If target, then get Input Threshold from specified state. */
-            if (target != null)
-            {
-                return StateTranslator.ToBaseState(target).GetMetadata().GetInputThreshold();
-            }
-
-            /* If not target, then get Input Threshold from current state. */
-            return StateLineage.list[0].GetMetadata().GetInputThreshold();
-
-        }
-
         /* Get Movement Style for Current State */
         public static StateStyle GetStateStyle()
         {

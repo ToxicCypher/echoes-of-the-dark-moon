@@ -8,7 +8,7 @@ namespace TCG.Player
     {
         private static Queue<Vector2> history = new Queue<Vector2> { };
         public static List<Vector2> list = new List<Vector2>();
-        public static int historyLimit = 5;
+        public static int historyLimit = 10;
 
         /* Queue the Current MoveInput Vector2 */
         public static void RecordMoveInput(Vector2 moveInput)

@@ -11,23 +11,31 @@ namespace TCG.Player
             currentSpeed = speed;
         }
 
-        public static void SetSmoothSpeed(float targetSpeed, Vector2 moveInput)
+        public static void SetSmoothSpeed(float speedMultiplier, Vector2 moveInput)
         {
+            /* Get Speed Modifier for this State. */
             float speedModifier = StateStyleTranslator.DetermineStyleModifier();
 
-            /*Targeting grounded states*/
-            if (moveInput.magnitude >= StateMetadataInterface.GetStateInputThreshold() && StateMetadataInterface.StateIsGrounded() == true)
+            /* Get Maximum Speed for this State. */
+            float maxSpeed = StateMetadataInterface.GetStateMaxSpeed();
+
+            /* Calculate This Frames Speed to Apply. */
+            float targetSpeed = speedMultiplier * moveInput.magnitude;
+
+            /* Impose speed cap. */
+            if (targetSpeed > maxSpeed)
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, speedModifier * Time.deltaTime);
+                targetSpeed = maxSpeed;
             }
-            /*Targeting airborne states*/
-            else if (moveInput.magnitude >= StateMetadataInterface.GetStateInputThreshold() && StateMetadataInterface.StateIsGrounded() == false)
+
+            /*Targeting grounded states*/
+            if (targetSpeed > currentSpeed)
             {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, speedModifier * Time.deltaTime);
             }
             else
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, 0.0f, (speedModifier * 2.5f) * Time.deltaTime);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, (speedModifier * 2.5f) * Time.deltaTime);
             }
         }
 

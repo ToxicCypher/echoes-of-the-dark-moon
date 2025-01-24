@@ -8,21 +8,19 @@ namespace TCG.Player
         public bool grounded { private get; set; }
         public bool useRootMotion { private get; set; }
         public string animation { private get; set; }
-        public List<string> blendParameters { private get; set; }
+        public string blendParameter { private get; set; }
         public StateStyle style { private get; set; }
         public float maxSpeed { private get; set; }
-        public float inputThreshold { private get; set; }
         public Dictionary<State, float> transitionDurations { private get; set; }
 
-        public StateMetadata(bool grounded, bool useRootMotion, string animation, List<string> blendParameters, StateStyle style, float maxSpeed, float inputThreshold, Dictionary<State, float> transitionDurations)
+        public StateMetadata(bool grounded, bool useRootMotion, string animation, string blendParameter, StateStyle style, float maxSpeed, Dictionary<State, float> transitionDurations)
         {
             this.grounded = grounded;
             this.useRootMotion = useRootMotion;
             this.animation = animation;
-            this.blendParameters = blendParameters;
+            this.blendParameter = blendParameter;
             this.style = style;
             this.maxSpeed = maxSpeed;
-            this.inputThreshold = inputThreshold;
             this.transitionDurations = transitionDurations;
         }
 
@@ -42,9 +40,9 @@ namespace TCG.Player
             return Animator.StringToHash(animation);
         }
 
-        public List<string> GetBlendTreeParameters()
+        public string GetBlendTreeParameter()
         {
-            return blendParameters;
+            return blendParameter;
         }
 
         public StateStyle GetStyle()
@@ -55,11 +53,6 @@ namespace TCG.Player
         public float GetMaxSpeed()
         {
             return maxSpeed;
-        }
-
-        public float GetInputThreshold()
-        {
-            return inputThreshold;
         }
 
         public Dictionary<State, float> GetTransitionDurations()
