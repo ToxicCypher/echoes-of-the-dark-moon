@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.AI;
+using Amplifi;
 
 public class FootstepController: MonoBehaviour
 {
-    [Header("Footstep System Configuration")]
+    [Header("Footstep System Components")]
     [Tooltip("Particle System for footstep dust.")]
     [SerializeField] private ParticleSystem dust;
     [Tooltip("The CharacterController containing the velocity attribute. Can be null if NavMeshAgent is provided.")]
@@ -18,6 +19,12 @@ public class FootstepController: MonoBehaviour
     [SerializeField] private float rateOverTimeAdjustmentStrength;
     [Range(0, 1)]
     [SerializeField] private float startSizeAdjustmentStrength;
+
+    //[Header("SFX Configuration")]
+    //[Tooltip("The Sound Effect that will play when a footstep occurs.")]
+    //[SerializeField] private AudioClip footStepSoundEffect;
+    //[Tooltip("The Amplifi Context.")]
+    //[SerializeField] private AmplifiContext context;
 
     /* Private Members. */
     private ParticleSystem.MainModule main;
@@ -49,6 +56,10 @@ public class FootstepController: MonoBehaviour
         main.startLifetime = magnitude * startLifeTimeAdjustmentStrength;
         main.startSize = magnitude * startSizeAdjustmentStrength;
         emission.rateOverTime = magnitude * rateOverTimeAdjustmentStrength;
-
     }
+
+    //public void PlayFootStepSoundEffect()
+    //{
+    //    AmplifiEngine.Core.InvokeSoundEffect(footStepSoundEffect, context);
+    //}
 }

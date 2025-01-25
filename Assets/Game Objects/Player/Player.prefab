@@ -1291,6 +1291,8 @@ MonoBehaviour:
   startLifeTimeAdjustmentStrength: 0.25
   rateOverTimeAdjustmentStrength: 1
   startSizeAdjustmentStrength: 0.4
+  footStepSoundEffect: {fileID: 8300000, guid: cbf6f4c7a75468644b39864047e8c206, type: 3}
+  context: {fileID: 11400000, guid: 9ea332061f524294bb62ae6dcc44019f, type: 2}
 --- !u!1 &8515773607353913751
 GameObject:
   m_ObjectHideFlags: 0
