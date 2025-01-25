@@ -23,20 +23,30 @@ namespace TCG.Player
             /* Calculate This Frames Speed to Apply. */
             target = speedMultiplier * moveInput.magnitude;
 
-            /* Impose speed cap. */
+            /* Impose Movement Speed Capping. */
             if (target > maxSpeed)
             {
                 target = maxSpeed;
             }
 
-            /*Targeting grounded states*/
-            if (target > current)
+            /* If Accelerating. */
+            if (target >= current)
             {
-                current = Mathf.MoveTowards(current, target, speedModifier * Time.deltaTime);
+                /* Make Adjustments when Changing Direction Abruptly. */
+                if (DirectionManager.DirectionIsAbuptlyShifting())
+                {
+                    current = Mathf.MoveTowards(current, target * 0.25f, speedModifier * Time.deltaTime);
+                }
+                else
+                {
+                    current = Mathf.MoveTowards(current, target, speedModifier * Time.deltaTime);
+                }
             }
+
+            /* Otherwise, Decelerating Quickly. */
             else
             {
-                current = Mathf.MoveTowards(current, target, (speedModifier * 2.5f) * Time.deltaTime);
+                current = Mathf.MoveTowards(current, target, (speedModifier * 2.25f) * Time.deltaTime);
             }
         }
 

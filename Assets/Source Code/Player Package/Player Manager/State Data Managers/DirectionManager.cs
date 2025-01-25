@@ -37,13 +37,13 @@ namespace TCG.Player
             }
         }
 
-        public static bool IsDirectionAbuptlyShifting()
+        public static bool DirectionIsAbuptlyShifting()
         {
             if (current != Vector3.zero)
             {
                 if (target != Vector3.zero)
                 {
-                    if (Vector3.Angle(current, target) >= 125)
+                    if (Vector3.Angle(current, target) >= 50)
                     {
                         return true;
                     }
