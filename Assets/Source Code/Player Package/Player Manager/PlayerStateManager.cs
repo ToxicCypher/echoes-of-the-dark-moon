@@ -17,7 +17,6 @@ namespace TCG.Player
         [SerializeField] public Camera mainCamera;
         [SerializeField] public CinemachineFreeLook thirdPersonCamera;
         [SerializeField] public Animator animator;
-
         [SerializeField] public CharacterController controller;
         [SerializeField] public StateManagerConfig config;
 

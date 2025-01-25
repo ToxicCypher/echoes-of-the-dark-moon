@@ -34,11 +34,6 @@ namespace TCG.Player
             yield return new WaitForSeconds(clip.length);
             callback(true);
         }
-
-        public static void ApplyArmatureLean()
-        {
-
-        }
     }
 
 }
