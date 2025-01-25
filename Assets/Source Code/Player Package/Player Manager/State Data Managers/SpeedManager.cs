@@ -46,7 +46,7 @@ namespace TCG.Player
             /* Otherwise, Decelerating Quickly. */
             else
             {
-                current = Mathf.MoveTowards(current, target, (speedModifier * 2.25f) * Time.deltaTime);
+                current = Mathf.MoveTowards(current, target, (speedModifier * 1.8f) * Time.deltaTime);
             }
         }
 

@@ -5,16 +5,27 @@ namespace TCG.Player
     public class RotationManager : MonoBehaviour
     {
         public static Vector3 current;
+        public static Vector3 target;
 
-        // Rotation seems frame rate dependent.
         public static void SetRotation(Vector2 moveInput)
         {
-            if (moveInput != Vector2.zero && PlayerPackage.Player.config.agility != 0.0f)
+            if (moveInput != Vector2.zero && PlayerPackage.Player.config.agility > 0.0f)
             {
-                float rotationSmoothVelocity = 0.0f;
-                float targetYRotation = Mathf.Atan2(moveInput.x, moveInput.y) * Mathf.Rad2Deg + PlayerPackage.Player.mainCamera.transform.eulerAngles.y;
-                current = new Vector3(PlayerPackage.Player.transform.eulerAngles.x, Mathf.SmoothDampAngle(PlayerPackage.Player.transform.eulerAngles.y, targetYRotation, ref rotationSmoothVelocity, PlayerPackage.Player.config.rotationDuration), PlayerPackage.Player.transform.eulerAngles.z);
-                PlayerPackage.Player.transform.eulerAngles = current;
+                Vector3 cameraForward = PlayerPackage.Player.mainCamera.transform.forward;
+                cameraForward.y = 0;
+                cameraForward.Normalize();
+
+                Vector3 cameraRight = PlayerPackage.Player.mainCamera.transform.right;
+                cameraRight.y = 0;
+                cameraRight.Normalize();
+
+                target = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
+
+                if (target != Vector3.zero)
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(target);
+                    PlayerPackage.Player.transform.rotation = Quaternion.Slerp(PlayerPackage.Player.transform.rotation, targetRotation, Time.deltaTime * PlayerPackage.Player.config.rotationSpeed);
+                }
             }
         }
     }
