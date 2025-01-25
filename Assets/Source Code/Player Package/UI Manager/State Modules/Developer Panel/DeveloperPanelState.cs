@@ -16,7 +16,6 @@ namespace TCG.UI
     [Serializable]
     public class DeveloperPanelState : BaseState
     {
-
         [Header("General Configuration")]
         [Tooltip("The GameObject housing the UI.")]
         [SerializeField] private GameObject userInterface;

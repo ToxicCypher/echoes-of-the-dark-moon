@@ -116,7 +116,7 @@ namespace TCG.Player
 
         private void OnJump(InputAction.CallbackContext context)
         {
-            if (StateManagerFlags.PLAYER_DISABLED == true)
+            if (PlayerPackage.Player.disabled == true)
             {
                 jumpInput = false;
                 return;
@@ -129,7 +129,7 @@ namespace TCG.Player
 
         private void OnMove(InputAction.CallbackContext context)
         {
-            if (StateManagerFlags.PLAYER_DISABLED == true)
+            if (PlayerPackage.Player.disabled == true)
             {
                 moveInput = Vector2.zero;
             }

@@ -9,6 +9,9 @@ namespace TCG.Player
     [RequireComponent(typeof(Animator))]
     public class PlayerStateManager : MonoBehaviour
     {
+        /* Flag for Disabling Player. */
+        [HideInInspector] public bool disabled = false;
+
         [Header("Shared Components")]
         [Tooltip("Reference to the camera that is rendering the scene.")]
         [SerializeField] public Camera mainCamera;
@@ -30,20 +33,20 @@ namespace TCG.Player
         void Start()
         {
             /* Subscribe to Delegates [Timestoppers] */
-            PlayerPackage.GameManager.Cutscene.onCutscene -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Cutscene.onCutscene += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.GameOver.onGameOver -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.GameOver.onGameOver += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Paused.onPaused -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Paused.onPaused += () => StateManagerFlags.PLAYER_DISABLED = true;
+            PlayerPackage.GameManager.Cutscene.onCutscene -= () => disabled = true;
+            PlayerPackage.GameManager.Cutscene.onCutscene += () => disabled = true;
+            PlayerPackage.GameManager.GameOver.onGameOver -= () => disabled = true;
+            PlayerPackage.GameManager.GameOver.onGameOver += () => disabled = true;
+            PlayerPackage.GameManager.Paused.onPaused -= () => disabled = true;
+            PlayerPackage.GameManager.Paused.onPaused += () => disabled = true;
 
             /* Subscribe to Delegates [Not Timestoppers] */
-            PlayerPackage.GameManager.Exiting.onExitingGame -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Exiting.onExitingGame += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Inventory.onInventory -= () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Inventory.onInventory += () => StateManagerFlags.PLAYER_DISABLED = true;
-            PlayerPackage.GameManager.Default.onDefault -= () => StateManagerFlags.PLAYER_DISABLED = false;
-            PlayerPackage.GameManager.Default.onDefault += () => StateManagerFlags.PLAYER_DISABLED = false;
+            PlayerPackage.GameManager.Exiting.onExitingGame -= () => disabled = true;
+            PlayerPackage.GameManager.Exiting.onExitingGame += () => disabled = true;
+            PlayerPackage.GameManager.Inventory.onInventory -= () => disabled = true;
+            PlayerPackage.GameManager.Inventory.onInventory += () => disabled = true;
+            PlayerPackage.GameManager.Default.onDefault -= () => disabled = false;
+            PlayerPackage.GameManager.Default.onDefault += () => disabled = false;
 
             StateTranslator.DetermineStartingState(startingState);
         }
@@ -65,19 +68,19 @@ namespace TCG.Player
 
         void OnCollisionEnter(Collision collision)
         {
-            if (StateManagerFlags.PLAYER_DISABLED) { return; }
+            if (disabled) { return; }
             StateLineage.currentState.OnCollisionEnter(this, collision);
         }
 
         private void OnTriggerEnter(Collider other)
         {
-            if (StateManagerFlags.PLAYER_DISABLED) { return; }
+            if (disabled) { return; }
             StateLineage.currentState.OnTriggerEnter(this, other);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (StateManagerFlags.PLAYER_DISABLED) { return; }
+            if (disabled) { return; }
             StateLineage.currentState.OnTriggerExit(this, other);
         }
 
@@ -96,6 +99,11 @@ namespace TCG.Player
             StateLineage.RecordState(StateLineage.currentState);
             StateLineage.currentState.EnterState(this);
             StateLineage.currentState.OnEnableState(this);
+        }
+
+        private void OnDrawGizmos()
+        {
+            Debug.DrawLine(transform.position, transform.position + transform.forward * 2.0f, Color.blue);
         }
     }
 }
