@@ -104,6 +104,7 @@ namespace TCG.Player
         private void OnDrawGizmos()
         {
             Debug.DrawLine(transform.position, transform.position + transform.forward * 2.0f, Color.blue);
+            Debug.DrawLine(transform.position, transform.position + DirectionManager.direction * 2.0f, new Color(1, 0, 1));
         }
     }
 }

@@ -1237,6 +1237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a52fcf832041c546bf86ff3c256e73e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  disabled: 0
   mainCamera: {fileID: 0}
   thirdPersonCamera: {fileID: 0}
   animator: {fileID: 4086750322934084995}
@@ -1269,9 +1270,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maximumGravity: -30
   groundedGravity: -10
-  agility: 3.5
+  agility: 4
   aerodynamics: 3
-  rotationDuration: 0.025
+  rotationDuration: 0.04
 --- !u!114 &8536255196332389123
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ namespace TCG.Player
                 Vector3 cameraForward = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
                 Vector3 cameraRight = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
                 Vector3 targetDirection = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
-                direction = Vector3.MoveTowards(direction, targetDirection, directionModifier * Time.deltaTime);
+                direction = Vector3.Slerp(direction, targetDirection, directionModifier * Time.deltaTime);
                 MovementManager.movement.x = direction.x;
                 MovementManager.movement.z = direction.z;
             }
@@ -23,13 +23,13 @@ namespace TCG.Player
             {
                 if (MoveInputTracker.list.Count < MoveInputTracker.historyLimit)
                 {
-                    direction = Vector3.MoveTowards(direction, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
+                    direction = Vector3.Slerp(direction, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
                     MovementManager.movement.x = direction.x;
                     MovementManager.movement.z = direction.z;
                 }
                 else
                 {
-                    direction = Vector3.MoveTowards(direction, MoveInputTracker.GetMoveInputHistoryAverage(), directionModifier * Time.deltaTime);
+                    direction = Vector3.Slerp(direction, MoveInputTracker.GetMoveInputHistoryAverage(), directionModifier * Time.deltaTime);
                     MovementManager.movement.x = direction.x;
                     MovementManager.movement.z = direction.z;
                 }
