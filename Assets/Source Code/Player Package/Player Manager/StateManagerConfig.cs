@@ -23,9 +23,6 @@ namespace TCG.Player
         [Tooltip("The agility magnitude of the character while airborne. The higher the value, the quicker the player will be able to move, the lower the value, the slower the player will be able to move.")]
         [Range(0.0f, 20.0f)]
         [SerializeField] public float aerodynamics;
-        [Tooltip("The speed at which the player rotates its forward with the forward direction of the camera.")]
-        [Range(0.0f, 20.0f)]
-        [SerializeField] public float rotationSpeed;
     }
 
 }

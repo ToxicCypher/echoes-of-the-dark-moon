@@ -22,18 +22,9 @@ namespace TCG.Player
             }
             else
             {
-                if (MoveInputTracker.list.Count < MoveInputTracker.historyLimit)
-                {
-                    current = Vector3.Slerp(current, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
-                    MovementManager.movement.x = current.x;
-                    MovementManager.movement.z = current.z;
-                }
-                else
-                {
-                    current = Vector3.Slerp(current, MoveInputTracker.GetMoveInputHistoryAverage(), directionModifier * Time.deltaTime);
-                    MovementManager.movement.x = current.x;
-                    MovementManager.movement.z = current.z;
-                }
+                current = Vector3.Slerp(current, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
+                MovementManager.movement.x = current.x;
+                MovementManager.movement.z = current.z;
             }
         }
 

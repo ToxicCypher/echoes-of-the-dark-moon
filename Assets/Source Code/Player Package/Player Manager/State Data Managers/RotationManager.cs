@@ -9,6 +9,8 @@ namespace TCG.Player
 
         public static void SetRotation(Vector2 moveInput)
         {
+            float rotationModifier = StateStyleTranslator.DetermineStyleModifier();
+
             if (moveInput != Vector2.zero && PlayerPackage.Player.config.agility > 0.0f)
             {
                 Vector3 cameraForward = PlayerPackage.Player.mainCamera.transform.forward;
@@ -24,7 +26,7 @@ namespace TCG.Player
                 if (target != Vector3.zero)
                 {
                     Quaternion targetRotation = Quaternion.LookRotation(target);
-                    PlayerPackage.Player.transform.rotation = Quaternion.Slerp(PlayerPackage.Player.transform.rotation, targetRotation, Time.deltaTime * PlayerPackage.Player.config.rotationSpeed);
+                    PlayerPackage.Player.transform.rotation = Quaternion.Slerp(PlayerPackage.Player.transform.rotation, targetRotation, rotationModifier * Time.deltaTime);
                 }
             }
         }
