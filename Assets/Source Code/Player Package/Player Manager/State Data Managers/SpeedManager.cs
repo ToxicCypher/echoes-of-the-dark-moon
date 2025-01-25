@@ -4,11 +4,12 @@ namespace TCG.Player
 
     public class SpeedManager : MonoBehaviour
     {
-        public static float currentSpeed;
+        public static float current;
+        public static float target;
 
         public static void SpeedOverride(float speed)
         {
-            currentSpeed = speed;
+            current = speed;
         }
 
         public static void SetSmoothSpeed(float speedMultiplier, Vector2 moveInput)
@@ -20,29 +21,29 @@ namespace TCG.Player
             float maxSpeed = StateMetadataInterface.GetStateMaxSpeed();
 
             /* Calculate This Frames Speed to Apply. */
-            float targetSpeed = speedMultiplier * moveInput.magnitude;
+            target = speedMultiplier * moveInput.magnitude;
 
             /* Impose speed cap. */
-            if (targetSpeed > maxSpeed)
+            if (target > maxSpeed)
             {
-                targetSpeed = maxSpeed;
+                target = maxSpeed;
             }
 
             /*Targeting grounded states*/
-            if (targetSpeed > currentSpeed)
+            if (target > current)
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, speedModifier * Time.deltaTime);
+                current = Mathf.MoveTowards(current, target, speedModifier * Time.deltaTime);
             }
             else
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, (speedModifier * 2.5f) * Time.deltaTime);
+                current = Mathf.MoveTowards(current, target, (speedModifier * 2.5f) * Time.deltaTime);
             }
         }
 
         public static void ApplySpeed()
         {
-            MovementManager.movement.z *= currentSpeed;
-            MovementManager.movement.x *= currentSpeed;
+            MovementManager.movement.z *= current;
+            MovementManager.movement.x *= current;
         }
     }
 

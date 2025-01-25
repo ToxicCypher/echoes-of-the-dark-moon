@@ -4,7 +4,8 @@ namespace TCG.Player
 
     public class DirectionManager : MonoBehaviour
     {
-        public static Vector3 direction;
+        public static Vector3 current;
+        public static Vector3 target;
 
         public static void SetDirection(Vector2 moveInput)
         {
@@ -14,26 +15,41 @@ namespace TCG.Player
             {
                 Vector3 cameraForward = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
                 Vector3 cameraRight = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
-                Vector3 targetDirection = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
-                direction = Vector3.Slerp(direction, targetDirection, directionModifier * Time.deltaTime);
-                MovementManager.movement.x = direction.x;
-                MovementManager.movement.z = direction.z;
+                target = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
+                current = Vector3.Slerp(current, target, directionModifier * Time.deltaTime);
+                MovementManager.movement.x = current.x;
+                MovementManager.movement.z = current.z;
             }
             else
             {
                 if (MoveInputTracker.list.Count < MoveInputTracker.historyLimit)
                 {
-                    direction = Vector3.Slerp(direction, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
-                    MovementManager.movement.x = direction.x;
-                    MovementManager.movement.z = direction.z;
+                    current = Vector3.Slerp(current, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
+                    MovementManager.movement.x = current.x;
+                    MovementManager.movement.z = current.z;
                 }
                 else
                 {
-                    direction = Vector3.Slerp(direction, MoveInputTracker.GetMoveInputHistoryAverage(), directionModifier * Time.deltaTime);
-                    MovementManager.movement.x = direction.x;
-                    MovementManager.movement.z = direction.z;
+                    current = Vector3.Slerp(current, MoveInputTracker.GetMoveInputHistoryAverage(), directionModifier * Time.deltaTime);
+                    MovementManager.movement.x = current.x;
+                    MovementManager.movement.z = current.z;
                 }
             }
+        }
+
+        public static bool IsDirectionAbuptlyShifting()
+        {
+            if (current != Vector3.zero)
+            {
+                if (target != Vector3.zero)
+                {
+                    if (Vector3.Angle(current, target) >= 125)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 

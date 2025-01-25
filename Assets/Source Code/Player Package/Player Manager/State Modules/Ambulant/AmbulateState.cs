@@ -59,7 +59,7 @@ namespace TCG.Player
             SpeedManager.SetSmoothSpeed(speed, moveInput);
             SpeedManager.ApplySpeed();
             MovementManager.ApplyMovement();
-            AnimationManager.SetBlendParameter(GetMetadata().GetBlendTreeParameter(), SpeedManager.currentSpeed);
+            AnimationManager.SetBlendParameter(GetMetadata().GetBlendTreeParameter(), SpeedManager.current);
             StateCheck(core);
         }
 
