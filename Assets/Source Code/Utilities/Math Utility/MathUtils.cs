@@ -25,9 +25,18 @@ public static class MathUtils
         }
     }
 
-    public static float NormalizeFloat(float value)
+    public static float NormalizeFloat(float value, float min = 0.0f, float max = 100.0f)
     {
-        return (value - 0.0f) / (100.0f - 0.0f);
+        float original = value;
+        value = (value - min) / (max - min);
+        if (original < 0.0f)
+        {
+            return -value;
+        }
+        else
+        {
+            return value;
+        }
     }
 
 }

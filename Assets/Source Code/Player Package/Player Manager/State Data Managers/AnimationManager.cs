@@ -2,6 +2,7 @@ namespace TCG.Player
 {
     using UnityEngine;
     using System.Collections;
+    using UnityEngine.Animations.Rigging;
 
     public static class AnimationManager
     {
@@ -33,6 +34,13 @@ namespace TCG.Player
             }
             yield return new WaitForSeconds(clip.length);
             callback(true);
+        }
+
+        public static void ApplySpinalTilt(Vector2 moveInput, float magnitude)
+        {
+            float zTilt = PlayerPackage.Player.spineConstraint.localRotation.z + (-RotationManager.MovingTowardRotation() * (magnitude * SpeedManager.current));
+            Quaternion targetRotation = Quaternion.Euler(PlayerPackage.Player.spineConstraint.localRotation.x, PlayerPackage.Player.spineConstraint.localRotation.y, zTilt);
+            PlayerPackage.Player.spineConstraint.localRotation = Quaternion.Slerp(PlayerPackage.Player.spineConstraint.localRotation, targetRotation, Time.deltaTime * 2.0f);
         }
     }
 

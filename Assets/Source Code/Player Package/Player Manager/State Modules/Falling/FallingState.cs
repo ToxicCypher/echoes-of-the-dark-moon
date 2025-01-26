@@ -11,15 +11,20 @@ namespace TCG.Player
     {
         [Header("Movement Variables")]
         [Tooltip("The movement speed applied in this state.")]
-        [Range(0.0f, 100.0f)]
+        [Range(0.0f, 20.0f)]
         [SerializeField] private float speed;
         [Tooltip("The maximum movement speed the player can reach in this state.")]
-        [Range(0.01f, 100.0f)]
+        [Range(0.01f, 20.0f)]
         [SerializeField] public float maxSpeed;
         [Tooltip("The type of jump behaviour the player will exhibit.")]
         [SerializeField] public Fall fallStyle;
-        private float gravityMagnitude;
 
+        [Header("Animation Rigging Variables")]
+        [Tooltip("The magnitude at which the players spine will tilt or recenter while moving.")]
+        [Range(0.01f, 20.0f)]
+        [SerializeField] public float spinalTilt;
+
+        private float gravityMagnitude;
         private Vector2 moveInput;
 
         public override StateMetadata GetMetadata()
@@ -86,7 +91,7 @@ namespace TCG.Player
 
         public override void LateUpdateState(PlayerStateManager core)
         {
-
+            AnimationManager.ApplySpinalTilt(moveInput, spinalTilt);
         }
 
         public override void FixedUpdateState(PlayerStateManager core)

@@ -2,6 +2,7 @@ namespace TCG.Player
 {
     using Cinemachine;
     using UnityEngine;
+    using UnityEngine.Animations.Rigging;
 
     [RequireComponent(typeof(StateManagerConfig))]
     [RequireComponent(typeof(CharacterController))]
@@ -19,6 +20,9 @@ namespace TCG.Player
         [SerializeField] public Animator animator;
         [SerializeField] public CharacterController controller;
         [SerializeField] public StateManagerConfig config;
+
+        [Header("Animation Rigging Constraint Objects")]
+        [SerializeField] public Transform spineConstraint;
 
         [Header("General Settings")]
         [Tooltip("The state that the player should start in upon loading this scene.")]
