@@ -29,6 +29,9 @@ namespace TCG.UI
         [SerializeField] private TextMeshProUGUI gameStateHistory;
         [SerializeField] private TextMeshProUGUI uiStateHistory;
         [SerializeField] private TextMeshProUGUI moveInputAverage;
+        [SerializeField] private TextMeshProUGUI playerCurrentSpeed;
+        [SerializeField] private TextMeshProUGUI playerCurrentRotation;
+        [SerializeField] private TextMeshProUGUI playerCurrentDirection;
         [SerializeField] private TextMeshProUGUI controlScheme;
 
         [Header("Logging Components")]
@@ -37,8 +40,10 @@ namespace TCG.UI
         private Queue<string> logs;
 
         [Header("Marker Colors")]
+        [SerializeField] private Color freshest;
         [SerializeField] private Color fresh;
         [SerializeField] private Color stale;
+        [SerializeField] private Color stalest;
 
         public override void EnterState(UIStateManager core)
         {
@@ -77,6 +82,11 @@ namespace TCG.UI
             /* Draw Steps Here. */
             DrawPlayerStateHistory();
             DrawMoveInputAverage();
+            DrawPlayerSpeed();
+            DrawPlayerDirection();
+            DrawPlayerRotation();
+
+            DrawGizmos();
         }
 
         public override void LateUpdateState(UIStateManager core)
@@ -166,7 +176,9 @@ namespace TCG.UI
             foreach (Player.BaseState state in Player.StateLineage.GetFullHistory())
             {
                 float t = i / (float)(steps - 1);
-                Color result = Color.Lerp(fresh, stale, t);
+                Color a = Color.Lerp(freshest, fresh, t);
+                Color b = Color.Lerp(stale, stalest, t);
+                Color result = Color.Lerp(a, b, t);
                 playerStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
                 i++;
             }
@@ -180,7 +192,9 @@ namespace TCG.UI
             foreach (Game.BaseState state in Game.StateLineage.GetFullHistory())
             {
                 float t = i / (float)(steps - 1);
-                Color result = Color.Lerp(fresh, stale, t);
+                Color a = Color.Lerp(freshest, fresh, t);
+                Color b = Color.Lerp(stale, stalest, t);
+                Color result = Color.Lerp(a, b, t);
                 gameStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
                 i++;
             }
@@ -194,7 +208,9 @@ namespace TCG.UI
             foreach (UI.BaseState state in UI.StateLineage.GetFullHistory())
             {
                 float t = i / (float)(steps - 1);
-                Color result = Color.Lerp(fresh, stale, t);
+                Color a = Color.Lerp(freshest, fresh, t);
+                Color b = Color.Lerp(stale, stalest, t);
+                Color result = Color.Lerp(a, b, t);
                 uiStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
                 i++;
             }
@@ -203,6 +219,21 @@ namespace TCG.UI
         private void DrawMoveInputAverage()
         {
             moveInputAverage.text = MoveInputTracker.GetMoveInputHistoryAverage().ToString();
+        }
+
+        private void DrawPlayerSpeed()
+        {
+            playerCurrentSpeed.text = Player.SpeedManager.current.ToString();
+        }
+
+        private void DrawPlayerDirection()
+        {
+            playerCurrentDirection.text = Player.DirectionManager.current.ToString();
+        }
+
+        private void DrawPlayerRotation()
+        {
+            playerCurrentRotation.text = Player.RotationManager.current.ToString();
         }
 
         private void DrawCurrentControlScheme(PlayerInput input)
@@ -237,6 +268,11 @@ namespace TCG.UI
             }
 
             logContent.text = string.Join("\n", logs);
+        }
+
+        private void DrawGizmos()
+        {
+            Debug.DrawLine(PlayerPackage.Player.transform.position, PlayerPackage.Player.transform.position + DirectionManager.current * 1.5f, Color.blue);
         }
     }
 

@@ -32,6 +32,8 @@ namespace TCG.UI
             PlayerPackage.GameManager.Paused.onPaused += () => { SetSoftwareCursorAvailable(); };
             PlayerPackage.GameManager.Inventory.onInventory -= () => { SetSoftwareCursorAvailable(); };
             PlayerPackage.GameManager.Inventory.onInventory += () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.DeveloperMode.onDeveloperMode -= () => { SetSoftwareCursorAvailable(); };
+            PlayerPackage.GameManager.DeveloperMode.onDeveloperMode += () => { SetSoftwareCursorAvailable(); };
             PlayerPackage.GameManager.Default.onDefault -= () => { SetSoftwareCursorUnavailable(); };
             PlayerPackage.GameManager.Default.onDefault += () => { SetSoftwareCursorUnavailable(); };
             PlayerPackage.GameManager.Cutscene.onCutscene -= () => { SetSoftwareCursorUnavailable(); };

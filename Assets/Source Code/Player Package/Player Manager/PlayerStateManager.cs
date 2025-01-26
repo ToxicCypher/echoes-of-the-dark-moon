@@ -104,11 +104,6 @@ namespace TCG.Player
             StateLineage.currentState.OnEnableState(this);
         }
 
-        private void OnDrawGizmos()
-        {
-            Debug.DrawLine(transform.position, transform.position + transform.forward * 2.0f, Color.blue);
-            Debug.DrawLine(transform.position, transform.position + DirectionManager.current * 2.0f, new Color(1, 0, 1));
-        }
     }
 }
 

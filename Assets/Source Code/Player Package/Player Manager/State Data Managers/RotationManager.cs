@@ -1,11 +1,13 @@
 namespace TCG.Player
 {
-    using Unity.VisualScripting;
+
     using UnityEngine;
 
     public class RotationManager : MonoBehaviour
     {
+        public static Vector3 current;
         public static Vector3 target;
+
         private static Vector2 input;
 
         public static void SetRotation(Vector2 moveInput)
@@ -32,6 +34,8 @@ namespace TCG.Player
                     Quaternion targetRotation = Quaternion.LookRotation(target);
                     PlayerPackage.Player.transform.rotation = Quaternion.Slerp(PlayerPackage.Player.transform.rotation, targetRotation, rotationModifier * Time.deltaTime);
                 }
+
+                current = PlayerPackage.Player.transform.rotation.eulerAngles;
             }
         }
 
