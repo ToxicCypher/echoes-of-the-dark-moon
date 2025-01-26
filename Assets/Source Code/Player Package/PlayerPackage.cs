@@ -2,6 +2,7 @@ using UnityEngine;
 using TCG.Temporal;
 using TCG.Material;
 using TCG.Graphics;
+using TCG.Timeline;
 using TCG.Player;
 using TCG.Camera;
 using TCG.Scenes;
@@ -30,6 +31,7 @@ public class PlayerPackage : MonoBehaviour
     [SerializeField] private InputManager InputManagerRef;
     [SerializeField] private TemporalManager TemporalManagerRef;
     [SerializeField] private CameraManager CameraManagerRef;
+    [SerializeField] private TimelineManager TimelineManagerRef;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject PlayerRef;
@@ -48,6 +50,7 @@ public class PlayerPackage : MonoBehaviour
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
     public static CameraManager CameraManager;
+    public static TimelineManager TimelineManager;
 
     void Awake()
     {
@@ -99,6 +102,7 @@ public class PlayerPackage : MonoBehaviour
         AudioManager = AudioManagerRef;
         InputManager = InputManagerRef;
         TemporalManager = TemporalManagerRef;
+        TimelineManager = TimelineManagerRef;
 
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);
