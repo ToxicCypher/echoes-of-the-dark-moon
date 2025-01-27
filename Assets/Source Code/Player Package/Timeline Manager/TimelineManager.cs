@@ -1,5 +1,6 @@
 namespace TCG.Timeline
 {
+
     using System;
     using UnityEngine;
     using UnityEngine.Playables;
@@ -33,6 +34,7 @@ namespace TCG.Timeline
                 if (director.state != PlayState.Playing)
                 {
                     director.Play();
+                    PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
                 }
             }
             else
@@ -48,6 +50,7 @@ namespace TCG.Timeline
                 if (director.state == PlayState.Playing)
                 {
                     director.Pause();
+                    PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
                 }
             }
             else
@@ -63,6 +66,7 @@ namespace TCG.Timeline
                 if (director.state == PlayState.Playing || director.state == PlayState.Paused)
                 {
                     director.Stop();
+                    PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
                 }
             }
             else
