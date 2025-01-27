@@ -13842,6 +13842,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5938859506681605564}
   - component: {fileID: 3082787639875172780}
+  - component: {fileID: 4310482610848916067}
   m_Layer: 0
   m_Name: Timeline Manager
   m_TagString: Untagged
@@ -13876,6 +13877,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 182c9a34d92affc49b0413b6234b7355, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  director: {fileID: 4310482610848916067}
+  cutscenes: {fileID: 11400000, guid: 6a10bba996de5cc4799e6a8f00f5f3ef, type: 2}
+--- !u!320 &4310482610848916067
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5065937183874755815}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings: []
+  m_ExposedReferences:
+    m_References: []
 --- !u!1 &5083629121122624595
 GameObject:
   m_ObjectHideFlags: 0
