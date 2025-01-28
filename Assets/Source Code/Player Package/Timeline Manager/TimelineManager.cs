@@ -12,8 +12,6 @@ namespace TCG.Timeline
         [Header("Timeline System Configuration")]
         [Tooltip("The Timeline director, responsible for playing each Timeline/Cutscene.")]
         [SerializeField] private PlayableDirector director;
-        [Tooltip("List of all available cutscenes where each scene can be accessed by a unique id/name.")]
-        [SerializeField] private CutsceneCatalog cutscenes;
 
         public PlayableDirector GetDirector()
         {
