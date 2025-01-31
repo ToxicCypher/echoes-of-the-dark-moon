@@ -144,6 +144,7 @@ namespace TCG.UI
 
         private void OnStart(InputAction.CallbackContext context)
         {
+            if (PlayerPackage.GameManager.GetGameState() == Game.State.Cutscene) { return; }
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
             PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Inventory);
         }

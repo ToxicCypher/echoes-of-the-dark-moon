@@ -43,13 +43,14 @@ namespace TCG.Timeline
             if (other.CompareTag(TagMap.player))
             {
                 cutsceneTrigger.enabled = false;
-                PlayerPackage.TimelineManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
+                TriggerCutscene();
             }
         }
 
         /* Trigger cutscene w/ code. */
-        public void TriggerCutscene(PlayableDirector director, bool packPlayer)
+        public void TriggerCutscene()
         {
+            cutsceneTrigger.enabled = false;
             PlayerPackage.TimelineManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
         }
 
