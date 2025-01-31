@@ -1,6 +1,7 @@
 namespace TCG.Timeline
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using UnityEngine;
     using UnityEngine.Playables;
@@ -11,107 +12,115 @@ namespace TCG.Timeline
     public class TimelineManager : MonoBehaviour
     {
 
-        public void Subscribe(PlayableDirector director)
-        {
-            director.played -= HandlePlayedCutscene;
-            director.paused -= HandlePlayedCutscene;
-            director.stopped -= HandlePlayedCutscene;
+        private Queue<CutsceneHandler> cutscenes = new Queue<CutsceneHandler>();
 
-            director.played += HandlePlayedCutscene;
-            director.paused += HandlePlayedCutscene;
-            director.stopped += HandlePlayedCutscene;
-        }
-
-        private void HandlePlayedCutscene(PlayableDirector director)
+        private void Update()
         {
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
-        }
-
-        private void HandlePausedCutscene(PlayableDirector director)
-        {
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
-        }
-
-        private void HandleStoppedCutscene(PlayableDirector director)
-        {
-            director.played -= HandlePlayedCutscene;
-            director.paused -= HandlePlayedCutscene;
-            director.stopped -= HandlePlayedCutscene;
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
-        }
-
-        public void PlayCutscene(PlayableDirector director)
-        {
-            if (director != null)
-            {
-                if (director.state != PlayState.Playing)
+            /* Check if a cutscene is queued. */
+            if (cutscenes.Count == 0 ) { 
+                if (PlayerPackage.GameManager.GetGameState() != Game.State.Default)
                 {
-                    director.Play();
+                    PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+                }
+                return;
+            }
+
+            /* Iterate each available cutscene. */
+            foreach (CutsceneHandler handler in cutscenes)
+            {
+
+                /* If any cutscene is playing, return. */
+                if (handler.director.state == PlayState.Playing)
+                {
+                    if (PlayerPackage.GameManager.GetGameState() != Game.State.Cutscene)
+                    {
+                        PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
+                    }
+                    return;
                 }
             }
-            else
+
+            /* No cutscene is playing but there are queued cutscene(s). */
+            CutsceneHandler next = null;
+            if (cutscenes.TryPeek(out next))
             {
-                throw new Exception("Director component must not be null.");
+                next.director.stopped -= DequeueCutscene;
+                next.director.stopped += DequeueCutscene;
+                PackDynamicBindings();
+                PlayCutscene();
             }
         }
 
-        public void PauseCutscene(PlayableDirector director)
+        public void QueueCutscene(CutsceneHandler cutscene)
         {
-            if (director != null)
+            /* Queue the cutscene. */
+            cutscenes.Enqueue(cutscene);
+        }
+
+        public void DequeueCutscene(PlayableDirector director)
+        {
+            /* Dequeue the cutscene. */
+            cutscenes.Dequeue();
+        }
+
+        private void PlayCutscene()
+        {
+            CutsceneHandler handler = null;
+            if (cutscenes.TryPeek(out handler))
             {
-                if (director.state == PlayState.Playing)
+                if (handler.director.state != PlayState.Playing)
                 {
-                    director.Pause();
+                    handler.director.Play();
                 }
-            }
-            else
-            {
-                throw new Exception("Director component must not be null.");
             }
         }
 
-        public void ResumeCutscene(PlayableDirector director)
+        public void PauseCutscene()
         {
-            if (director != null)
+            CutsceneHandler handler = null;
+            if (cutscenes.TryPeek(out handler))
             {
-                if (director.state == PlayState.Paused)
+                if (handler.director.state == PlayState.Playing)
                 {
-                    director.Resume();
+                    handler.director.Pause();
                 }
-            }
-            else
-            {
-                throw new Exception("Director component must not be null.");
             }
         }
 
-        public void StopCutscene(PlayableDirector director)
+        public void ResumeCutscene()
         {
-            if (director != null)
+            CutsceneHandler handler = null;
+            if (cutscenes.TryPeek(out handler))
             {
-                if (director.state == PlayState.Playing || director.state == PlayState.Paused)
+                if (handler.director.state == PlayState.Paused)
                 {
-                    director.Stop();
+                    handler.director.Resume();
                 }
-            }
-            else
-            {
-                throw new Exception("Director component must not be null.");
             }
         }
 
-        public void PackDynamicBindings(PlayableDirector director, bool packPlayer)
+        public void StopCutscene()
         {
-            if (packPlayer)
+            CutsceneHandler handler = null;
+            if (cutscenes.TryPeek(out handler))
             {
-                if (director != null)
+                if (handler.director.state == PlayState.Playing || handler.director.state == PlayState.Paused)
                 {
-                    TrackAsset track = GetTrackInGroup(director, "Player Group", "Player Animator");
-                    director.SetGenericBinding(track, PlayerPackage.Player.GetComponent<Animator>());
+                    handler.director.Stop();
+                    cutscenes.Dequeue();
                 }
-                else
+            }
+        }
+
+        private void PackDynamicBindings()
+        {
+            CutsceneHandler handler = null;
+            if (cutscenes.TryPeek(out handler))
+            {
+                if (handler.packPlayer)
                 {
-                    throw new Exception("Director component must not be null.");
+                    TrackAsset track = GetTrackInGroup(handler.director, "Player Group", "Player Animator");
+                    handler.director.SetGenericBinding(track, PlayerPackage.Player.GetComponent<Animator>());
                 }
             }
         }
