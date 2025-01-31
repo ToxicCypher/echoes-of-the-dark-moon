@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6147243691185313369}
   - component: {fileID: 4004238734196152457}
+  - component: {fileID: 3414806038549782973}
   - component: {fileID: 6955678004113564807}
   m_Layer: 0
-  m_Name: Cutscene Trigger
+  m_Name: Base Cutscene Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45,10 +46,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32da04621313ada48bb18a4b21306874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeline: {fileID: 11400000, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+  director: {fileID: 3414806038549782973}
   packPlayer: 1
   packCamera: 1
   next: {fileID: 0}
+--- !u!320 &3414806038549782973
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5248382367827387791}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+  m_InitialState: 0
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: -3284475277479984281, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: 1724527756568501484, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+    value: {fileID: 0}
+  m_ExposedReferences:
+    m_References:
+    - ea37604f731b70b4580f30fc5ddc6453: {fileID: 0}
+    - 5cad5d75bc5a4984796c8b6bdea2b9d7: {fileID: 0}
+    - 43809b00c91424e46a67ad33056b08cf: {fileID: 0}
+    - 3c5bccf1c11b8ea48a46614de0ac937a: {fileID: 0}
+    - 30f885db8f7765546964e08fc7a804e6: {fileID: 0}
 --- !u!65 &6955678004113564807
 BoxCollider:
   m_ObjectHideFlags: 0

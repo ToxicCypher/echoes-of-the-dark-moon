@@ -1,47 +1,46 @@
 namespace TCG.Timeline
 {
-    using Cinemachine;
     using System;
-    using System.Collections.Generic;
+    using System.Linq;
     using UnityEngine;
     using UnityEngine.Playables;
     using UnityEngine.Timeline;
 
+    /* Designed with the fact in mind that only one cutscene will play at any given time. */
+
     public class TimelineManager : MonoBehaviour
     {
 
-        [Header("Timeline System Configuration")]
-        [Tooltip("The Timeline director, responsible for playing each Timeline/Cutscene.")]
-        [SerializeField] private PlayableDirector director;
-
-        private void Start()
+        public void Subscribe(PlayableDirector director)
         {
-            director.played += (director) => PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
-            director.stopped += (director) => PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
-            director.paused += (director) => PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+            director.played -= HandlePlayedCutscene;
+            director.paused -= HandlePlayedCutscene;
+            director.stopped -= HandlePlayedCutscene;
+
+            director.played += HandlePlayedCutscene;
+            director.paused += HandlePlayedCutscene;
+            director.stopped += HandlePlayedCutscene;
         }
 
-        public void SetTimeline(TimelineAsset timeline)
+        private void HandlePlayedCutscene(PlayableDirector director)
         {
-            if (director != null)
-            {
-                if (director.state != PlayState.Playing)
-                {
-                    director.playableAsset = timeline;
-                }
-                else
-                {
-                    throw new Exception("Cannot set Timeline while cutscene is playing.");
-                }
-            }
-            else
-            {
-                throw new Exception("Director component must not be null.");
-            }
-
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
         }
 
-        public void PlayCutscene()
+        private void HandlePausedCutscene(PlayableDirector director)
+        {
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+        }
+
+        private void HandleStoppedCutscene(PlayableDirector director)
+        {
+            director.played -= HandlePlayedCutscene;
+            director.paused -= HandlePlayedCutscene;
+            director.stopped -= HandlePlayedCutscene;
+            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+        }
+
+        public void PlayCutscene(PlayableDirector director)
         {
             if (director != null)
             {
@@ -56,7 +55,7 @@ namespace TCG.Timeline
             }
         }
 
-        public void PauseCutscene()
+        public void PauseCutscene(PlayableDirector director)
         {
             if (director != null)
             {
@@ -71,7 +70,7 @@ namespace TCG.Timeline
             }
         }
 
-        public void ResumeCutscene()
+        public void ResumeCutscene(PlayableDirector director)
         {
             if (director != null)
             {
@@ -86,7 +85,7 @@ namespace TCG.Timeline
             }
         }
 
-        public void StopCutscene()
+        public void StopCutscene(PlayableDirector director)
         {
             if (director != null)
             {
@@ -101,43 +100,28 @@ namespace TCG.Timeline
             }
         }
 
-        public void PackDynamicBindings(bool packPlayer, bool packCamera)
+        public void PackDynamicBindings(PlayableDirector director, bool packPlayer)
         {
-            if (director != null)
+            if (packPlayer)
             {
-                foreach (PlayableBinding output in director.playableAsset.outputs)
+                if (director != null)
                 {
-                    if (output.outputTargetType == typeof(Animator))
-                    {
-                        if (output.streamName == "Player")
-                        {
-                            if (packPlayer)
-                            {
-                                // see if i can access the track in some other way instead of GetOutputTrack(0).
-                                director.SetGenericBinding(((TimelineAsset)director.playableAsset).GetOutputTrack(0), PlayerPackage.Player.GetComponent<Animator>());
-                            }
-                        }
-
-                        if (output.streamName == "Camera")
-                        {
-                            if (packCamera)
-                            {
-                                // see if i can access the track in some other way instead of GetOutputTrack(1).
-                                director.SetGenericBinding(((TimelineAsset)director.playableAsset).GetOutputTrack(1), PlayerPackage.CameraManager);
-                            }
-                        }
-                    }
+                    TrackAsset track = GetTrackInGroup(director, "Player Group", "Player Animator");
+                    director.SetGenericBinding(track, PlayerPackage.Player.GetComponent<Animator>());
+                }
+                else
+                {
+                    throw new Exception("Director component must not be null.");
                 }
             }
-            else
-            {
-                throw new Exception("Director component must not be null.");
-            }
+        }
+
+        private TrackAsset GetTrackInGroup(PlayableDirector director, string group, string track)
+        {
+            TimelineAsset timeline = director.playableAsset as TimelineAsset;
+            GroupTrack groupTrack = timeline.GetRootTracks().OfType<GroupTrack>().FirstOrDefault(g => g.name == group);
+            TrackAsset asset = groupTrack.GetChildTracks().FirstOrDefault(t => t.name == track);
+            return asset;
         }
     }
 }
-
-// output.streamName = name of the track.
-// output.outputTargetType = component type
-
-// DIRECTOR needs to be on each individual cutscene trigger so I can statically add cuscene tracks that live in scene.
