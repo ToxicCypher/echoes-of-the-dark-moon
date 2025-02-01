@@ -1884,8 +1884,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481575766006367453}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.18439493, y: 0.6701532, z: -0.17736045, w: -0.69673276}
-  m_LocalPosition: {x: 36.260002, y: 5.0999994, z: -9.720261}
+  m_LocalRotation: {x: -0.06586837, y: 0.84251326, z: 0.10589828, w: 0.52404046}
+  m_LocalPosition: {x: 4.38, y: 5.06, z: 3.6699998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1893,7 +1893,7 @@ Transform:
   - {fileID: 4414343374414140489}
   - {fileID: 6350689386075549254}
   m_Father: {fileID: 1731341883727244092}
-  m_LocalEulerAnglesHint: {x: 17.4, y: 58.042, z: 0}
+  m_LocalEulerAnglesHint: {x: -14.328, y: 114, z: 0}
 --- !u!20 &6662051254786896622
 Camera:
   m_ObjectHideFlags: 0
@@ -2029,7 +2029,7 @@ MonoBehaviour:
   m_YAxis:
     Value: 0.7
     m_SpeedMode: 0
-    m_MaxSpeed: 0
+    m_MaxSpeed: 2
     m_AccelTime: 0.2
     m_DecelTime: 0.1
     m_InputAxisName: Mouse Y
@@ -2083,10 +2083,10 @@ MonoBehaviour:
   m_Orbits:
   - m_Height: 5
     m_Radius: 8
-  - m_Height: 5
-    m_Radius: 8
-  - m_Height: 5
-    m_Radius: 8
+  - m_Height: 3
+    m_Radius: 7
+  - m_Height: 0.5
+    m_Radius: 5
   m_LegacyHeadingBias: 3.4028235e+38
   m_Rigs:
   - {fileID: 2623821582931540367}
@@ -4011,7 +4011,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
+  m_FollowOffset: {x: 0, y: 4.082, z: -7.6698284}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -6700,7 +6700,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2929733528711955711}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.032511465, y: -0.000000045869708, z: -0.00000001971093, w: 0.99947137}
   m_LocalPosition: {x: -0.0000007420659, y: 0.00000029631764, z: 0.0000005206042}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6779,7 +6779,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2932930690000357457}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.013978643, y: -0.0000000022727846, z: -0.000000010464413, w: 0.9999023}
   m_LocalPosition: {x: -0.0000018761323, y: -0.00000050144547, z: -0.0000008809959}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -9864,7 +9864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
+  m_FollowOffset: {x: 0, y: 4.082, z: -7.6698284}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -12364,7 +12364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BindingMode: 5
-  m_FollowOffset: {x: 0, y: 5.0411425, z: -8.065828}
+  m_FollowOffset: {x: 0, y: 4.082, z: -7.6698284}
   m_XDamping: 1
   m_YDamping: 1
   m_ZDamping: 1
@@ -14518,7 +14518,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5418286248587918849}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.009319294, y: 0.0000000049228652, z: -0.000000008872995, w: 0.9999566}
   m_LocalPosition: {x: -0.0000018761323, y: -0.00000050144547, z: -0.0000008809959}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
