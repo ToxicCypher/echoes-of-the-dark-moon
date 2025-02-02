@@ -20,8 +20,8 @@ namespace TCG.Scenes
 
         public static GameObject FindTargetLoadingZone()
         {
-            SceneLoadingZone[] scripts = GameObject.FindObjectsOfType<SceneLoadingZone>();
-            foreach (SceneLoadingZone script in scripts)
+            LoadingZoneTriggerHandler[] scripts = GameObject.FindObjectsOfType<LoadingZoneTriggerHandler>();
+            foreach (LoadingZoneTriggerHandler script in scripts)
             {
                 string scene = script.GetSceneToLoad();
                 if (scene == "Placeholder => Previous Scene Name") //TODO

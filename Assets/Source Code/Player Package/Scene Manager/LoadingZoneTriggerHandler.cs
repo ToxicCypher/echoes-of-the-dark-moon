@@ -1,10 +1,16 @@
-namespace TCG.Timeline
+namespace TCG.Scenes
 {
+    using TCG.Timeline;
     using UnityEngine;
     using UnityEngine.Playables;
 
-    public class CutsceneHandler : MonoBehaviour
+    public class LoadingZoneTriggerHandler : MonoBehaviour
     {
+
+        [Header("Loading Zone Settings")]
+        [Tooltip("The scene this loading zone will load.")]
+        [SerializeField] private string scene;
+
         [Header("General Configuration")]
         [Tooltip("The Playable Director component on this cutscene handler.")]
         [SerializeField] public PlayableDirector director;
@@ -12,11 +18,9 @@ namespace TCG.Timeline
         [Header("Player Configuration")]
         [Tooltip("Flags whether or not to pack the player in the directors bindings.")]
         [SerializeField] public bool packPlayer;
-        [Tooltip("A Vector3 representation of the direction the player should travel in during the cutscene. This will only truly be useful during scene transitions.")]
-        [SerializeField] public Vector3 direction;
 
         /* Private Members. */
-        private Collider cutsceneTrigger = null;
+        private Collider loadingZoneTrigger = null;
 
         private void Start()
         {
@@ -31,10 +35,11 @@ namespace TCG.Timeline
             }
 
             /* Check if collider is available. */
-            if (gameObject.TryGetComponent<Collider>(out cutsceneTrigger)) {
-                if (!cutsceneTrigger.isTrigger)
+            if (gameObject.TryGetComponent<Collider>(out loadingZoneTrigger))
+            {
+                if (!loadingZoneTrigger.isTrigger)
                 {
-                    throw new System.Exception("The collider on this Cutscene Handler must be a trigger.");
+                    throw new System.Exception("The collider on this Loading Zone Trigger Handler must be a trigger.");
                 }
             }
         }
@@ -44,19 +49,21 @@ namespace TCG.Timeline
         {
             if (other.CompareTag(TagMap.player))
             {
-                cutsceneTrigger.enabled = false;
-                TriggerCutscene();
+                TriggerLoadingZone();
             }
         }
 
         /* Trigger cutscene w/ code. */
-        public void TriggerCutscene()
+        public void TriggerLoadingZone()
         {
-            cutsceneTrigger.enabled = false;
+            loadingZoneTrigger.enabled = false;
             PlayerPackage.TimelineManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
+            PlayerPackage.ScenesManager.LoadScene(scene);
         }
 
-    }
-
+        public string GetSceneToLoad()
+        {
+            return scene;
+        }
+    } 
 }
-

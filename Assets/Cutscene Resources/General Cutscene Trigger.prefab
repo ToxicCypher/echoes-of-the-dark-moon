@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3414806038549782973}
   - component: {fileID: 6955678004113564807}
   m_Layer: 0
-  m_Name: Base Cutscene Trigger
+  m_Name: General Cutscene Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48,8 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   director: {fileID: 3414806038549782973}
   packPlayer: 1
-  packCamera: 1
-  next: {fileID: 0}
 --- !u!320 &3414806038549782973
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -68,6 +66,10 @@ PlayableDirector:
   - key: {fileID: -3284475277479984281, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
     value: {fileID: 0}
   - key: {fileID: 1724527756568501484, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: -5513222492652627245, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: 3237159056337331523, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
     value: {fileID: 0}
   m_ExposedReferences:
     m_References:

@@ -6,6 +6,11 @@ namespace TCG.Scenes
     public class ScenesManager : MonoBehaviour
     {
 
+        private void Start()
+        {
+            //NOPE use StateLineage mutation for SceneLineage.
+        }
+
         public void LoadScene(string name)
         {
             SceneManager.LoadScene(name);
