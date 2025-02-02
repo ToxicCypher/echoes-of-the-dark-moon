@@ -9,9 +9,11 @@ namespace TCG.Timeline
         [Tooltip("The Playable Director component on this cutscene handler.")]
         [SerializeField] public PlayableDirector director;
 
-        [Header("Pre-Cutscene Configuration")]
+        [Header("Player Configuration")]
         [Tooltip("Flags whether or not to pack the player in the directors bindings.")]
         [SerializeField] public bool packPlayer;
+        [Tooltip("A Vector3 representation of the direction the player should travel in during the cutscene. This will only truly be useful during scene transitions.")]
+        [SerializeField] public Vector3 direction;
 
         /* Private Members. */
         private Collider cutsceneTrigger = null;
