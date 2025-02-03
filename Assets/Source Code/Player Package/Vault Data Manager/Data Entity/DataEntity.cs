@@ -10,9 +10,6 @@ namespace VDM
     public class DataEntity
     {
 
-        /* General Attributes */
-        public Dictionary<string, Vector3> checkpoints { get; set; }
-
         /* Game Settings Attributes */
         public float sfxVolume { get; set; }
         public float musicVolume { get; set; }
@@ -27,12 +24,14 @@ namespace VDM
         public string currentWeatherCondition { get; set; }
 
         /* Inventory */
-        public List<Tuple<string, int>> inventory { get; set; } 
+        public List<Tuple<string, int>> inventory { get; set; }
+
+        /* World Data */
+        public Dictionary<TCG.Scenes.World, string> worlds { get; set; }
 
 
         /* Overloaded Constructor. */
         public DataEntity(
-            Dictionary<string, Vector3> checkpoints,
             List<string> unlockedItems,
             float sfxVolume,
             float musicVolume,
@@ -43,10 +42,10 @@ namespace VDM
             string currentTimeOfDay,
             int inGameDays,
             string currentWeatherCondition,
-            List<Tuple<string, int>> inventory
+            List<Tuple<string, int>> inventory,
+            Dictionary<TCG.Scenes.World, string> worlds
             )
         {
-            this.checkpoints = checkpoints;
             this.sfxVolume = sfxVolume;
             this.musicVolume = musicVolume;
             this.ambienceVolume = ambienceVolume;
@@ -57,11 +56,11 @@ namespace VDM
             this.inGameDays = inGameDays;
             this.currentWeatherCondition = currentWeatherCondition;
             this.inventory = inventory;
+            this.worlds = worlds;
         }
 
         /* Empty Constructor. */
         public DataEntity() {
-            this.checkpoints = new Dictionary<string, Vector3> { };
             this.sfxVolume = 1;
             this.musicVolume = 1;
             this.ambienceVolume = 1;
@@ -72,6 +71,7 @@ namespace VDM
             this.inGameDays = 1;
             this.currentWeatherCondition = "Clear";
             this.inventory = new List<Tuple<string, int>> { };
+            this.worlds = new Dictionary<TCG.Scenes.World, string> { };
         }
     }
 };

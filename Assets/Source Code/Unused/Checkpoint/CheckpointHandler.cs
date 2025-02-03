@@ -16,10 +16,10 @@ public class CheckpointHandler : MonoBehaviour
         /* Check if the checkpoint has been used - assuming ephemeral is true. */
         if (ephemeral)
         {
-            if (new List<string>(Vault.Data().checkpoints.Keys).Contains(identifier))
-            {
-                gameObject.SetActive(false);
-            }
+            //if (new List<string>(Vault.Data().checkpoints.Keys).Contains(identifier))
+            //{
+            //    gameObject.SetActive(false);
+            //}
         }
     }
 
@@ -27,11 +27,11 @@ public class CheckpointHandler : MonoBehaviour
     {
         if (other.CompareTag(TagMap.player))
         {
-            if (ephemeral)
-            {
-                /* Record use and destroy. */
-                Vault.Data().checkpoints[identifier] = gameObject.transform.position;
-            }
+            //if (ephemeral)
+            //{
+            //    /* Record use and destroy. */
+            //    Vault.Data().checkpoints[identifier] = gameObject.transform.position;
+            //}
             Vault.Save();
             gameObject.SetActive(false);
         }
