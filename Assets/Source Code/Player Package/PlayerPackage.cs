@@ -21,8 +21,7 @@ public class PlayerPackage : MonoBehaviour
     [Header("Monobehaviours")]
     [SerializeField] private GameStateManager GameManagerRef;
     [SerializeField] private UIStateManager UIManagerRef;
-    [SerializeField] private AsyncScenesManager AsyncScenesManagerRef;
-    [SerializeField] private ScenesManager ScenesManagerRef;
+    [SerializeField] private SceneStateManager ScenesManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
     [SerializeField] private ItemDatabaseManager ItemDatabaseManagerRef;
     [SerializeField] private InventoryManager InventoryManagerRef;
@@ -31,7 +30,7 @@ public class PlayerPackage : MonoBehaviour
     [SerializeField] private InputManager InputManagerRef;
     [SerializeField] private TemporalManager TemporalManagerRef;
     [SerializeField] private CameraManager CameraManagerRef;
-    [SerializeField] private TimelineManager TimelineManagerRef;
+    [SerializeField] private CutsceneManager CutsceneManagerRef;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject PlayerRef;
@@ -39,8 +38,7 @@ public class PlayerPackage : MonoBehaviour
     /* Monobehaviour References. */
     public static GameStateManager GameManager;
     public static UIStateManager UIManager;
-    public static AsyncScenesManager AsyncScenesManager;
-    public static ScenesManager ScenesManager;
+    public static SceneStateManager ScenesManager;
     public static MaterialManager MaterialManager;
     public static ItemDatabaseManager ItemDatabaseManager;
     public static InventoryManager InventoryManager;
@@ -50,7 +48,7 @@ public class PlayerPackage : MonoBehaviour
     public static InputManager InputManager;
     public static TemporalManager TemporalManager;
     public static CameraManager CameraManager;
-    public static TimelineManager TimelineManager;
+    public static CutsceneManager CutsceneManager;
 
     void Awake()
     {
@@ -93,7 +91,6 @@ public class PlayerPackage : MonoBehaviour
         /* Setup Managers */
         GameManager = GameManagerRef;
         UIManager = UIManagerRef;
-        AsyncScenesManager = AsyncScenesManagerRef;
         ScenesManager = ScenesManagerRef;
         MaterialManager = MaterialManagerRef;
         ItemDatabaseManager = ItemDatabaseManagerRef;
@@ -102,7 +99,7 @@ public class PlayerPackage : MonoBehaviour
         AudioManager = AudioManagerRef;
         InputManager = InputManagerRef;
         TemporalManager = TemporalManagerRef;
-        TimelineManager = TimelineManagerRef;
+        CutsceneManager = CutsceneManagerRef;
 
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);

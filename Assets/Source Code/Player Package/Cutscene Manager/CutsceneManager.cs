@@ -9,7 +9,7 @@ namespace TCG.Timeline
 
     /* Designed with the fact in mind that only one cutscene will play at any given time. */
 
-    public class TimelineManager : MonoBehaviour
+    public class CutsceneManager : MonoBehaviour
     {
 
         private Queue<CutsceneHandler> cutscenes = new Queue<CutsceneHandler>();

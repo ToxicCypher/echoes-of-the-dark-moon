@@ -55,7 +55,7 @@ namespace TCG.Timeline
         public void TriggerCutscene()
         {
             cutsceneTrigger.enabled = false;
-            PlayerPackage.TimelineManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
+            PlayerPackage.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
         }
 
     }

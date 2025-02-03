@@ -10,6 +10,8 @@ namespace TCG.Scenes
         [Header("Loading Zone Settings")]
         [Tooltip("The scene this loading zone will load.")]
         [SerializeField] private string scene;
+        [Tooltip("The world that this scene belongs to.")]
+        [SerializeField] private World world;
 
         [Header("General Configuration")]
         [Tooltip("The Playable Director component on this cutscene handler.")]
@@ -57,11 +59,18 @@ namespace TCG.Scenes
         public void TriggerLoadingZone()
         {
             loadingZoneTrigger.enabled = false;
-            PlayerPackage.TimelineManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
-            PlayerPackage.ScenesManager.LoadScene(scene);
+
+            /* This is where things should relying on a callback so a scene can transition smoothly. */
+            if (packPlayer)
+            {
+                PlayerPackage.ScenesManager.PackDynamicBindings(director);
+            }
+
+            PlayerPackage.ScenesManager.SwitchScene(new SceneMetadata(scene, world));
         }
 
-        public string GetSceneToLoad()
+        /* Return the cutscene that is specified for this loading zone. */
+        public string GetTargetScene()
         {
             return scene;
         }
