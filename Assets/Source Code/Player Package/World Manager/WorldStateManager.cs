@@ -39,13 +39,13 @@ namespace TCG.Scenes
             WorldLineage.RecordState(metadata);
 
             /* Entering New World. */
-            WorldTranslator.ToBaseWorld(metadata.GetWorld()).EnterWorld(this);
+            WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
 
             /* Temporarily Subscribe to SceneLoaded Event. */
             SceneManager.sceneLoaded += SceneLoaded;
 
             /* Switch to Scene. */
-            SceneManager.LoadScene(metadata.GetScene(), metadata.GetMode());
+            SceneManager.LoadScene(WorldLineage.GetCurrentState().GetScene(), WorldLineage.GetCurrentState().GetMode());
         }
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
