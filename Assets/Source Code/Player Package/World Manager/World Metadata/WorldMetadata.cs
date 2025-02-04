@@ -1,6 +1,8 @@
 namespace TCG.Scenes
 {
 
+    using UnityEngine.SceneManagement;
+
     /* A Custom class containing information about a particular world and one of its particular scenes. */
     public class WorldMetadata
     {
@@ -9,13 +11,15 @@ namespace TCG.Scenes
         private string scene { get; set; }
         private string zoneIdentifier { get; set; }
         private string targetZoneIdentifier { get; set; }
+        private LoadSceneMode mode { get; set; }
 
-        public WorldMetadata(World world, string scene, string zoneIdentifier = "", string targetZoneIdentifier = null)
+        public WorldMetadata(World world, string scene, string zoneIdentifier = "", string targetZoneIdentifier = null, LoadSceneMode mode = LoadSceneMode.Single)
         {
             this.world = world;
             this.scene = scene;
             this.zoneIdentifier = zoneIdentifier;
             this.targetZoneIdentifier = targetZoneIdentifier;
+            this.mode = mode;
         }
 
         /* World This Scene Should Push The Manager Into. */
@@ -51,6 +55,13 @@ namespace TCG.Scenes
             }
             return targetZoneIdentifier;
         }
+
+        /* Get Mode Used When Loading Scene. [Additive/Single] */
+        public LoadSceneMode GetMode()
+        {
+            return mode;
+        }
+
 
     }
 }

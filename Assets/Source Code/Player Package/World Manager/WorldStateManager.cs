@@ -38,14 +38,27 @@ namespace TCG.Scenes
                 WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
             }
 
-            /* Switch to Scene. */
-            SceneManager.LoadScene(metadata.GetScene());
+            /* Temporarily Subscribe to SceneLoaded Event. */
+            SceneManager.sceneLoaded += SceneLoaded;
 
-            // MAKE USE OF SCENELOADED DELEGATE IF NEEDED.
-            // MIGHT JUST MAKE A PRIVATE FUNCTION THAT WAITS FOR THE SCENE TO BE LOADED BEFORE CONTINUING NEXT STEPS.
+            /* Switch to Scene. */
+            SceneManager.LoadScene(metadata.GetScene(), metadata.GetMode());
+        }
+
+        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            /* Catches SceneManager.sceneLoaded Events. */
+
+            /* Unsubscribe from SceneLoaded Event. */
+            SceneManager.sceneLoaded -= SceneLoaded;
+
+            /* Set Active Scene - Assuming LoadScene Does not Already do this. */
+            SceneManager.SetActiveScene(scene);
 
             /* Find Spawn Point in new Scene. */
-            SceneSearchUtils.FindTargetLoadingZone(); // MIGHT HAVE ISSUES WITH SEARCHING THE CORRECT ACTIVE SCENE. THIS NEEDS
+            SceneSearchUtils.FindTargetLoadingZone();
+
+            // MIGHT HAVE ISSUES WITH SEARCHING THE CORRECT ACTIVE SCENE. THIS NEEDS
             // TO BE AS ROBUST AND RELIABLE AS POSSIBLE.
 
             // FADE IN HERE.
