@@ -6700,7 +6700,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2929733528711955711}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.032511484, y: -0.00000012762918, z: 0.00000010068108, w: 0.99947137}
   m_LocalPosition: {x: -0.0000007420659, y: 0.00000029631764, z: 0.0000005206042}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6779,7 +6779,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2932930690000357457}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.013978615, y: -0.00000012325864, z: 0.000000108380696, w: 0.9999023}
   m_LocalPosition: {x: -0.0000018761323, y: -0.00000050144547, z: -0.0000008809959}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -13450,7 +13450,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   GameManagerRef: {fileID: 534433001752034597}
   UIManagerRef: {fileID: 5584867083866969868}
-  ScenesManagerRef: {fileID: 2380800375608288231}
+  WorldManagerRef: {fileID: 2380800375608288231}
   MaterialManagerRef: {fileID: 693539093256710085}
   ItemDatabaseManagerRef: {fileID: 4302287782272693865}
   InventoryManagerRef: {fileID: 865650395599864709}
@@ -13674,6 +13674,7 @@ MonoBehaviour:
     playerStateHistory: {fileID: 5980183868512736666}
     gameStateHistory: {fileID: 5824168382359615091}
     uiStateHistory: {fileID: 4242970463355920682}
+    worldStateHistory: {fileID: 0}
     moveInputAverage: {fileID: 3180660377773707409}
     playerCurrentSpeed: {fileID: 1592440663991432397}
     playerCurrentRotation: {fileID: 2278666638882168731}
@@ -14517,7 +14518,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5418286248587918849}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.009319344, y: -0.0000001352176, z: 0.000000117709675, w: 0.9999566}
   m_LocalPosition: {x: -0.0000018761323, y: -0.00000050144547, z: -0.0000008809959}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -23282,7 +23283,7 @@ GameObject:
   - component: {fileID: 2924081755301296804}
   - component: {fileID: 2380800375608288231}
   m_Layer: 0
-  m_Name: ScenesManager
+  m_Name: World Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

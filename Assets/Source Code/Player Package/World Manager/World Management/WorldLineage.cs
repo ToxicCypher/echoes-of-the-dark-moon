@@ -7,23 +7,23 @@ namespace TCG.Scenes
 
     public static class WorldLineage
     {
-        public static Queue<SceneMetadata> history = new Queue<SceneMetadata> { };
-        public static List<SceneMetadata> list = new List<SceneMetadata>();
-        public static int maximum = 10;
+        public static Queue<WorldMetadata> history = new Queue<WorldMetadata> { };
+        public static List<WorldMetadata> list = new List<WorldMetadata>();
+        public static int maximum = 5;
 
-        /* Queue the Current State */
-        public static void RecordState(SceneMetadata metadata)
+        /* Queue the Current Scene Metadata */
+        public static void RecordState(WorldMetadata metadata)
         {
             if (history.Count >= maximum)
             {
                 history.Dequeue();
             }
             history.Enqueue(metadata);
-            list = new List<SceneMetadata>(history.Reverse());
+            list = new List<WorldMetadata>(history.Reverse());
         }
 
-        /* Get Current State. */
-        public static SceneMetadata GetCurrentState()
+        /* Get Current Scene Metadata. */
+        public static WorldMetadata GetCurrentState()
         {
             if (list.Count > 0)
             {
@@ -35,8 +35,8 @@ namespace TCG.Scenes
             }
         }
 
-        /* Get State History by Index */
-        public static SceneMetadata GetHistoricalIndex(int index)
+        /* Get Scene Metadata History by Index */
+        public static WorldMetadata GetHistoricalIndex(int index)
         {
             if (index < list.Count)
             {
@@ -48,8 +48,8 @@ namespace TCG.Scenes
             }
         }
 
-        /* Get a List Representation of State History */
-        public static List<SceneMetadata> GetFullHistory()
+        /* Get a List Representation of Scene Metadata History */
+        public static List<WorldMetadata> GetFullHistory()
         {
             return list;
         }

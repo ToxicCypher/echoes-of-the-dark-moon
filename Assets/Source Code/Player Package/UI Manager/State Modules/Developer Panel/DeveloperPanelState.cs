@@ -12,6 +12,8 @@ namespace TCG.UI
     using TMPro;
     using TCG.Player;
     using Unity.VisualScripting;
+    using TCG.Scenes;
+    using System.Drawing.Printing;
 
     [Serializable]
     public class DeveloperPanelState : BaseState
@@ -28,6 +30,7 @@ namespace TCG.UI
         [SerializeField] private TextMeshProUGUI playerStateHistory;
         [SerializeField] private TextMeshProUGUI gameStateHistory;
         [SerializeField] private TextMeshProUGUI uiStateHistory;
+        [SerializeField] private TextMeshProUGUI worldStateHistory;
         [SerializeField] private TextMeshProUGUI moveInputAverage;
         [SerializeField] private TextMeshProUGUI playerCurrentSpeed;
         [SerializeField] private TextMeshProUGUI playerCurrentRotation;
@@ -99,6 +102,7 @@ namespace TCG.UI
             /* Draw Less Urgent Info Here. */
             DrawGameStateHistory();
             DrawUIStateHistory();
+            DrawWorldStateHistory();
         }
 
         public override void OnDisableState(UIStateManager core)
@@ -212,6 +216,22 @@ namespace TCG.UI
                 Color b = Color.Lerp(stale, stalest, t);
                 Color result = Color.Lerp(a, b, t);
                 uiStateHistory.text += $"<color=#{result.ToHexString()}>{state.ToString().Split(".")[2]}</color>\n";
+                i++;
+            }
+        }
+
+        private void DrawWorldStateHistory()
+        {
+            int steps = Scenes.WorldLineage.maximum;
+            int i = 0;
+            worldStateHistory.text = "";
+            foreach (WorldMetadata metadata in Scenes.WorldLineage.GetFullHistory())
+            {
+                float t = i / (float)(steps - 1);
+                Color a = Color.Lerp(freshest, fresh, t);
+                Color b = Color.Lerp(stale, stalest, t);
+                Color result = Color.Lerp(a, b, t);
+                worldStateHistory.text += $"<color=#{result.ToHexString()}>{metadata.GetWorld().ToString()} | {metadata.GetScene()}</color>\n";
                 i++;
             }
         }

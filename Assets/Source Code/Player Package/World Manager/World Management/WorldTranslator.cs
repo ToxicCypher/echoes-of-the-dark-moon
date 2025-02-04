@@ -32,16 +32,16 @@ namespace TCG.Scenes
             {
                 case (World.Hubworld):
                     {
-                        return PlayerPackage.ScenesManager.Hubworld;
+                        return PlayerPackage.WorldManager.Hubworld;
                     }
                 case (World.NeonMetropolis):
                     {
-                        return PlayerPackage.ScenesManager.NeonMetropolis;
+                        return PlayerPackage.WorldManager.NeonMetropolis;
                     }
                 default:
                     {
                         Debug.LogWarning($"[WorldTranslator.ToBaseWorld]: No suitable case found for {world}.");
-                        return PlayerPackage.ScenesManager.Hubworld;
+                        return PlayerPackage.WorldManager.Hubworld;
                     }
             }
         }
@@ -52,16 +52,16 @@ namespace TCG.Scenes
             {
                 case ("Hubworld"):
                     {
-                        return PlayerPackage.ScenesManager.Hubworld;
+                        return PlayerPackage.WorldManager.Hubworld;
                     }
                 case ("NeonMetropolis"):
                     {
-                        return PlayerPackage.ScenesManager.NeonMetropolis;
+                        return PlayerPackage.WorldManager.NeonMetropolis;
                     }
                 default:
                     {
                         Debug.LogWarning($"[WorldTranslator.StringToBaseWorld]: No suitable case found for {world}.");
-                        return PlayerPackage.ScenesManager.Hubworld;
+                        return PlayerPackage.WorldManager.Hubworld;
                     }
             }
         }

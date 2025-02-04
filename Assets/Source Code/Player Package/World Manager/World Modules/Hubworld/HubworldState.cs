@@ -4,15 +4,15 @@ namespace TCG.Scenes
     using System;
 
     [Serializable]
-    public class NeonMetropolisState : BaseWorld
+    public class HubworldState : BaseWorld
     {
 
-        public override void EnterWorld(SceneStateManager core)
+        public override void EnterWorld(WorldStateManager core)
         {
             /* Perform steps when entering world. */
         }
 
-        public override void ExitWorld(SceneStateManager core)
+        public override void ExitWorld(WorldStateManager core)
         {
             /* Perform steps after leaving world. */
         }

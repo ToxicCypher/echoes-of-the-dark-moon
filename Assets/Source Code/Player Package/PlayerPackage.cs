@@ -21,7 +21,7 @@ public class PlayerPackage : MonoBehaviour
     [Header("Monobehaviours")]
     [SerializeField] private GameStateManager GameManagerRef;
     [SerializeField] private UIStateManager UIManagerRef;
-    [SerializeField] private SceneStateManager ScenesManagerRef;
+    [SerializeField] private WorldStateManager WorldManagerRef;
     [SerializeField] private MaterialManager MaterialManagerRef;
     [SerializeField] private ItemDatabaseManager ItemDatabaseManagerRef;
     [SerializeField] private InventoryManager InventoryManagerRef;
@@ -38,7 +38,7 @@ public class PlayerPackage : MonoBehaviour
     /* Monobehaviour References. */
     public static GameStateManager GameManager;
     public static UIStateManager UIManager;
-    public static SceneStateManager ScenesManager;
+    public static WorldStateManager WorldManager;
     public static MaterialManager MaterialManager;
     public static ItemDatabaseManager ItemDatabaseManager;
     public static InventoryManager InventoryManager;
@@ -91,7 +91,7 @@ public class PlayerPackage : MonoBehaviour
         /* Setup Managers */
         GameManager = GameManagerRef;
         UIManager = UIManagerRef;
-        ScenesManager = ScenesManagerRef;
+        WorldManager = WorldManagerRef;
         MaterialManager = MaterialManagerRef;
         ItemDatabaseManager = ItemDatabaseManagerRef;
         InventoryManager = InventoryManagerRef;

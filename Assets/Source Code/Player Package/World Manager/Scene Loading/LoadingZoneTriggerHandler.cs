@@ -63,10 +63,10 @@ namespace TCG.Scenes
             /* This is where things should relying on a callback so a scene can transition smoothly. */
             if (packPlayer)
             {
-                PlayerPackage.ScenesManager.PackDynamicBindings(director);
+                PlayerPackage.WorldManager.PackDynamicBindings(director);
             }
 
-            PlayerPackage.ScenesManager.SwitchScene(new SceneMetadata(scene, world));
+            PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(world, scene));
         }
 
         /* Return the cutscene that is specified for this loading zone. */

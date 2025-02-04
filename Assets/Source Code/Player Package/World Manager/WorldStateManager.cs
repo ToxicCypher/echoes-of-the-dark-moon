@@ -23,7 +23,7 @@ namespace TCG.Scenes
 
     */
 
-    public class SceneStateManager : MonoBehaviour
+    public class WorldStateManager : MonoBehaviour
     {
         [Header("World Definitions")]
         [SerializeField] public HubworldState Hubworld;
@@ -34,13 +34,10 @@ namespace TCG.Scenes
             /* Start off in a no-world-state. */
         }
 
-        public void SwitchScene(SceneMetadata metadata)
+        public void SwitchScene(WorldMetadata metadata)
         {
-            /* TEMPORARILY HERE. */
+            /* Load the new scene. */
             SceneManager.LoadScene(name);
-            // This is where  I would call the scene transition effects.
-            // Should probably wrap the enter/exit content in a callback after the fade out.
-            /* TEMPORARILY HERE. */
 
             /* Is the world the same? */
             if (WorldLineage.GetCurrentState().GetWorld() == metadata.GetWorld())
