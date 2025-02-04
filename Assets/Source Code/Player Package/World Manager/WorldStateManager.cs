@@ -15,28 +15,31 @@ namespace TCG.Scenes
 
         void Start()
         {
-            /* Start off in a no-world-state. */
+            // ADD DETERMINESTARTING STATE LOGIC.
+            // ALSO NEED TO REVIEW OTHER STATE MACHINES AND REMOVE HOW I MANUALLY SET currentState parameter which is useless
+            // Can just use StateLineage.GetCurrentState().
         }
 
         public void SwitchScene(WorldMetadata metadata)
         {
-            /* Is the world is not the same? */
-            if (WorldLineage.GetCurrentState().GetWorld() != metadata.GetWorld())
+            /* Is there a World to exit? */
+            if (WorldLineage.GetCurrentState() != null)
             {
-                /* Is there a World to exit? */
-                if (WorldLineage.GetCurrentState() != null)
-                {
 
+                /* Is the world is not the same? */
+                if (WorldLineage.GetCurrentState().GetWorld() != metadata.GetWorld())
+                {
                     /* If so Exit it. */
                     WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).ExitWorld(this);
                 }
 
-                /* Record new State i. */
-                WorldLineage.RecordState(metadata);
-
-                /* Entering New World. */
-                WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
             }
+
+            /* Record new State in World Lineage. */
+            WorldLineage.RecordState(metadata);
+
+            /* Entering New World. */
+            WorldTranslator.ToBaseWorld(metadata.GetWorld()).EnterWorld(this);
 
             /* Temporarily Subscribe to SceneLoaded Event. */
             SceneManager.sceneLoaded += SceneLoaded;
@@ -56,7 +59,9 @@ namespace TCG.Scenes
             SceneManager.SetActiveScene(scene);
 
             /* Find Spawn Point in new Scene. */
-            SceneSearchUtils.FindTargetLoadingZone();
+            GameObject obj = SceneSearchUtils.FindTargetLoadingZone();
+
+            // Position player accordingly. Probably want a WarpPlayer function in PlayerStateManager for these kinds of things.
 
             // MIGHT HAVE ISSUES WITH SEARCHING THE CORRECT ACTIVE SCENE. THIS NEEDS
             // TO BE AS ROBUST AND RELIABLE AS POSSIBLE.
