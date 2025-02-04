@@ -7,19 +7,25 @@ namespace TCG.Scenes
     public class LoadingZoneTriggerHandler : MonoBehaviour
     {
 
-        [Header("Loading Zone Settings")]
-        [Tooltip("The scene this loading zone will load.")]
-        [SerializeField] private string scene;
+        [Header("Loading Zone Scene Settings")]
         [Tooltip("The world that this scene belongs to.")]
-        [SerializeField] private World world;
+        [SerializeField] private World targetWorld;
+        [Tooltip("The scene this loading zone will load.")]
+        [SerializeField] private string targetScene;
+
+        [Header("Loading Zone Identifiers")]
+        [Tooltip("Loading zone identifier used to map this loading zone to another. Another scene will target this identifier if the player should spawn here. This can safely remain an empty string if not needed.")]
+        [SerializeField] private string zoneIdentifier;
+        [Tooltip("The target loading zone identifier. This identifier will be used to search the target scene. This can safely remain an empty string if not needed.")]
+        [SerializeField] private string targetZoneIdentifier;
 
         [Header("General Configuration")]
         [Tooltip("The Playable Director component on this cutscene handler.")]
-        [SerializeField] public PlayableDirector director;
+        [SerializeField] private PlayableDirector director;
 
         [Header("Player Configuration")]
         [Tooltip("Flags whether or not to pack the player in the directors bindings.")]
-        [SerializeField] public bool packPlayer;
+        [SerializeField] private bool packPlayer;
 
         /* Private Members. */
         private Collider loadingZoneTrigger = null;
@@ -66,13 +72,18 @@ namespace TCG.Scenes
                 PlayerPackage.WorldManager.PackDynamicBindings(director);
             }
 
-            PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(world, scene));
+            PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
         }
 
-        /* Return the cutscene that is specified for this loading zone. */
         public string GetTargetScene()
         {
-            return scene;
+            return targetScene;
         }
-    } 
+
+        public string GetTargetZoneIdentifier()
+        {
+            return targetZoneIdentifier;
+        }
+
+    }
 }

@@ -7,22 +7,6 @@ namespace TCG.Scenes
     using System.Linq;
     using UnityEngine.SceneManagement;
 
-    /*
-     
-    REVIEW THIS -->
-     
-    State Manager Explained:
-        
-        Access Scene Information using the SceneLineage class. Scene lineage is updated only when SwitchState is called.
-        
-        Depending on SceneMetadata passed to SwitchState, this manager will change its state based on the BaseState state parameter supplied
-        within the attached SceneMetadata.
-
-        BaseState classes are used simply to perform actions based on the entry and exit of a scene of a particular type.
-        Update functions are not intended to operate within these states.
-
-    */
-
     public class WorldStateManager : MonoBehaviour
     {
         [Header("World Definitions")]
@@ -36,25 +20,35 @@ namespace TCG.Scenes
 
         public void SwitchScene(WorldMetadata metadata)
         {
-            /* Load the new scene. */
-            SceneManager.LoadScene(name);
-
-            /* Is the world the same? */
-            if (WorldLineage.GetCurrentState().GetWorld() == metadata.GetWorld())
+            /* Is the world is not the same? */
+            if (WorldLineage.GetCurrentState().GetWorld() != metadata.GetWorld())
             {
-                return;
+                /* Is there a World to exit? */
+                if (WorldLineage.GetCurrentState() != null)
+                {
+
+                    /* If so Exit it. */
+                    WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).ExitWorld(this);
+                }
+
+                /* Record new State i. */
+                WorldLineage.RecordState(metadata);
+
+                /* Entering New World. */
+                WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
             }
 
-            /* Exiting Current World. */
-            /* Is there a World to exit? */
-            if (WorldLineage.GetCurrentState() != null)
-            {
-                WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).ExitWorld(this);
-            }
+            /* Switch to Scene. */
+            SceneManager.LoadScene(metadata.GetScene());
 
-            /* Entering New World. */
-            WorldLineage.RecordState(metadata);
-            WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
+            // MAKE USE OF SCENELOADED DELEGATE IF NEEDED.
+            // MIGHT JUST MAKE A PRIVATE FUNCTION THAT WAITS FOR THE SCENE TO BE LOADED BEFORE CONTINUING NEXT STEPS.
+
+            /* Find Spawn Point in new Scene. */
+            SceneSearchUtils.FindTargetLoadingZone(); // MIGHT HAVE ISSUES WITH SEARCHING THE CORRECT ACTIVE SCENE. THIS NEEDS
+            // TO BE AS ROBUST AND RELIABLE AS POSSIBLE.
+
+            // FADE IN HERE.
         }
 
         public void PackDynamicBindings(PlayableDirector director)

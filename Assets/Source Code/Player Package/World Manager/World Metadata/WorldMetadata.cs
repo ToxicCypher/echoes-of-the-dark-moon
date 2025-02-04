@@ -7,11 +7,15 @@ namespace TCG.Scenes
 
         private World world { get; set; }
         private string scene { get; set; }
+        private string zoneIdentifier { get; set; }
+        private string targetZoneIdentifier { get; set; }
 
-        public WorldMetadata(World world, string scene)
+        public WorldMetadata(World world, string scene, string zoneIdentifier = "", string targetZoneIdentifier = null)
         {
             this.world = world;
             this.scene = scene;
+            this.zoneIdentifier = zoneIdentifier;
+            this.targetZoneIdentifier = targetZoneIdentifier;
         }
 
         /* World This Scene Should Push The Manager Into. */
@@ -25,6 +29,28 @@ namespace TCG.Scenes
         {
             return scene;
         }
-    }
 
+        /* Loading Zone Identifier. (Unique ID for Loading Zone(s) that Travel To/From Same Location(s). [Think Freeway Exit 6A and 6B.]*/
+        public string GetZoneIdentifier()
+        {
+            if (string.IsNullOrEmpty(zoneIdentifier))
+            {
+                /* null = Single Unique Entrance/Exit only. */
+                return null;
+            }
+            return zoneIdentifier;
+        }
+
+        /* Loading Zone Identifier. (Unique ID for Loading Zone(s) that Travel To/From Same Location(s). [Think Freeway Exit 6A and 6B.]*/
+        public string GetTargetZoneIdentifier()
+        {
+            if (string.IsNullOrEmpty(targetZoneIdentifier))
+            {
+                /* null = Single Unique Entrance/Exit only. */
+                return null;
+            }
+            return targetZoneIdentifier;
+        }
+
+    }
 }
