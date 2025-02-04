@@ -18,10 +18,6 @@ namespace TCG.Timeline
         {
             /* Check if a cutscene is queued. */
             if (cutscenes.Count == 0 ) { 
-                if (PlayerPackage.GameManager.GetGameState() != Game.State.Default)
-                {
-                    PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
-                }
                 return;
             }
 
@@ -61,6 +57,12 @@ namespace TCG.Timeline
         {
             /* Dequeue the cutscene. */
             cutscenes.Dequeue();
+
+            /* Reset Game State. */
+            if (PlayerPackage.GameManager.GetGameState() != Game.State.Default)
+            {
+                PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+            }
         }
 
         private void PlayCutscene()

@@ -15,8 +15,10 @@ namespace TCG.Camera
             /* Subscribe to Game State Delegate(s) */
             PlayerPackage.GameManager.Inventory.onInventory -= DisableCameraLook;
             PlayerPackage.GameManager.Inventory.onInventory += DisableCameraLook;
+
             PlayerPackage.GameManager.Cutscene.onCutscene -= DisableCameraLook;
             PlayerPackage.GameManager.Cutscene.onCutscene += DisableCameraLook;
+
             PlayerPackage.GameManager.Default.onDefault -= EnableCameraLook;
             PlayerPackage.GameManager.Default.onDefault += EnableCameraLook;
         }
