@@ -6,7 +6,6 @@ namespace TCG.Scenes
     using UnityEngine.Timeline;
     using System.Linq;
     using UnityEngine.SceneManagement;
-    using Unity.VisualScripting;
 
     public class WorldStateManager : MonoBehaviour
     {
