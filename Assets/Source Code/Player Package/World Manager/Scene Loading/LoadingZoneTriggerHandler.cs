@@ -1,6 +1,7 @@
 namespace TCG.Scenes
 {
     using TCG.Timeline;
+    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.Playables;
 
@@ -19,7 +20,13 @@ namespace TCG.Scenes
         [Tooltip("The target loading zone identifier. This identifier will be used to search the target scene. This can safely remain an empty string if not needed.")]
         [SerializeField] private string targetZoneIdentifier;
 
-        [Header("General Configuration")]
+        [Header("Components")]
+        [Tooltip("If true, the screen fade out will take as long as the timeline.")]
+        [SerializeField] private bool useTimelineDuration;
+        [Tooltip("The duration of a scene transition fade. Only used if Use Timeline Duration is false.")]
+        [SerializeField] private float fadeDuration;
+
+        [Header("Components")]
         [Tooltip("The Playable Director component on this cutscene handler.")]
         [SerializeField] private PlayableDirector director;
 
@@ -72,7 +79,17 @@ namespace TCG.Scenes
                 PlayerPackage.WorldManager.PackDynamicBindings(director);
             }
 
-            PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
+            /* Play the cutscene. */
+            director.Play();
+
+            /* Fade out scene. */
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, useTimelineDuration ? (float)director.duration * 0.9f : fadeDuration, () => {
+                
+                /* Start Fade - Matching the Timeline duration. */
+                PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
+            
+            }));
+
         }
 
         public string GetTargetScene()
