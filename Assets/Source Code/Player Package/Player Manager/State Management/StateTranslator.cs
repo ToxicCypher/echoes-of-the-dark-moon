@@ -78,12 +78,11 @@ namespace TCG.Player
             }
         }
 
-        public static void DetermineStartingState(State startingState)
+        public static void DetermineStartingState(State state)
         {
-            StateLineage.currentState = ToBaseState(startingState);
-            StateLineage.RecordState(StateLineage.currentState);
-            StateLineage.currentState.EnterState(PlayerPackage.Player);
-            StateLineage.currentState.OnEnableState(PlayerPackage.Player);
+            StateLineage.RecordState(ToBaseState(state));
+            StateLineage.GetCurrentState().EnterState(PlayerPackage.Player);
+            StateLineage.GetCurrentState().OnEnableState(PlayerPackage.Player);
         }
     }
 

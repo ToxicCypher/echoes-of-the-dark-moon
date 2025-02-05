@@ -42,35 +42,34 @@ namespace TCG.UI
 
         void Update()
         {
-            StateLineage.currentState.UpdateState(this);
+            StateLineage.GetCurrentState().UpdateState(this);
         }
 
         void LateUpdate()
         {
-            StateLineage.currentState.LateUpdateState(this);
+            StateLineage.GetCurrentState().LateUpdateState(this);
         }
 
         void FixedUpdate()
         {
-            StateLineage.currentState.FixedUpdateState(this);
+            StateLineage.GetCurrentState().FixedUpdateState(this);
         }
 
         public void SwitchState(BaseState state)
         {
             /* Exiting Current State. */
             /* Is there a state to exit? */
-            if (StateLineage.currentState != null)
+            if (StateLineage.GetCurrentState() != null)
             {
-                StateLineage.currentState.OnDisableState(this);
-                StateLineage.currentState.ExitState(this);
+                StateLineage.GetCurrentState().OnDisableState(this);
+                StateLineage.GetCurrentState().ExitState(this);
             }
 
             /* Entering New State. */
-            StateLineage.currentState = state;
-            StateLineage.RecordState(StateLineage.currentState);
-            StateLineage.currentState.EnterState(this);
-            StateLineage.currentState.OnEnableState(this);
-            StartCoroutine(StateLineage.currentState.SetSelectedElement(PlayerPackage.InputManager.GetActiveControlScheme()));
+            StateLineage.RecordState(state);
+            StateLineage.GetCurrentState().EnterState(this);
+            StateLineage.GetCurrentState().OnEnableState(this);
+            StartCoroutine(StateLineage.GetCurrentState().SetSelectedElement(PlayerPackage.InputManager.GetActiveControlScheme()));
         }
 
     }

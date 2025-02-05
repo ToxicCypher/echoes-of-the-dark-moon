@@ -114,12 +114,11 @@ namespace TCG.UI
             }
         }
 
-        public static void DetermineStartingState(State startingState)
+        public static void DetermineStartingState(State state)
         {
-            StateLineage.currentState = ToBaseState(startingState);
-            StateLineage.RecordState(StateLineage.currentState);
-            StateLineage.currentState.EnterState(PlayerPackage.UIManager);
-            StateLineage.currentState.OnEnableState(PlayerPackage.UIManager);
+            StateLineage.RecordState(ToBaseState(state));
+            StateLineage.GetCurrentState().EnterState(PlayerPackage.UIManager);
+            StateLineage.GetCurrentState().OnEnableState(PlayerPackage.UIManager);
         }
     }
 

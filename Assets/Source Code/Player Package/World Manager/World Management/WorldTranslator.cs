@@ -65,6 +65,12 @@ namespace TCG.Scenes
                     }
             }
         }
+
+        public static void DetermineStartingState(World world)
+        {
+            WorldLineage.RecordState(new WorldMetadata(world, ""));
+            ToBaseWorld(world).EnterWorld(PlayerPackage.WorldManager);
+        }
     }
 
 }

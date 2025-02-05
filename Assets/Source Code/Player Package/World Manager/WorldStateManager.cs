@@ -6,6 +6,7 @@ namespace TCG.Scenes
     using UnityEngine.Timeline;
     using System.Linq;
     using UnityEngine.SceneManagement;
+    using Unity.VisualScripting;
 
     public class WorldStateManager : MonoBehaviour
     {
@@ -15,9 +16,7 @@ namespace TCG.Scenes
 
         void Start()
         {
-            // ADD DETERMINESTARTING STATE LOGIC.
-            // ALSO NEED TO REVIEW OTHER STATE MACHINES AND REMOVE HOW I MANUALLY SET currentState parameter which is useless
-            // Can just use StateLineage.GetCurrentState().
+            WorldTranslator.DetermineStartingState(World.Hubworld);
         }
 
         public void SwitchScene(WorldMetadata metadata)

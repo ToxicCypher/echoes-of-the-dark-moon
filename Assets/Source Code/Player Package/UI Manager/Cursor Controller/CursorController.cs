@@ -73,7 +73,7 @@ namespace TCG.UI
                     Cursor.visible = false;
                     break;
             }
-            StartCoroutine(StateLineage.currentState.SetSelectedElement(scheme));
+            StartCoroutine(StateLineage.GetCurrentState().SetSelectedElement(scheme));
         }
 
         private void SetSoftwareCursorUnavailable()

@@ -10,7 +10,6 @@ namespace TCG.UI
     {
         public static Queue<BaseState> history = new Queue<BaseState> { };
         public static List<BaseState> list = new List<BaseState>();
-        public static BaseState currentState;
         public static int maximum = 5;
 
         /* Queue the Current State */
@@ -27,9 +26,22 @@ namespace TCG.UI
         /* Get State History by Index */
         public static BaseState GetHistoricalIndex(int index)
         {
-            if (index < list.Count)
+            if (list.Count >= index)
             {
                 return list[index];
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        /* Current State */
+        public static BaseState GetCurrentState()
+        {
+            if (list.Count >= 1)
+            {
+                return list[0];
             }
             else
             {
@@ -40,22 +52,9 @@ namespace TCG.UI
         /* Previous State */
         public static BaseState GetPreviousState()
         {
-            if (1 < list.Count)
+            if (list.Count >= 2)
             {
                 return list[1];
-            }
-            else
-            {
-                return null;
-            }
-        }
-
-        /* Previous State to Previous State */
-        public static BaseState GetThirdStateInHistory()
-        {
-            if (2 < list.Count)
-            {
-                return list[2];
             }
             else
             {

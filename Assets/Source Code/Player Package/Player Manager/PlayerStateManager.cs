@@ -56,52 +56,51 @@ namespace TCG.Player
 
         void Update()
         {
-            StateLineage.currentState.UpdateState(this);
+            StateLineage.GetCurrentState().UpdateState(this);
         }
 
         void LateUpdate()
         {
-            StateLineage.currentState.LateUpdateState(this);
+            StateLineage.GetCurrentState().LateUpdateState(this);
         }
 
         void FixedUpdate()
         {
-            StateLineage.currentState.FixedUpdateState(this);
+            StateLineage.GetCurrentState().FixedUpdateState(this);
         }
 
         void OnCollisionEnter(Collision collision)
         {
             if (disabled) { return; }
-            StateLineage.currentState.OnCollisionEnter(this, collision);
+            StateLineage.GetCurrentState().OnCollisionEnter(this, collision);
         }
 
         private void OnTriggerEnter(Collider other)
         {
             if (disabled) { return; }
-            StateLineage.currentState.OnTriggerEnter(this, other);
+            StateLineage.GetCurrentState().OnTriggerEnter(this, other);
         }
 
         private void OnTriggerExit(Collider other)
         {
             if (disabled) { return; }
-            StateLineage.currentState.OnTriggerExit(this, other);
+            StateLineage.GetCurrentState().OnTriggerExit(this, other);
         }
 
         public void SwitchState(BaseState state)
         {
             /* Exiting Current State. */
             /* Is there a state to exit? */
-            if (StateLineage.currentState != null)
+            if (StateLineage.GetCurrentState() != null)
             {
-                StateLineage.currentState.OnDisableState(this);
-                StateLineage.currentState.ExitState(this);
+                StateLineage.GetCurrentState().OnDisableState(this);
+                StateLineage.GetCurrentState().ExitState(this);
             }
 
             /* Entering New State. */
-            StateLineage.currentState = state;
-            StateLineage.RecordState(StateLineage.currentState);
-            StateLineage.currentState.EnterState(this);
-            StateLineage.currentState.OnEnableState(this);
+            StateLineage.RecordState(state);
+            StateLineage.GetCurrentState().EnterState(this);
+            StateLineage.GetCurrentState().OnEnableState(this);
         }
 
     }

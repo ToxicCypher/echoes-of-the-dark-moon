@@ -20,7 +20,7 @@ namespace TCG.UI
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
-            StateLineage.currentState.OnPointerEnter(eventData);
+            StateLineage.GetCurrentState().OnPointerEnter(eventData);
         }
 
         void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
@@ -28,7 +28,7 @@ namespace TCG.UI
             /* Base Logic. */
 
             /* Route to UI. */
-            StateLineage.currentState.OnPointerExit(eventData);
+            StateLineage.GetCurrentState().OnPointerExit(eventData);
         }
 
         void IPointerClickHandler.OnPointerClick(PointerEventData eventData)
@@ -38,7 +38,7 @@ namespace TCG.UI
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
-            StateLineage.currentState.OnPointerClick(eventData);
+            StateLineage.GetCurrentState().OnPointerClick(eventData);
         }
 
         void ISelectHandler.OnSelect(BaseEventData eventData)
@@ -48,7 +48,7 @@ namespace TCG.UI
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
-            StateLineage.currentState.OnSelect(eventData);
+            StateLineage.GetCurrentState().OnSelect(eventData);
         }
 
         void ISubmitHandler.OnSubmit(BaseEventData eventData)
@@ -58,7 +58,7 @@ namespace TCG.UI
             AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
 
             /* Route to UI. */
-            StateLineage.currentState.OnSubmit(eventData);
+            StateLineage.GetCurrentState().OnSubmit(eventData);
         }
 
     }
