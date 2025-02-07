@@ -3,6 +3,7 @@ namespace TCG.Scenes
     using UnityEngine.SceneManagement;
     using System.Collections.Generic;
     using UnityEngine;
+    using Timeline; 
 
     public static class SceneSearchUtils
     {
@@ -21,18 +22,21 @@ namespace TCG.Scenes
         /* Find the target scenes loadign zone to spawn at. */
         public static GameObject FindTargetLoadingZone()
         {
-            LoadingZoneTriggerHandler[] handlers = GameObject.FindObjectsOfType<LoadingZoneTriggerHandler>();
-            foreach (LoadingZoneTriggerHandler handler in handlers)
+            CutsceneTriggerHandler[] handlers = GameObject.FindObjectsOfType<CutsceneTriggerHandler>();
+            foreach (CutsceneTriggerHandler handler in handlers)
             {
-                if (handler.GetTargetScene() == WorldLineage.GetCurrentState().GetScene())
+                if (handler.isSceneTransition)
                 {
-                    if (handler.GetTargetZoneIdentifier() == WorldLineage.GetCurrentState().GetZoneIdentifier())
+                    if (handler.targetScene == WorldLineage.GetCurrentState().GetScene())
                     {
-                        return handler.gameObject;
+                        if (handler.targetZoneIdentifier == WorldLineage.GetCurrentState().GetZoneIdentifier())
+                        {
+                            return handler.gameObject;
+                        }
                     }
                 }
             }
-            return null;
+            throw new System.Exception("Searched scene for loading zones, but no loading zones were found.");
         }
     } 
 }

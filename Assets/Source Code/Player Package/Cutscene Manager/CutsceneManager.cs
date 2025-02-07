@@ -12,7 +12,7 @@ namespace TCG.Timeline
     public class CutsceneManager : MonoBehaviour
     {
 
-        private Queue<CutsceneHandler> cutscenes = new Queue<CutsceneHandler>();
+        private Queue<CutsceneTriggerHandler> cutscenes = new Queue<CutsceneTriggerHandler>();
 
         private void Update()
         {
@@ -22,7 +22,7 @@ namespace TCG.Timeline
             }
 
             /* Iterate each available cutscene. */
-            foreach (CutsceneHandler handler in cutscenes)
+            foreach (CutsceneTriggerHandler handler in cutscenes)
             {
 
                 /* If any cutscene is playing, return. */
@@ -37,7 +37,7 @@ namespace TCG.Timeline
             }
 
             /* No cutscene is playing but there are queued cutscene(s). */
-            CutsceneHandler next = null;
+            CutsceneTriggerHandler next = null;
             if (cutscenes.TryPeek(out next))
             {
                 next.director.stopped -= DequeueCutscene;
@@ -47,7 +47,7 @@ namespace TCG.Timeline
             }
         }
 
-        public void QueueCutscene(CutsceneHandler cutscene)
+        public void QueueCutscene(CutsceneTriggerHandler cutscene)
         {
             /* Queue the cutscene. */
             cutscenes.Enqueue(cutscene);
@@ -67,7 +67,7 @@ namespace TCG.Timeline
 
         private void PlayCutscene()
         {
-            CutsceneHandler handler = null;
+            CutsceneTriggerHandler handler = null;
             if (cutscenes.TryPeek(out handler))
             {
                 if (handler.director.state != PlayState.Playing)
@@ -79,7 +79,7 @@ namespace TCG.Timeline
 
         public void PauseCutscene()
         {
-            CutsceneHandler handler = null;
+            CutsceneTriggerHandler handler = null;
             if (cutscenes.TryPeek(out handler))
             {
                 if (handler.director.state == PlayState.Playing)
@@ -91,7 +91,7 @@ namespace TCG.Timeline
 
         public void ResumeCutscene()
         {
-            CutsceneHandler handler = null;
+            CutsceneTriggerHandler handler = null;
             if (cutscenes.TryPeek(out handler))
             {
                 if (handler.director.state == PlayState.Paused)
@@ -103,7 +103,7 @@ namespace TCG.Timeline
 
         public void StopCutscene()
         {
-            CutsceneHandler handler = null;
+            CutsceneTriggerHandler handler = null;
             if (cutscenes.TryPeek(out handler))
             {
                 if (handler.director.state == PlayState.Playing || handler.director.state == PlayState.Paused)
@@ -116,7 +116,7 @@ namespace TCG.Timeline
 
         private void PackDynamicBindings()
         {
-            CutsceneHandler handler = null;
+            CutsceneTriggerHandler handler = null;
             if (cutscenes.TryPeek(out handler))
             {
                 if (handler.packPlayer)

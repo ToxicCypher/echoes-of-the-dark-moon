@@ -59,6 +59,8 @@ namespace TCG.Scenes
             /* Find Spawn Point in new Scene. */
             GameObject obj = SceneSearchUtils.FindTargetLoadingZone();
 
+
+
             // Position player accordingly. Probably want a WarpPlayer function in PlayerStateManager for these kinds of things.
 
             // MIGHT HAVE ISSUES WITH SEARCHING THE CORRECT ACTIVE SCENE. THIS NEEDS
