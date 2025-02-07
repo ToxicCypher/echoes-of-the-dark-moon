@@ -25,7 +25,7 @@ public static class UIScreenTransitions
         while (elapsed < duration)
         {
             image.color = Color.Lerp(from, to, curve.Evaluate(elapsed / duration));
-            elapsed += Time.unscaledDeltaTime;
+            TimeUtils.GetDeltaTime(duration, ref elapsed);
             yield return null;
         }
 

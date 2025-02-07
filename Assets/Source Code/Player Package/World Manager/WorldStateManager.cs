@@ -69,19 +69,5 @@ namespace TCG.Scenes
             // FADE IN HERE.
         }
 
-        public void PackDynamicBindings(PlayableDirector director)
-        {
-            TrackAsset track = GetTrackInGroup(director, "Player Group", "Player Animator");
-            director.SetGenericBinding(track, PlayerPackage.Player.GetComponent<Animator>());
-        }
-
-        private TrackAsset GetTrackInGroup(PlayableDirector director, string group, string track)
-        {
-            TimelineAsset timeline = director.playableAsset as TimelineAsset;
-            GroupTrack groupTrack = timeline.GetRootTracks().OfType<GroupTrack>().FirstOrDefault(g => g.name == group);
-            TrackAsset asset = groupTrack.GetChildTracks().FirstOrDefault(t => t.name == track);
-            return asset;
-        }
-
     }
 }

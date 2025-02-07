@@ -1,10 +1,10 @@
 namespace TCG.Scenes
 {
     using TCG.Timeline;
-    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.Playables;
 
+    [RequireComponent(typeof(CutsceneHandler))]
     public class LoadingZoneTriggerHandler : MonoBehaviour
     {
 
@@ -20,32 +20,27 @@ namespace TCG.Scenes
         [Tooltip("The target loading zone identifier. This identifier will be used to search the target scene. This can safely remain an empty string if not needed.")]
         [SerializeField] private string targetZoneIdentifier;
 
-        [Header("Components")]
-        [Tooltip("If true, the screen fade out will take as long as the timeline.")]
+        [Header("Scene Transition Effect Settings")]
+        [Tooltip("If true, the screen fade out will take as long as (timeline.duration * 0.9f) from the director attached to the required Cutscene Handler component.")]
         [SerializeField] private bool useTimelineDuration;
         [Tooltip("The duration of a scene transition fade. Only used if Use Timeline Duration is false.")]
         [SerializeField] private float fadeDuration;
 
-        [Header("Components")]
-        [Tooltip("The Playable Director component on this cutscene handler.")]
-        [SerializeField] private PlayableDirector director;
-
-        [Header("Player Configuration")]
-        [Tooltip("Flags whether or not to pack the player in the directors bindings.")]
-        [SerializeField] private bool packPlayer;
+        [Header("Related Components")]
+        [Tooltip("The Cutscene Handler object required by the LoadingZoneTriggerHandler.")]
+        [SerializeField] private CutsceneHandler handler;
 
         /* Private Members. */
         private Collider loadingZoneTrigger = null;
 
         private void Start()
         {
-
-            /* Check if director is available. */
-            if (director == null)
+            /* Check if CutsceneHandler is available. */
+            if (handler == null)
             {
-                if (!gameObject.TryGetComponent<PlayableDirector>(out director))
+                if (!gameObject.TryGetComponent<CutsceneHandler>(out handler))
                 {
-                    throw new System.Exception("The director object must not be null.");
+                    throw new System.Exception("The handler parameter must not be null.");
                 }
             }
 
@@ -71,19 +66,14 @@ namespace TCG.Scenes
         /* Trigger cutscene w/ code. */
         public void TriggerLoadingZone()
         {
+            /* Disable trigger. */
             loadingZoneTrigger.enabled = false;
 
-            /* This is where things should relying on a callback so a scene can transition smoothly. */
-            if (packPlayer)
-            {
-                PlayerPackage.WorldManager.PackDynamicBindings(director);
-            }
-
-            /* Play the cutscene. */
-            director.Play();
+            /* Queue Transition Cutscene. */
+            PlayerPackage.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneHandler>());
 
             /* Fade out scene. */
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, useTimelineDuration ? (float)director.duration * 0.9f : fadeDuration, () => {
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, useTimelineDuration ? (float)handler.director.duration * 0.9f : fadeDuration, () => {
                 
                 /* Start Fade - Matching the Timeline duration. */
                 PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6147243691185313369}
   - component: {fileID: 1254562355861080328}
+  - component: {fileID: 2021990097469300938}
   - component: {fileID: 3414806038549782973}
   - component: {fileID: 6955678004113564807}
   m_Layer: 0
@@ -46,7 +47,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a726cef65bf7ebc45a9c223b01bc3f98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scene: 
+  targetWorld: 0
+  targetScene: 
+  zoneIdentifier: 
+  targetZoneIdentifier: 
+  useTimelineDuration: 0
+  fadeDuration: 0
+  handler: {fileID: 2021990097469300938}
+--- !u!114 &2021990097469300938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5248382367827387791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32da04621313ada48bb18a4b21306874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  director: {fileID: 3414806038549782973}
+  packPlayer: 1
 --- !u!320 &3414806038549782973
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -69,6 +90,8 @@ PlayableDirector:
   - key: {fileID: -5513222492652627245, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
     value: {fileID: 0}
   - key: {fileID: 3237159056337331523, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
+    value: {fileID: 0}
+  - key: {fileID: 9177680142802781696, guid: 3c4fe7b8120569d49b18f91158d90d49, type: 2}
     value: {fileID: 0}
   m_ExposedReferences:
     m_References:
