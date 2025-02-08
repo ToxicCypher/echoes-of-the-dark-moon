@@ -14,12 +14,12 @@ namespace Amplifi
         private AmplifiEngine amplifi;
         private SoundEffectRegistry sfxRegistry;
         private AudioSourceRegistry audioSourceRegistry;
-        private CoroutineRegistry coroutineRegistry;
+        private AmplifiCoroutineRegistry coroutineRegistry;
 
         /* Coroutines */
         private Coroutine generate;
 
-        public SoundEffect(AmplifiEngine amplifi, AmplifiConfig config, SoundEffectRegistry sfxRegistry, AudioSourceRegistry audioSourceRegistry, CoroutineRegistry coroutineRegistry) {
+        public SoundEffect(AmplifiEngine amplifi, AmplifiConfig config, SoundEffectRegistry sfxRegistry, AudioSourceRegistry audioSourceRegistry, AmplifiCoroutineRegistry coroutineRegistry) {
             this.amplifi = amplifi;
             this.config = config;
             this.sfxRegistry = sfxRegistry;

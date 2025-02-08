@@ -13,12 +13,12 @@ namespace Amplifi
         private AmplifiConfig config;
         private AmplifiEngine amplifi;
         private AudioSourceRegistry audioSourceRegistry;
-        private CoroutineRegistry coroutineRegistry;
+        private AmplifiCoroutineRegistry coroutineRegistry;
 
         /* Coroutines */
         private Coroutine adjustAmbienceVolume;
 
-        public Ambience(AmplifiEngine amplifi, AmplifiConfig config, AudioSourceRegistry audioSourceRegistry, CoroutineRegistry coroutineRegistry) {
+        public Ambience(AmplifiEngine amplifi, AmplifiConfig config, AudioSourceRegistry audioSourceRegistry, AmplifiCoroutineRegistry coroutineRegistry) {
             this.amplifi = amplifi;
             this.config = config;
             this.audioSourceRegistry = audioSourceRegistry;

@@ -24,7 +24,7 @@ namespace Amplifi
         /* Helper Object References */
         [HideInInspector] private SoundEffectRegistry sfxRegistry;
         [HideInInspector] private AudioSourceRegistry audioSourceRegistry;
-        [HideInInspector] private CoroutineRegistry coroutineRegistry;
+        [HideInInspector] private AmplifiCoroutineRegistry coroutineRegistry;
 
         /* Other Object References */
         [HideInInspector] private SoundEffect sfx;
@@ -70,7 +70,7 @@ namespace Amplifi
         {
             sfxRegistry = new SoundEffectRegistry();
             audioSourceRegistry = new AudioSourceRegistry();
-            coroutineRegistry = new CoroutineRegistry();
+            coroutineRegistry = new AmplifiCoroutineRegistry();
 
             /* Perform Setup */
             AmplifiControlTower.UnBlockAudioSourceCreation();
@@ -228,7 +228,7 @@ namespace Amplifi
         /// </summary>
         /// <returns>The coroutine registry.</returns>
         #endregion
-        public CoroutineRegistry GetCoroutineRegistry()
+        public AmplifiCoroutineRegistry GetCoroutineRegistry()
         {
             return coroutineRegistry;
         }

@@ -13,7 +13,7 @@ namespace Amplifi
         private AmplifiConfig config;
         private AmplifiEngine amplifi;
         private AudioSourceRegistry audioSourceRegistry;
-        private CoroutineRegistry coroutineRegistry;
+        private AmplifiCoroutineRegistry coroutineRegistry;
 
         /* Reference to the AudioSource GUID's. */
         private Guid currentAudioSourceGuid = Guid.NewGuid();
@@ -29,7 +29,7 @@ namespace Amplifi
 
         private AudioClip previous;
 
-        public Music(AmplifiEngine amplifi, AmplifiConfig config, AudioSourceRegistry audioSourceRegistry, CoroutineRegistry coroutineRegistry) {
+        public Music(AmplifiEngine amplifi, AmplifiConfig config, AudioSourceRegistry audioSourceRegistry, AmplifiCoroutineRegistry coroutineRegistry) {
             this.amplifi = amplifi;
             this.config = config;
             this.audioSourceRegistry = audioSourceRegistry;

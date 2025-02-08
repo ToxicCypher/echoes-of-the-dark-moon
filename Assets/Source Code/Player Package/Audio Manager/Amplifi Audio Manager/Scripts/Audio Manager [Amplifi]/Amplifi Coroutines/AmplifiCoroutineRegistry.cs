@@ -12,11 +12,11 @@ namespace Amplifi
      Music Coroutines are coupled with their active AudioSources via the registry key (GUID)
      */
 
-    public class CoroutineRegistry
+    public class AmplifiCoroutineRegistry
     {
         private Dictionary<Guid, Coroutine> register;
 
-        public CoroutineRegistry()
+        public AmplifiCoroutineRegistry()
         {
             register = new Dictionary<Guid, Coroutine>();
         }

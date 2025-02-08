@@ -2,7 +2,6 @@ namespace TCG.Player
 {
     using Cinemachine;
     using UnityEngine;
-    using UnityEngine.Animations.Rigging;
 
     [RequireComponent(typeof(StateManagerConfig))]
     [RequireComponent(typeof(CharacterController))]

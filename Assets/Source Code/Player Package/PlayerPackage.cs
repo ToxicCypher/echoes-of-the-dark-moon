@@ -15,8 +15,6 @@ using VDM;
 
 public class PlayerPackage : MonoBehaviour
 {
-    /* Singleton */
-    public PlayerPackage Instance { get; private set; }
 
     [Header("Monobehaviours")]
     [SerializeField] private GameStateManager GameManagerRef;
@@ -50,30 +48,40 @@ public class PlayerPackage : MonoBehaviour
     public static CameraManager CameraManager;
     public static CutsceneManager CutsceneManager;
 
+    /* Singleton */
+    private static PlayerPackage _Instance;
+    public static PlayerPackage Instance
+    {
+        get
+        {
+            if (_Instance == null)
+            {
+                _Instance = FindObjectOfType<PlayerPackage>();
+                if (_Instance == null)
+                {
+                    GameObject singletonObj = new GameObject(typeof(PlayerPackage).Name);
+                    _Instance = singletonObj.AddComponent<PlayerPackage>();
+                }
+            }
+            return _Instance;
+        }
+    }
+
     void Awake()
     {
-        if (Instance == null)
+        /* Prevent Duplicates. */
+        if (_Instance != null && _Instance != this)
         {
-            Instance = this;
-        }
-        else
-        {
-            DestroyImmediate(gameObject);
+            Destroy(gameObject);
             return;
         }
+        _Instance = this;
 
         #region information
         /* Initializing Vault. Assuming we want file selection, Vault will need to be initialized else where. */
         /* This will initialize for us, so no need to call Vault.Initialize() here. */
         #endregion
         Vault.FileSelect(1);
-
-        #region information
-        // Input the relevant managers into this object's static references*
-        // *This likely needs to be revised in the future,
-        // as I would rather have all of this data already implemented in the form of singletons rather than MonoBehaviour Objects.
-        // For now, this is the easiest way I could think of to test data readback between manager instances.
-        #endregion
 
         /* Prepare Camera */
         CameraManager = CameraManagerRef;
@@ -104,4 +112,5 @@ public class PlayerPackage : MonoBehaviour
         /* Don't Destroy This Object */
         DontDestroyOnLoad(this);
     }
+
 }
