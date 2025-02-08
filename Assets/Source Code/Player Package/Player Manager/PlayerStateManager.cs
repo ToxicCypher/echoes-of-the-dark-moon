@@ -103,6 +103,14 @@ namespace TCG.Player
             StateLineage.GetCurrentState().OnEnableState(this);
         }
 
+        public void WarpPlayer(Vector3 position, Quaternion rotation)
+        {
+            SpeedManager.current = 0.0f;
+            controller.enabled = false;
+            controller.transform.SetPositionAndRotation(position, rotation);
+            controller.enabled = true;
+        }
+
     }
 }
 

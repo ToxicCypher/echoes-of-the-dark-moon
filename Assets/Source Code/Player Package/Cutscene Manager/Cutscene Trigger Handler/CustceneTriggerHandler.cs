@@ -26,6 +26,10 @@ namespace TCG.Timeline
         [Tooltip("[Is Scene Transition: true] The scene this loading zone will load.")]
         [SerializeField] public string targetScene;
 
+        [Header("Scene Load Settings")]
+        [Tooltip("[Is Scene Transition: true] The transform of the game object that should be used as a reference to spawn the player at a specified position and rotation when loading the scene.")]
+        [SerializeField] public Transform spawnTransform;
+
         [Header("Scene Transition Identifiers")]
         [Tooltip("[Is Scene Transition: true] Loading zone identifier used to map this loading zone to another. Another scene will target this identifier if the player should spawn here. This can safely remain an empty string if not needed.")]
         [SerializeField] public string zoneIdentifier;
@@ -33,12 +37,8 @@ namespace TCG.Timeline
         [SerializeField] public string targetZoneIdentifier;
 
         [Header("Scene Transition FX")]
-        [Tooltip("[Is Scene Transition: true] If true, the screen fade out will take as long as (timeline.duration * 0.9f) from the director attached to the required Cutscene Handler component.")]
-        [SerializeField] private bool useTimelineDuration;
-        [Tooltip("[Is Scene Transition: true] The duration of a scene transition fade. Only used if Use Timeline Duration is false.")]
-        [SerializeField] private float fadeDuration;
         [Tooltip("[Is Scene Transition: true] The curve controlling the scene transition animation.")]
-        [SerializeField] private AnimationCurve curve;
+        [SerializeField] private AnimationCurve fadeCurve;
 
         /* Private Members. */
         private Collider cutsceneTrigger = null;
@@ -84,14 +84,13 @@ namespace TCG.Timeline
             PlayerPackage.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneTriggerHandler>());
 
             /* Fade out scene. */
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, useTimelineDuration ? (float)director.duration * 0.9f : fadeDuration, () => {
+            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, fadeCurve.length, () => {
 
                 /* Start Fade - Matching the Timeline duration. */
                 PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
 
-            }));
+            }, fadeCurve));
         }
-
     }
 
 }

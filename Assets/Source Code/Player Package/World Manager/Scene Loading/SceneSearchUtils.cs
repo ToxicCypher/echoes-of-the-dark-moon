@@ -19,8 +19,8 @@ namespace TCG.Scenes
             return scenes;
         }
 
-        /* Find the target scenes loadign zone to spawn at. */
-        public static GameObject FindTargetLoadingZone()
+        /* Find the target scenes loading zone / cutscene trigger to spawn at. */
+        public static CutsceneTriggerHandler FindTargetLoadingZone()
         {
             CutsceneTriggerHandler[] handlers = GameObject.FindObjectsOfType<CutsceneTriggerHandler>();
             foreach (CutsceneTriggerHandler handler in handlers)
@@ -31,7 +31,7 @@ namespace TCG.Scenes
                     {
                         if (handler.targetZoneIdentifier == WorldLineage.GetCurrentState().GetZoneIdentifier())
                         {
-                            return handler.gameObject;
+                            return handler;
                         }
                     }
                 }
