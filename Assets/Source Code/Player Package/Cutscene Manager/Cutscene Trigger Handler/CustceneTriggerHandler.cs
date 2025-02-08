@@ -1,5 +1,6 @@
 namespace TCG.Timeline
 {
+    using Amplifi;
     using TCG.Scenes;
     using UnityEngine;
     using UnityEngine.Playables;
@@ -82,6 +83,12 @@ namespace TCG.Timeline
 
             /* Queue Transition Cutscene. */
             PlayerPackage.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneTriggerHandler>());
+
+            /* Turn down audio. */
+            if (isSceneTransition)
+            {
+                AmplifiControlTower.Decommission(fadeCurve.length * 0.9f);
+            }
 
             /* Fade out scene. */
             StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, fadeCurve.length, () => {
