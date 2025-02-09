@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 
 /* This class contains all information about a given scene that may need to be used by the Global Manager on Scene Load.
