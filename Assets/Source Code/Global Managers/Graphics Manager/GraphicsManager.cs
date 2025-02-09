@@ -1,10 +1,7 @@
 namespace TCG.Graphics
 {
-    using Autodesk.Fbx;
     using TCG.Scenes;
-    using TCG.Timeline;
     using UnityEngine;
-    using UnityEngine.Rendering;
     using UnityEngine.Rendering.PostProcessing;
     using UnityEngine.SceneManagement;
     using VDM;

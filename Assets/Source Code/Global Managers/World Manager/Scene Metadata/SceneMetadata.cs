@@ -13,16 +13,24 @@ public class SceneMetadata : MonoBehaviour
     [SerializeField] public AudioClip track;
 
     [Header("Scene Camera Configuration")]
+    [Tooltip("The initial camera clear flag used in this scene.")]
     [SerializeField] public CameraClearFlags clearFlag;
+    [Tooltip("The initial camera background color used in this scene.")]
     [SerializeField] public Color backgroundColor;
+    [Tooltip("The initial ambient color used in this scene.")]
     [SerializeField] public Color ambientColor;
+    [Tooltip("The initial skybox material used in this scene.")]
     [SerializeField] public Material skybox;
 
     [Header("Scene Ambience Configuration")]
+    [Tooltip("The initial fog color used in this scene.")]
     [SerializeField] public Color fogColor;
+    [Tooltip("The initial fog start distance used in this scene.")]
     [SerializeField] public float fogStart;
+    [Tooltip("The initial fog end distance used in this scene.")]
     [SerializeField] public float fogEnd;
 
+    /* Allow live updates in editor. */
     private void OnValidate()
     {
 #if UNITY_EDITOR
