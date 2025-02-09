@@ -5,6 +5,7 @@ namespace VDM
     using System.Collections.Generic;
     using System;
     using UnityEngine;
+    using TCG.Scenes;
 
     [System.Serializable]
     public class DataEntity
@@ -18,6 +19,7 @@ namespace VDM
         public Vector2Int resolution { get; set; }
 
         /* World Data */
+        public string lastWorldLoaded { get; set; }
         public string lastSceneLoaded { get; set; }
         public Vector3 lastSpawnPosition { get; set; }
         public Quaternion lastSpawnRotation { get; set; }
@@ -29,7 +31,11 @@ namespace VDM
             float musicVolume,
             float ambienceVolume,
             float screenBrightness,
-            Vector2Int resolution
+            Vector2Int resolution,
+            string lastWorldLoaded,
+            string lastSceneLoaded,
+            Vector3 lastSpawnPosition,
+            Quaternion lastSpawnRotation
             )
         {
             this.sfxVolume = sfxVolume;
@@ -37,6 +43,10 @@ namespace VDM
             this.ambienceVolume = ambienceVolume;
             this.screenBrightness = screenBrightness;
             this.resolution = resolution;
+            this.lastWorldLoaded = lastWorldLoaded;
+            this.lastSceneLoaded = lastSceneLoaded;
+            this.lastSpawnPosition = lastSpawnPosition;
+            this.lastSpawnRotation = lastSpawnRotation;
         }
 
         /* Empty Constructor. */
@@ -46,6 +56,10 @@ namespace VDM
             this.ambienceVolume = 1;
             this.screenBrightness = 1;
             this.resolution = new Vector2Int(1920, 1080);
+            this.lastWorldLoaded = "";
+            this.lastSceneLoaded = "";
+            this.lastSpawnPosition = Vector3.zero;
+            this.lastSpawnRotation = Quaternion.identity;
         }
     }
 };

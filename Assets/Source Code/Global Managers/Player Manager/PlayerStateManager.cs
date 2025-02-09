@@ -5,6 +5,7 @@ namespace TCG.Player
     using TCG.Timeline;
     using UnityEngine;
     using UnityEngine.SceneManagement;
+    using VDM;
 
     [RequireComponent(typeof(StateManagerConfig))]
     [RequireComponent(typeof(CharacterController))]
@@ -126,6 +127,10 @@ namespace TCG.Player
 
             /* Position the player at the discovered spawn location in the new scene. */
             WarpPlayer(handler.spawnTransform.position, handler.spawnTransform.rotation);
+
+            /* Update Save Data. */
+            Vault.Data().lastSpawnPosition = handler.spawnTransform.position;
+            Vault.Data().lastSpawnRotation = handler.spawnTransform.rotation;
         }
     }
 }

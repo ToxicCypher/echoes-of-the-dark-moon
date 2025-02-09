@@ -1,8 +1,9 @@
 namespace TCG.Scenes
 {
-
+    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.SceneManagement;
+    using VDM;
 
     public class WorldStateManager : MonoBehaviour
     {
@@ -46,6 +47,10 @@ namespace TCG.Scenes
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            /* Update Save Data. */
+            Vault.Data().lastWorldLoaded = WorldLineage.GetCurrentState().GetWorld().ToString();
+            Vault.Data().lastSceneLoaded = scene.name;
+
             /* Transition in. */
             /* This should eventually be driven by a TransitionType parameter in WorldMetadata but for now keep it a simple fade. */
             StartCoroutine(UIScreenTransitions.Transition(gameObject, Color.black, new Color(0, 0, 0, 0), 3.0f, () => { }));
