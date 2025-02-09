@@ -15,18 +15,18 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 9
   m_Fog: 1
-  m_FogColor: {r: 0.01886791, g: 0.0034237886, b: 0.0027589865, a: 1}
+  m_FogColor: {r: 0, g: 0, b: 0, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
   m_LinearFogStart: 30
   m_LinearFogEnd: 40
-  m_AmbientSkyColor: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
+  m_AmbientSkyColor: {r: 0.2739255, g: 0.26343894, b: 0.3018868, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0, g: 0, b: 0, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: a56a14a0282c9694ba0848ac7178eb07, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -986,6 +986,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7811885963829302863, guid: 03bdd45dd867d9a4fbb9105437105a41, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 04e7660ca4472604cb5e197d72bfb929, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1952,7 +1956,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6662051254786896622, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_ClearFlags
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6662051254786896622, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_BackGroundColor.a
@@ -1964,11 +1968,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6662051254786896622, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_BackGroundColor.g
-      value: 0.4166274
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6662051254786896622, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_BackGroundColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7040050901182049607, guid: fc7283d898090214bb98a5c1d2c91653, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7132,11 +7136,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   track: {fileID: 8300000, guid: b9bc714e870655b40b39f90979a481d7, type: 3}
-  clearFlag: 2
-  backgroundColor: {r: 1, g: 0.4166274, b: 0, a: 1}
-  ambientColor: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
-  skybox: {fileID: 0}
-  fogColor: {r: 0.01886791, g: 0.0034237886, b: 0.0027589865, a: 1}
+  clearFlag: 1
+  backgroundColor: {r: 0, g: 0, b: 0, a: 1}
+  ambientColor: {r: 0.2739255, g: 0.26343894, b: 0.3018868, a: 1}
+  skybox: {fileID: 2100000, guid: a56a14a0282c9694ba0848ac7178eb07, type: 2}
+  fogColor: {r: 0, g: 0, b: 0, a: 1}
   fogStart: 30
   fogEnd: 40
 --- !u!4 &1711958093
@@ -7148,7 +7152,7 @@ Transform:
   m_GameObject: {fileID: 1711958091}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.404182, y: 1.6889497, z: -5.0383673}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

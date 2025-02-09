@@ -3,7 +3,6 @@ namespace TCG.Graphics
     using TCG.Scenes;
     using UnityEngine;
     using UnityEngine.Rendering.PostProcessing;
-    using UnityEngine.SceneManagement;
     using VDM;
 
     public class GraphicsManager : MonoBehaviour
@@ -28,7 +27,7 @@ namespace TCG.Graphics
             GlobalManager.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
 
             /* Subscribe to SceneLoaded Event. */
-            SceneManager.sceneLoaded += SceneLoaded;
+            GlobalManager.WorldManager.sceneLoaded += SceneLoaded;
         }
 
         private void Start()
@@ -69,7 +68,7 @@ namespace TCG.Graphics
             Vault.Data().resolution = resolution;
         }
 
-        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        private void SceneLoaded()
         {
             /* Search scene for metadata object. */
             SceneMetadata sceneMetadata = SceneSearchUtils.FindSceneMetadata();

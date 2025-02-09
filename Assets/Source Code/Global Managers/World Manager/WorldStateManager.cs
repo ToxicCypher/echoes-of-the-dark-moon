@@ -1,11 +1,16 @@
 namespace TCG.Scenes
 {
+
+    using System;
     using UnityEngine;
     using UnityEngine.SceneManagement;
     using VDM;
 
     public class WorldStateManager : MonoBehaviour
     {
+        /* Delegates - Grants More Control to Invoke Myself. */
+        public Action sceneLoaded;
+
         [Header("World Definitions")]
         [SerializeField] public HubworldState Hubworld;
         [SerializeField] public NeonMetropolisState NeonMetropolis;
@@ -58,6 +63,9 @@ namespace TCG.Scenes
 
             /* Set Active Scene - Assuming LoadScene Does not Already do this. */
             SceneManager.SetActiveScene(scene);
+
+            /* Invoke Delegate so downstream Managers can handle the Scene Load. */
+            sceneLoaded?.Invoke(); /* WorldManager.sceneLoaded */
         }
 
     }

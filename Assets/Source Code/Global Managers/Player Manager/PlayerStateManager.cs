@@ -57,7 +57,7 @@ namespace TCG.Player
             StateTranslator.DetermineStartingState(startingState);
 
             /* Subscribe to SceneLoaded Event. */
-            SceneManager.sceneLoaded += SceneLoaded;
+            GlobalManager.WorldManager.sceneLoaded += SceneLoaded;
         }
 
         void Update()
@@ -117,7 +117,7 @@ namespace TCG.Player
             controller.enabled = true;
         }
 
-        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        private void SceneLoaded()
         {
             /* Move Player to New Active Scene. */
             SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
