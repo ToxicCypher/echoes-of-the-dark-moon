@@ -35,20 +35,20 @@ namespace TCG.Player
         void Start()
         {
             /* Subscribe to Delegates [Timestoppers] */
-            PlayerPackage.GameManager.Cutscene.onCutscene -= () => disabled = true;
-            PlayerPackage.GameManager.Cutscene.onCutscene += () => disabled = true;
-            PlayerPackage.GameManager.GameOver.onGameOver -= () => disabled = true;
-            PlayerPackage.GameManager.GameOver.onGameOver += () => disabled = true;
-            PlayerPackage.GameManager.Paused.onPaused -= () => disabled = true;
-            PlayerPackage.GameManager.Paused.onPaused += () => disabled = true;
+            GlobalManager.GameManager.Cutscene.onCutscene -= () => disabled = true;
+            GlobalManager.GameManager.Cutscene.onCutscene += () => disabled = true;
+            GlobalManager.GameManager.GameOver.onGameOver -= () => disabled = true;
+            GlobalManager.GameManager.GameOver.onGameOver += () => disabled = true;
+            GlobalManager.GameManager.Paused.onPaused -= () => disabled = true;
+            GlobalManager.GameManager.Paused.onPaused += () => disabled = true;
 
             /* Subscribe to Delegates [Not Timestoppers] */
-            PlayerPackage.GameManager.Exiting.onExitingGame -= () => disabled = true;
-            PlayerPackage.GameManager.Exiting.onExitingGame += () => disabled = true;
-            PlayerPackage.GameManager.Inventory.onInventory -= () => disabled = true;
-            PlayerPackage.GameManager.Inventory.onInventory += () => disabled = true;
-            PlayerPackage.GameManager.Default.onDefault -= () => disabled = false;
-            PlayerPackage.GameManager.Default.onDefault += () => disabled = false;
+            GlobalManager.GameManager.Exiting.onExitingGame -= () => disabled = true;
+            GlobalManager.GameManager.Exiting.onExitingGame += () => disabled = true;
+            GlobalManager.GameManager.Inventory.onInventory -= () => disabled = true;
+            GlobalManager.GameManager.Inventory.onInventory += () => disabled = true;
+            GlobalManager.GameManager.Default.onDefault -= () => disabled = false;
+            GlobalManager.GameManager.Default.onDefault += () => disabled = false;
 
             StateTranslator.DetermineStartingState(startingState);
         }

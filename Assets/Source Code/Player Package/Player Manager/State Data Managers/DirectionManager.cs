@@ -13,8 +13,8 @@ namespace TCG.Player
 
             if (moveInput != Vector2.zero)
             {
-                Vector3 cameraForward = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
-                Vector3 cameraRight = Vector3.Scale(PlayerPackage.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
+                Vector3 cameraForward = Vector3.Scale(GlobalManager.Player.mainCamera.transform.forward, new Vector3(1, 0, 1)).normalized;
+                Vector3 cameraRight = Vector3.Scale(GlobalManager.Player.mainCamera.transform.right, new Vector3(1, 0, 1)).normalized;
                 target = (cameraForward * moveInput.y + cameraRight * moveInput.x).normalized;
                 current = Vector3.Slerp(current, target, directionModifier * Time.deltaTime);
                 MovementManager.movement.x = current.x;
@@ -22,7 +22,7 @@ namespace TCG.Player
             }
             else
             {
-                current = Vector3.Slerp(current, PlayerPackage.Player.transform.forward, directionModifier * Time.deltaTime);
+                current = Vector3.Slerp(current, GlobalManager.Player.transform.forward, directionModifier * Time.deltaTime);
                 MovementManager.movement.x = current.x;
                 MovementManager.movement.z = current.z;
             }

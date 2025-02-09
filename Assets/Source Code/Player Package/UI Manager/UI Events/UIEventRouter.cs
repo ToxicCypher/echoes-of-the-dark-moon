@@ -17,7 +17,7 @@ namespace TCG.UI
             /* Base Logic. */
             TextMeshProUGUI temp;
             if (eventData.pointerEnter.gameObject.TryGetComponent<TextMeshProUGUI>(out temp)) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.navigate, GlobalManager.UIManager.sfxContext);
 
             /* Route to UI. */
             StateLineage.GetCurrentState().OnPointerEnter(eventData);
@@ -34,8 +34,8 @@ namespace TCG.UI
         void IPointerClickHandler.OnPointerClick(PointerEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.select, GlobalManager.UIManager.sfxContext);
 
             /* Route to UI. */
             StateLineage.GetCurrentState().OnPointerClick(eventData);
@@ -44,8 +44,8 @@ namespace TCG.UI
         void ISelectHandler.OnSelect(BaseEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.navigate, PlayerPackage.UIManager.sfxContext);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.navigate, GlobalManager.UIManager.sfxContext);
 
             /* Route to UI. */
             StateLineage.GetCurrentState().OnSelect(eventData);
@@ -54,8 +54,8 @@ namespace TCG.UI
         void ISubmitHandler.OnSubmit(BaseEventData eventData)
         {
             /* Base Logic. */
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.select, GlobalManager.UIManager.sfxContext);
 
             /* Route to UI. */
             StateLineage.GetCurrentState().OnSubmit(eventData);

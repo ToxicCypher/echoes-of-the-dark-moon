@@ -51,7 +51,7 @@ namespace TCG.UI
         public override void EnterState(UIStateManager core)
         {
             /* Set Game State */
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.DeveloperMode);
+            GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.DeveloperMode);
 
             /* Set Time Scale. */
             TimeUtils.SetTimeScale(1);
@@ -60,12 +60,12 @@ namespace TCG.UI
             userInterface.SetActive(true);
 
             /* Subscribe to Input Callbacks. */
-            PlayerPackage.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
-            PlayerPackage.InputManager.Subscribe(OnDebug, InputType.Debug, started: true);
+            GlobalManager.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
+            GlobalManager.InputManager.Subscribe(OnDebug, InputType.Debug, started: true);
 
             /* Subscribe to delegates. */
-            PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged -= DrawCurrentControlScheme;
-            PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += DrawCurrentControlScheme;
+            GlobalManager.InputManager.GetPlayerInputComponent().onControlsChanged -= DrawCurrentControlScheme;
+            GlobalManager.InputManager.GetPlayerInputComponent().onControlsChanged += DrawCurrentControlScheme;
 
             Application.logMessageReceived -= DrawLogs;
             Application.logMessageReceived += DrawLogs;
@@ -111,8 +111,8 @@ namespace TCG.UI
             userInterface.SetActive(false);
 
             /* Unsubscribe from Input Callbacks. */
-            PlayerPackage.InputManager.Unsubscribe(OnDash, InputType.Dash);
-            PlayerPackage.InputManager.Unsubscribe(OnDebug, InputType.Debug);
+            GlobalManager.InputManager.Unsubscribe(OnDash, InputType.Dash);
+            GlobalManager.InputManager.Unsubscribe(OnDebug, InputType.Debug);
         }
 
         public override void ExitState(UIStateManager core)
@@ -163,13 +163,13 @@ namespace TCG.UI
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.HUD);
         }
         private void OnDebug(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.HUD);
         }
 
         private void DrawPlayerStateHistory()
@@ -292,7 +292,7 @@ namespace TCG.UI
 
         private void DrawGizmos()
         {
-            Debug.DrawLine(PlayerPackage.Player.transform.position, PlayerPackage.Player.transform.position + DirectionManager.current * 1.5f, Color.blue);
+            Debug.DrawLine(GlobalManager.Player.transform.position, GlobalManager.Player.transform.position + DirectionManager.current * 1.5f, Color.blue);
         }
     }
 

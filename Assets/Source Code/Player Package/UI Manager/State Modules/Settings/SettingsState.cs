@@ -47,7 +47,7 @@ namespace TCG.UI
             userInterface.SetActive(true);
 
             /* Subscribe to Input Callbacks. */
-            PlayerPackage.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
+            GlobalManager.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
 
             /* Add Slider/Dropdown/Button Event Listeners */
             musicVolumeSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
@@ -92,7 +92,7 @@ namespace TCG.UI
             userInterface.SetActive(false);
 
             /* Unsubscribe from Input Callbacks. */
-            PlayerPackage.InputManager.Unsubscribe(OnDash, InputType.Dash);
+            GlobalManager.InputManager.Unsubscribe(OnDash, InputType.Dash);
 
             /* Remove Listeners from Slider/Dropdown/Button. */
             musicVolumeSlider.onValueChanged.RemoveAllListeners();
@@ -151,39 +151,39 @@ namespace TCG.UI
 
         public void OnMusicVolumeChanged(float value)
         {
-            PlayerPackage.UIManager.onMusicVolumeChanged?.Invoke(value, false);
+            GlobalManager.UIManager.onMusicVolumeChanged?.Invoke(value, false);
         }
 
         public void OnSFXVolumeChanged(float value)
         {
-            PlayerPackage.UIManager.onSFXVolumeChanged?.Invoke(value, false);
+            GlobalManager.UIManager.onSFXVolumeChanged?.Invoke(value, false);
         }
 
         public void OnAmbienceVolumeChanged(float value)
         {
-            PlayerPackage.UIManager.onAmbienceVolumeChanged?.Invoke(value, false);
+            GlobalManager.UIManager.onAmbienceVolumeChanged?.Invoke(value, false);
         }
 
         public void OnScreenBrightnessChanged(float value)
         {
-            PlayerPackage.UIManager.onScreenBrightnessChanged?.Invoke(value);
+            GlobalManager.UIManager.onScreenBrightnessChanged?.Invoke(value);
         }
 
         public void OnScreenResolutionChanged(int index)
         {
-            PlayerPackage.UIManager.onScreenResolutionChanged?.Invoke(ResolutionUtils.GetResolutionFromIndex(index));
+            GlobalManager.UIManager.onScreenResolutionChanged?.Invoke(ResolutionUtils.GetResolutionFromIndex(index));
         }
 
         public void OnControlMapping()
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.ControlMapping);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.enter, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.ControlMapping);
         }
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Pause);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.Pause);
         }
     }
 

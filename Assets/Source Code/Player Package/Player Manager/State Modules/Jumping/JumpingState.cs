@@ -51,8 +51,8 @@ namespace TCG.Player
             jumpInput = true;
             AnimationManager.CrossfadeAnimation();
             AnimationManager.ToggleRootMotion();
-            PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
-            PlayerPackage.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
+            GlobalManager.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+            GlobalManager.InputManager.Subscribe(OnJump, InputType.Jump, performed: true, started: true, canceled: true);
         }
 
         public override void OnEnableState(PlayerStateManager core)
@@ -124,7 +124,7 @@ namespace TCG.Player
 
         private void OnJump(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.Player.disabled == true)
+            if (GlobalManager.Player.disabled == true)
             {
                 jumpInput = false;
                 return;
@@ -137,7 +137,7 @@ namespace TCG.Player
 
         private void OnMove(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.Player.disabled == true)
+            if (GlobalManager.Player.disabled == true)
             {
                 moveInput = Vector2.zero;
                 return;

@@ -104,13 +104,13 @@ namespace TCG.Temporal
             Init(parent);
             if (system != null)
             {
-                coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, immediate ? 0 : escalationDuration, true)));
-                coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(FollowPlayer()));
-                coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(RecolorParticles()));
+                coroutines.Add(GlobalManager.GameManager.StartCoroutine(UpdateParticleEmissions(rateOverTime, immediate ? 0 : escalationDuration, true)));
+                coroutines.Add(GlobalManager.GameManager.StartCoroutine(FollowPlayer()));
+                coroutines.Add(GlobalManager.GameManager.StartCoroutine(RecolorParticles()));
             }
             amplifiID = AmplifiEngine.Core.EnableAmbience(root, immediate ? 0 : escalationDuration, ambience, amplifiContext);
-            coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, immediate ? 0 : escalationDuration)));
-            coroutines.Add(PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, immediate ? 0 : escalationDuration)));
+            coroutines.Add(GlobalManager.GameManager.StartCoroutine(UpdateEnvironmentFogStartDistance(fogStart, immediate ? 0 : escalationDuration)));
+            coroutines.Add(GlobalManager.GameManager.StartCoroutine(UpdateEnvironmentFogEndDistance(fogEnd, immediate ? 0 : escalationDuration)));
         }
 
         public void Despawn()
@@ -122,7 +122,7 @@ namespace TCG.Temporal
                 {
                     if (coroutine != null)
                     {
-                        PlayerPackage.TemporalManager.WeatherManager.StopCoroutine(coroutine);
+                        GlobalManager.GameManager.StopCoroutine(coroutine);
                     }
                 }
                 coroutines.Clear();
@@ -131,7 +131,7 @@ namespace TCG.Temporal
             /* Decomission Weather System */
             if (system != null)
             {
-                PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
+                GlobalManager.GameManager.StartCoroutine(UpdateParticleEmissions(0.0f, descalationDuration, false));
 
                 Coroutine coroutine = AmplifiEngine.Core.GetCoroutineRegistry().GetRegistrant(amplifiID, unregister: true);
                 if (coroutine != null)
@@ -143,13 +143,13 @@ namespace TCG.Temporal
 
                 if (source != null)
                 {
-                    PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(AdjustSystemVolume(descalationDuration));
+                    GlobalManager.GameManager.StartCoroutine(AdjustSystemVolume(descalationDuration));
                 }
             }
-            PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
+            GlobalManager.GameManager.StartCoroutine(TimeUtils.TimeToLive(root, descalationDuration));
             foreach (GameObject instance in instancedSubsystems)
             {
-                PlayerPackage.TemporalManager.WeatherManager.StartCoroutine(TimeUtils.TimeToLive(instance, descalationDuration * 0.25f));
+                GlobalManager.GameManager.StartCoroutine(TimeUtils.TimeToLive(instance, descalationDuration * 0.25f));
             }
         }
 
@@ -188,7 +188,8 @@ namespace TCG.Temporal
             {
                 while (true)
                 {
-                    root.transform.position = PlayerPackage.Player.transform.position + (Vector3.up * height);
+                    if (root == null) { break; }
+                    root.transform.position = GlobalManager.Player.transform.position + (Vector3.up * height);
                     yield return new WaitForSeconds(followInterval);
                 }
             }

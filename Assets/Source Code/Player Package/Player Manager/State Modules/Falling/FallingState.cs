@@ -63,7 +63,7 @@ namespace TCG.Player
             {
                 gravityMagnitude = 3.0f;
             }
-            PlayerPackage.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
+            GlobalManager.InputManager.Subscribe(OnMove, InputType.Move, performed: true, started: true, canceled: true);
         }
 
         public override void OnEnableState(PlayerStateManager core)
@@ -135,7 +135,7 @@ namespace TCG.Player
 
         private void OnMove(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.Player.disabled == true)
+            if (GlobalManager.Player.disabled == true)
             {
                 moveInput = Vector2.zero;
                 return;

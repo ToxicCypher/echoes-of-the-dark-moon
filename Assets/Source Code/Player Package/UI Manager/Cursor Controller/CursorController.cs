@@ -22,24 +22,24 @@ namespace TCG.UI
         private void OnEnable()
         {
             /* Set initial scheme. */
-            PlayerPackage.InputManager.GetPlayerInputComponent().SwitchCurrentControlScheme(ControlSchemeUtils.ControlSchemeToString(ControlScheme.Controller));
+            GlobalManager.InputManager.GetPlayerInputComponent().SwitchCurrentControlScheme(ControlSchemeUtils.ControlSchemeToString(ControlScheme.Controller));
 
             /* Subscribe to events. */
-            PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged -= ToggleCursor;
-            PlayerPackage.InputManager.GetPlayerInputComponent().onControlsChanged += ToggleCursor;
+            GlobalManager.InputManager.GetPlayerInputComponent().onControlsChanged -= ToggleCursor;
+            GlobalManager.InputManager.GetPlayerInputComponent().onControlsChanged += ToggleCursor;
 
-            PlayerPackage.GameManager.Paused.onPaused -= () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.Paused.onPaused += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.Inventory.onInventory -= () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.Inventory.onInventory += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.DeveloperMode.onDeveloperMode -= () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.DeveloperMode.onDeveloperMode += () => { SetSoftwareCursorAvailable(); };
-            PlayerPackage.GameManager.Default.onDefault -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.Default.onDefault += () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.Cutscene.onCutscene -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.Cutscene.onCutscene += () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.GameOver.onGameOver -= () => { SetSoftwareCursorUnavailable(); };
-            PlayerPackage.GameManager.GameOver.onGameOver += () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.Paused.onPaused -= () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.Paused.onPaused += () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.Inventory.onInventory -= () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.Inventory.onInventory += () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.DeveloperMode.onDeveloperMode -= () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.DeveloperMode.onDeveloperMode += () => { SetSoftwareCursorAvailable(); };
+            GlobalManager.GameManager.Default.onDefault -= () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.Default.onDefault += () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.Cutscene.onCutscene -= () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.Cutscene.onCutscene += () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.GameOver.onGameOver -= () => { SetSoftwareCursorUnavailable(); };
+            GlobalManager.GameManager.GameOver.onGameOver += () => { SetSoftwareCursorUnavailable(); };
         }
 
         private void Start()
@@ -84,7 +84,7 @@ namespace TCG.UI
 
         private void SetSoftwareCursorAvailable()
         {
-            ControlScheme scheme = PlayerPackage.InputManager.GetActiveControlScheme();
+            ControlScheme scheme = GlobalManager.InputManager.GetActiveControlScheme();
             if (scheme == ControlScheme.Keyboard)
             {
                 Cursor.visible = true;

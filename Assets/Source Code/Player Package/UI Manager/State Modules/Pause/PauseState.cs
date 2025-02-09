@@ -38,7 +38,7 @@ namespace TCG.UI
             if (StateLineage.GetPreviousState() == core.HUD)
             {
                 /* Set Game State */
-                PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Paused);
+                GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.Paused);
 
                 /* Set Time Scale. */
                 TimeUtils.SetTimeScale(0);
@@ -48,8 +48,8 @@ namespace TCG.UI
             userInterface.SetActive(true);
 
             /* Subscribe to Input Callbacks. */
-            PlayerPackage.InputManager.Subscribe(OnSelect, InputType.Select, started: true);
-            PlayerPackage.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
+            GlobalManager.InputManager.Subscribe(OnSelect, InputType.Select, started: true);
+            GlobalManager.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
 
             /* Add Button Event Listeners */
             continueButton.onClick.AddListener(OnContinue);
@@ -80,14 +80,14 @@ namespace TCG.UI
 
         public override void OnDisableState(UIStateManager core)
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
             /* Disable the UI. */
             userInterface.SetActive(false);
 
             /* Unsubscribe from Input Callbacks. */
-            PlayerPackage.InputManager.Unsubscribe(OnSelect, InputType.Select);
-            PlayerPackage.InputManager.Unsubscribe(OnDash, InputType.Dash);
+            GlobalManager.InputManager.Unsubscribe(OnSelect, InputType.Select);
+            GlobalManager.InputManager.Unsubscribe(OnDash, InputType.Dash);
 
             /* Remove Listeners from Buttons. */
             continueButton.onClick.RemoveAllListeners();
@@ -143,31 +143,31 @@ namespace TCG.UI
 
         public void OnContinue()
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
-            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalManager.UIManager.menuAudioTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(GlobalManager.AudioManager.GetMixer(), GlobalManager.AudioManager.GetInGameMixerSnapshot(), GlobalManager.UIManager.menuAudioTransitionDuration);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.HUD);
         }
 
         public void OnSettings()
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
 
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.select, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Settings);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.select, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.Settings);
         }
 
         /* Eventually send the game state back to the main menu. */
         public void OnExitGame()
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
             EventSystem.current.sendNavigationEvents = false;
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Exiting);
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
+            GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.Exiting);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
             AmplifiControlTower.Decommission(exitGameTransitionDuration);
-            PlayerPackage.UIManager.StartCoroutine(SceneTransitions.SimpleFade(userInterface, new Color(0, 0, 0, 0), Color.black, exitGameTransitionDuration, () =>
+            GlobalManager.UIManager.StartCoroutine(SceneTransitions.SimpleFade(userInterface, new Color(0, 0, 0, 0), Color.black, exitGameTransitionDuration, () =>
             {
                 if (Application.isEditor)
                 {
@@ -186,20 +186,20 @@ namespace TCG.UI
 
         private void OnSelect(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
-            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalManager.UIManager.menuAudioTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(GlobalManager.AudioManager.GetMixer(), GlobalManager.AudioManager.GetInGameMixerSnapshot(), GlobalManager.UIManager.menuAudioTransitionDuration);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.HUD);
         }
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Exiting) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, PlayerPackage.UIManager.menuAudioTransitionDuration);
-            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetInGameMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.HUD);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Exiting) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            AmplifiEngine.Core.UpdateMusic(AmplifiEngine.Core.baseTrack, GlobalManager.UIManager.menuAudioTransitionDuration);
+            AmplifiEngine.Core.BlendSnapshot(GlobalManager.AudioManager.GetMixer(), GlobalManager.AudioManager.GetInGameMixerSnapshot(), GlobalManager.UIManager.menuAudioTransitionDuration);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.HUD);
         }
     } 
 }

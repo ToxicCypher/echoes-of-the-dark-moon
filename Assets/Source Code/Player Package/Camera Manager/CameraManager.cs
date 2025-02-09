@@ -13,14 +13,14 @@ namespace TCG.Camera
         private void Start()
         {
             /* Subscribe to Game State Delegate(s) */
-            PlayerPackage.GameManager.Inventory.onInventory -= DisableCameraLook;
-            PlayerPackage.GameManager.Inventory.onInventory += DisableCameraLook;
+            GlobalManager.GameManager.Inventory.onInventory -= DisableCameraLook;
+            GlobalManager.GameManager.Inventory.onInventory += DisableCameraLook;
 
-            PlayerPackage.GameManager.Cutscene.onCutscene -= DisableCameraLook;
-            PlayerPackage.GameManager.Cutscene.onCutscene += DisableCameraLook;
+            GlobalManager.GameManager.Cutscene.onCutscene -= DisableCameraLook;
+            GlobalManager.GameManager.Cutscene.onCutscene += DisableCameraLook;
 
-            PlayerPackage.GameManager.Default.onDefault -= EnableCameraLook;
-            PlayerPackage.GameManager.Default.onDefault += EnableCameraLook;
+            GlobalManager.GameManager.Default.onDefault -= EnableCameraLook;
+            GlobalManager.GameManager.Default.onDefault += EnableCameraLook;
         }
 
         private void EnableCameraLook()

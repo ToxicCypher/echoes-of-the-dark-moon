@@ -28,9 +28,9 @@ namespace TCG.Timeline
                 /* If any cutscene is playing, return. */
                 if (handler.director.state == PlayState.Playing)
                 {
-                    if (PlayerPackage.GameManager.GetGameState() != Game.State.Cutscene)
+                    if (GlobalManager.GameManager.GetGameState() != Game.State.Cutscene)
                     {
-                        PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Cutscene);
+                        GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.Cutscene);
                     }
                     return;
                 }
@@ -59,9 +59,9 @@ namespace TCG.Timeline
             cutscenes.Dequeue();
 
             /* Reset Game State. */
-            if (PlayerPackage.GameManager.GetGameState() != Game.State.Default)
+            if (GlobalManager.GameManager.GetGameState() != Game.State.Default)
             {
-                PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+                GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.Default);
             }
         }
 
@@ -122,7 +122,7 @@ namespace TCG.Timeline
                 if (handler.packPlayer)
                 {
                     TrackAsset track = GetTrackInGroup(handler.director, "Player Group", "Player Animator");
-                    handler.director.SetGenericBinding(track, PlayerPackage.Player.GetComponent<Animator>());
+                    handler.director.SetGenericBinding(track, GlobalManager.Player.GetComponent<Animator>());
                 }
             }
         }

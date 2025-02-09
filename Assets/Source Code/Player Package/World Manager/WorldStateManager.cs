@@ -61,7 +61,7 @@ namespace TCG.Scenes
             WorldLineage.GetCurrentState().SetSpawnTransform(handler.spawnTransform);
 
             /* Position the player at the discovered spawn location in the new scene. */
-            PlayerPackage.Player.WarpPlayer(handler.spawnTransform.position, handler.spawnTransform.rotation);
+            GlobalManager.Player.WarpPlayer(handler.spawnTransform.position, handler.spawnTransform.rotation);
 
             // Position player accordingly. Probably want a WarpPlayer function in PlayerStateManager for these kinds of things.
 

@@ -48,32 +48,32 @@ namespace TCG.UI
             {
                 case (State.HUD):
                     {
-                        return PlayerPackage.UIManager.HUD;
+                        return GlobalManager.UIManager.HUD;
                     }
                 case (State.Pause):
                     {
-                        return PlayerPackage.UIManager.Pause;
+                        return GlobalManager.UIManager.Pause;
                     }
                 case (State.Settings):
                     {
-                        return PlayerPackage.UIManager.Settings;
+                        return GlobalManager.UIManager.Settings;
                     }
                 case (State.ControlMapping):
                     {
-                        return PlayerPackage.UIManager.ControlMapping;
+                        return GlobalManager.UIManager.ControlMapping;
                     }
                 case (State.Inventory):
                     {
-                        return PlayerPackage.UIManager.Inventory;
+                        return GlobalManager.UIManager.Inventory;
                     }
                 case (State.DeveloperPanel):
                     {
-                        return PlayerPackage.UIManager.DeveloperPanel;
+                        return GlobalManager.UIManager.DeveloperPanel;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.UIManager.HUD;
+                        return GlobalManager.UIManager.HUD;
                     }
             }
         }
@@ -84,32 +84,32 @@ namespace TCG.UI
             {
                 case ("HUD"):
                     {
-                        return PlayerPackage.UIManager.HUD;
+                        return GlobalManager.UIManager.HUD;
                     }
                 case ("Pause"):
                     {
-                        return PlayerPackage.UIManager.Pause;
+                        return GlobalManager.UIManager.Pause;
                     }
                 case ("Settings"):
                     {
-                        return PlayerPackage.UIManager.Settings;
+                        return GlobalManager.UIManager.Settings;
                     }
                 case ("ControlMapping"):
                     {
-                        return PlayerPackage.UIManager.ControlMapping;
+                        return GlobalManager.UIManager.ControlMapping;
                     }
                 case ("Inventory"):
                     {
-                        return PlayerPackage.UIManager.Inventory;
+                        return GlobalManager.UIManager.Inventory;
                     }
                 case ("DeveloperPanel"):
                     {
-                        return PlayerPackage.UIManager.DeveloperPanel;
+                        return GlobalManager.UIManager.DeveloperPanel;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.UIManager.HUD;
+                        return GlobalManager.UIManager.HUD;
                     }
             }
         }
@@ -117,8 +117,8 @@ namespace TCG.UI
         public static void DetermineStartingState(State state)
         {
             StateLineage.RecordState(ToBaseState(state));
-            StateLineage.GetCurrentState().EnterState(PlayerPackage.UIManager);
-            StateLineage.GetCurrentState().OnEnableState(PlayerPackage.UIManager);
+            StateLineage.GetCurrentState().EnterState(GlobalManager.UIManager);
+            StateLineage.GetCurrentState().OnEnableState(GlobalManager.UIManager);
         }
     }
 

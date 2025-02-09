@@ -23,14 +23,14 @@ namespace TCG.Audio
         private void Awake()
         {
             /* Subscribe to Delegates */
-            PlayerPackage.UIManager.onMusicVolumeChanged -= SetMusicVolume;
-            PlayerPackage.UIManager.onMusicVolumeChanged += SetMusicVolume;
+            GlobalManager.UIManager.onMusicVolumeChanged -= SetMusicVolume;
+            GlobalManager.UIManager.onMusicVolumeChanged += SetMusicVolume;
 
-            PlayerPackage.UIManager.onAmbienceVolumeChanged -= SetAmbienceVolume;
-            PlayerPackage.UIManager.onAmbienceVolumeChanged += SetAmbienceVolume;
+            GlobalManager.UIManager.onAmbienceVolumeChanged -= SetAmbienceVolume;
+            GlobalManager.UIManager.onAmbienceVolumeChanged += SetAmbienceVolume;
 
-            PlayerPackage.UIManager.onSFXVolumeChanged -= SetSFXVolume;
-            PlayerPackage.UIManager.onSFXVolumeChanged += SetSFXVolume;
+            GlobalManager.UIManager.onSFXVolumeChanged -= SetSFXVolume;
+            GlobalManager.UIManager.onSFXVolumeChanged += SetSFXVolume;
         }
 
         private void Start()

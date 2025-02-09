@@ -32,16 +32,16 @@ namespace TCG.Scenes
             {
                 case (World.Hubworld):
                     {
-                        return PlayerPackage.WorldManager.Hubworld;
+                        return GlobalManager.WorldManager.Hubworld;
                     }
                 case (World.NeonMetropolis):
                     {
-                        return PlayerPackage.WorldManager.NeonMetropolis;
+                        return GlobalManager.WorldManager.NeonMetropolis;
                     }
                 default:
                     {
                         Debug.LogWarning($"[WorldTranslator.ToBaseWorld]: No suitable case found for {world}.");
-                        return PlayerPackage.WorldManager.Hubworld;
+                        return GlobalManager.WorldManager.Hubworld;
                     }
             }
         }
@@ -52,16 +52,16 @@ namespace TCG.Scenes
             {
                 case ("Hubworld"):
                     {
-                        return PlayerPackage.WorldManager.Hubworld;
+                        return GlobalManager.WorldManager.Hubworld;
                     }
                 case ("NeonMetropolis"):
                     {
-                        return PlayerPackage.WorldManager.NeonMetropolis;
+                        return GlobalManager.WorldManager.NeonMetropolis;
                     }
                 default:
                     {
                         Debug.LogWarning($"[WorldTranslator.StringToBaseWorld]: No suitable case found for {world}.");
-                        return PlayerPackage.WorldManager.Hubworld;
+                        return GlobalManager.WorldManager.Hubworld;
                     }
             }
         }
@@ -69,7 +69,7 @@ namespace TCG.Scenes
         public static void DetermineStartingState(World world)
         {
             WorldLineage.RecordState(new WorldMetadata(world, ""));
-            ToBaseWorld(world).EnterWorld(PlayerPackage.WorldManager);
+            ToBaseWorld(world).EnterWorld(GlobalManager.WorldManager);
         }
     }
 

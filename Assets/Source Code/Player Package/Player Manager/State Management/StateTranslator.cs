@@ -36,20 +36,20 @@ namespace TCG.Player
             {
                 case (State.Ambulate):
                     {
-                        return PlayerPackage.Player.Ambulate;
+                        return GlobalManager.Player.Ambulate;
                     }
                 case (State.Jumping):
                     {
-                        return PlayerPackage.Player.Jumping;
+                        return GlobalManager.Player.Jumping;
                     }
                 case (State.Falling):
                     {
-                        return PlayerPackage.Player.Falling;
+                        return GlobalManager.Player.Falling;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Ambulate;
+                        return GlobalManager.Player.Ambulate;
                     }
             }
         }
@@ -60,20 +60,20 @@ namespace TCG.Player
             {
                 case ("Ambulate"):
                     {
-                        return PlayerPackage.Player.Ambulate;
+                        return GlobalManager.Player.Ambulate;
                     }
                 case ("Jumping"):
                     {
-                        return PlayerPackage.Player.Jumping;
+                        return GlobalManager.Player.Jumping;
                     }
                 case ("Falling"):
                     {
-                        return PlayerPackage.Player.Falling;
+                        return GlobalManager.Player.Falling;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.Player.Ambulate;
+                        return GlobalManager.Player.Ambulate;
                     }
             }
         }
@@ -81,8 +81,8 @@ namespace TCG.Player
         public static void DetermineStartingState(State state)
         {
             StateLineage.RecordState(ToBaseState(state));
-            StateLineage.GetCurrentState().EnterState(PlayerPackage.Player);
-            StateLineage.GetCurrentState().OnEnableState(PlayerPackage.Player);
+            StateLineage.GetCurrentState().EnterState(GlobalManager.Player);
+            StateLineage.GetCurrentState().OnEnableState(GlobalManager.Player);
         }
     }
 

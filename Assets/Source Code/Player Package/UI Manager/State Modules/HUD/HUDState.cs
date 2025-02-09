@@ -2,11 +2,7 @@ namespace TCG.UI
 {
 
     using TCG.Input;
-    using TCG.Game;
-    using TCG.Temporal;
     using Amplifi;
-    using VDM;
-    using TMPro;
     using System;
     using System.Collections;
     using UnityEngine;
@@ -25,14 +21,10 @@ namespace TCG.UI
         [Tooltip("The first selected game object supplied to the Event System under certain conditions.")]
         [HideInInspector] private GameObject firstSelected = null;
 
-        [Header("HUD Components")]
-        [SerializeField] private TextMeshProUGUI timeOfDayText;
-        [SerializeField] private TextMeshProUGUI standardTimeText;
-
         public override void EnterState(UIStateManager core)
         {
             /* Set Game State */
-            PlayerPackage.GameManager.SwitchState(PlayerPackage.GameManager.Default);
+            GlobalManager.GameManager.SwitchState(GlobalManager.GameManager.Default);
 
             /* Set Time Scale. */
             TimeUtils.SetTimeScale(1);
@@ -41,13 +33,10 @@ namespace TCG.UI
             userInterface.SetActive(true);
 
             /* Subscribe to Input Callbacks. */
-            PlayerPackage.InputManager.Subscribe(OnStart, InputType.Start, started: true);
-            PlayerPackage.InputManager.Subscribe(OnSelect, InputType.Select, started: true);
-            PlayerPackage.InputManager.Subscribe(OnDebug, InputType.Debug, started: true);
+            GlobalManager.InputManager.Subscribe(OnStart, InputType.Start, started: true);
+            GlobalManager.InputManager.Subscribe(OnSelect, InputType.Select, started: true);
+            GlobalManager.InputManager.Subscribe(OnDebug, InputType.Debug, started: true);
 
-            /* Subscribe to Delegates. */
-            PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast += DrawTimeOfDay;
-            PlayerPackage.TemporalManager.ClockManager.onStandardTimeBroadcast += DrawStandardTimeAndDays;
         }
 
         public override void OnEnableState(UIStateManager core)
@@ -77,13 +66,9 @@ namespace TCG.UI
             userInterface.SetActive(false);
 
             /* Unsubscribe from Input Callbacks. */
-            PlayerPackage.InputManager.Unsubscribe(OnStart, InputType.Start);
-            PlayerPackage.InputManager.Unsubscribe(OnSelect, InputType.Select);
-            PlayerPackage.InputManager.Unsubscribe(OnDebug, InputType.Debug);
-
-            /* Unsubscribe from Delegates. */
-            PlayerPackage.TemporalManager.ClockManager.onTimeOfDayBroadcast -= DrawTimeOfDay;
-            PlayerPackage.TemporalManager.ClockManager.onStandardTimeBroadcast -= DrawStandardTimeAndDays;
+            GlobalManager.InputManager.Unsubscribe(OnStart, InputType.Start);
+            GlobalManager.InputManager.Unsubscribe(OnSelect, InputType.Select);
+            GlobalManager.InputManager.Unsubscribe(OnDebug, InputType.Debug);
         }
 
         public override void ExitState(UIStateManager core)
@@ -132,35 +117,25 @@ namespace TCG.UI
             }
         }
 
-        private void DrawTimeOfDay(TimeOfDay timeOfDay)
-        {
-            timeOfDayText.text = timeOfDay.ToString();
-        }
-
-        private void DrawStandardTimeAndDays(string time)
-        {
-            standardTimeText.text = $"Day {Vault.Data().inGameDays} {time}";
-        }
-
         private void OnStart(InputAction.CallbackContext context)
         {
-            if (PlayerPackage.GameManager.GetGameState() == Game.State.Cutscene) { return; }
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Inventory);
+            if (GlobalManager.GameManager.GetGameState() == Game.State.Cutscene) { return; }
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.enter, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.Inventory);
         }
 
         private void OnSelect(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
-            AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(PlayerPackage.UIManager.menuAudio, PlayerPackage.UIManager.menuAudioTransitionDuration, false, PlayerPackage.UIManager.musicContext);
-            AmplifiEngine.Core.BlendSnapshot(PlayerPackage.AudioManager.GetMixer(), PlayerPackage.AudioManager.GetMenuingMixerSnapshot(), PlayerPackage.UIManager.menuAudioTransitionDuration);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Pause);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.enter, GlobalManager.UIManager.sfxContext);
+            AmplifiEngine.Core.baseTrack = AmplifiEngine.Core.UpdateMusic(GlobalManager.UIManager.menuAudio, GlobalManager.UIManager.menuAudioTransitionDuration, false, GlobalManager.UIManager.musicContext);
+            AmplifiEngine.Core.BlendSnapshot(GlobalManager.AudioManager.GetMixer(), GlobalManager.AudioManager.GetMenuingMixerSnapshot(), GlobalManager.UIManager.menuAudioTransitionDuration);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.Pause);
         }
 
         private void OnDebug(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.enter, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.DeveloperPanel);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.enter, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.DeveloperPanel);
         }
     }
 

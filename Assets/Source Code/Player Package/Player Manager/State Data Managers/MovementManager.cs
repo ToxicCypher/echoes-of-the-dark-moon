@@ -10,22 +10,22 @@ namespace TCG.Player
         public static void ApplyGravity(float magnitude = 1.0f)
         {
             movement.y += (StateManagerConstants.GRAVITY * magnitude) * Time.deltaTime;
-            if (movement.y <= PlayerPackage.Player.config.maximumGravity)
+            if (movement.y <= GlobalManager.Player.config.maximumGravity)
             {
-                movement.y = PlayerPackage.Player.config.maximumGravity;
+                movement.y = GlobalManager.Player.config.maximumGravity;
                 return;
             }
 
-            if (PlayerPackage.Player.controller.isGrounded == true)
+            if (GlobalManager.Player.controller.isGrounded == true)
             {
-                movement.y = PlayerPackage.Player.config.groundedGravity;
+                movement.y = GlobalManager.Player.config.groundedGravity;
             }
         }
 
         /* Jumping Movement */
         public static void ApplyJump(float jumpPower)
         {
-            if (PlayerPackage.Player.controller.isGrounded == true)
+            if (GlobalManager.Player.controller.isGrounded == true)
             {
                 movement.y = jumpPower;
             }
@@ -34,7 +34,7 @@ namespace TCG.Player
         /* General Movement */
         public static void ApplyMovement()
         {
-            PlayerPackage.Player.controller.Move((PlayerPackage.Player.disabled == false ? movement : Vector3.Scale(movement, Vector3.up)) * Time.deltaTime);
+            GlobalManager.Player.controller.Move((GlobalManager.Player.disabled == false ? movement : Vector3.Scale(movement, Vector3.up)) * Time.deltaTime);
         }
     }
 

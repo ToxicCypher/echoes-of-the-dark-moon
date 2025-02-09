@@ -35,8 +35,6 @@ namespace TCG.Temporal
             /* Start is First Scene Start */
             SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
             SceneManager.sceneLoaded += CalibrateOnSceneLoad; /* New Scene Start */
-            PlayerPackage.TemporalManager.ClockManager.onHourChangedWeatherCheck -= TransitionWeatherSystem; /* Mid Scene */
-            PlayerPackage.TemporalManager.ClockManager.onHourChangedWeatherCheck += TransitionWeatherSystem; /* Mid Scene */
         }
 
         private void CalibrateOnSceneLoad(Scene scene, LoadSceneMode mode)

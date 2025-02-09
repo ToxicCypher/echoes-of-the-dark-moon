@@ -19,11 +19,11 @@ namespace TCG.Graphics
             Application.targetFrameRate = framerate;
 
             /* Subscribe to Delegates */
-            PlayerPackage.UIManager.onScreenBrightnessChanged -= UpdateScreenBrightness;
-            PlayerPackage.UIManager.onScreenBrightnessChanged += UpdateScreenBrightness;
+            GlobalManager.UIManager.onScreenBrightnessChanged -= UpdateScreenBrightness;
+            GlobalManager.UIManager.onScreenBrightnessChanged += UpdateScreenBrightness;
 
-            PlayerPackage.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
-            PlayerPackage.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
+            GlobalManager.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
+            GlobalManager.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
         }
 
         private void Start()

@@ -69,7 +69,7 @@ namespace TCG.UI
             StateLineage.RecordState(state);
             StateLineage.GetCurrentState().EnterState(this);
             StateLineage.GetCurrentState().OnEnableState(this);
-            StartCoroutine(StateLineage.GetCurrentState().SetSelectedElement(PlayerPackage.InputManager.GetActiveControlScheme()));
+            StartCoroutine(StateLineage.GetCurrentState().SetSelectedElement(GlobalManager.InputManager.GetActiveControlScheme()));
         }
 
     }

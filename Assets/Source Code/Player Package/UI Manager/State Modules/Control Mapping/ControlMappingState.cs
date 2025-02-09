@@ -30,7 +30,7 @@ namespace TCG.UI
             userInterface.SetActive(true);
 
             /* Subscribe to Input Callbacks. */
-            PlayerPackage.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
+            GlobalManager.InputManager.Subscribe(OnDash, InputType.Dash, started: true);
         }
 
         public override void OnEnableState(UIStateManager core)
@@ -60,7 +60,7 @@ namespace TCG.UI
             userInterface.SetActive(false);
 
             /* Unsubscribe from Input Callbacks. */
-            PlayerPackage.InputManager.Unsubscribe(OnDash, InputType.Dash);
+            GlobalManager.InputManager.Unsubscribe(OnDash, InputType.Dash);
         }
 
         public override void ExitState(UIStateManager core)
@@ -111,8 +111,8 @@ namespace TCG.UI
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            AmplifiEngine.Core.InvokeSoundEffect(PlayerPackage.UIManager.exit, PlayerPackage.UIManager.sfxContext);
-            PlayerPackage.UIManager.SwitchState(PlayerPackage.UIManager.Settings);
+            AmplifiEngine.Core.InvokeSoundEffect(GlobalManager.UIManager.exit, GlobalManager.UIManager.sfxContext);
+            GlobalManager.UIManager.SwitchState(GlobalManager.UIManager.Settings);
         }
     }
 

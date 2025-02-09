@@ -82,21 +82,20 @@ namespace TCG.Timeline
             cutsceneTrigger.enabled = false;
 
             /* Queue Transition Cutscene. */
-            PlayerPackage.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneTriggerHandler>());
+            GlobalManager.CutsceneManager.QueueCutscene(gameObject.GetComponent<CutsceneTriggerHandler>());
 
             /* Turn down audio. */
             if (isSceneTransition)
             {
                 AmplifiControlTower.Decommission(fadeCurve.length * 0.9f);
+                /* Fade out scene. */
+                StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, fadeCurve.length, () => {
+
+                    /* Start Fade - Matching the Timeline duration. */
+                    GlobalManager.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
+
+                }, fadeCurve));
             }
-
-            /* Fade out scene. */
-            StartCoroutine(UIScreenTransitions.Transition(gameObject, new Color(0, 0, 0, 0), Color.black, fadeCurve.length, () => {
-
-                /* Start Fade - Matching the Timeline duration. */
-                PlayerPackage.WorldManager.SwitchScene(new WorldMetadata(targetWorld, targetScene, zoneIdentifier, targetZoneIdentifier));
-
-            }, fadeCurve));
         }
     }
 

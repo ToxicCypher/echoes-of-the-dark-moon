@@ -52,36 +52,36 @@ namespace TCG.Game
             {
                 case (State.Default):
                     {
-                        return PlayerPackage.GameManager.Default;
+                        return GlobalManager.GameManager.Default;
                     }
                 case (State.Paused):
                     {
-                        return PlayerPackage.GameManager.Paused;
+                        return GlobalManager.GameManager.Paused;
                     }
                 case (State.Inventory):
                     {
-                        return PlayerPackage.GameManager.Inventory;
+                        return GlobalManager.GameManager.Inventory;
                     }
                 case (State.Cutscene):
                     {
-                        return PlayerPackage.GameManager.Cutscene;
+                        return GlobalManager.GameManager.Cutscene;
                     }
                 case (State.Exiting):
                     {
-                        return PlayerPackage.GameManager.Exiting;
+                        return GlobalManager.GameManager.Exiting;
                     }
                 case (State.GameOver):
                     {
-                        return PlayerPackage.GameManager.GameOver;
+                        return GlobalManager.GameManager.GameOver;
                     }
                 case (State.DeveloperMode):
                     {
-                        return PlayerPackage.GameManager.DeveloperMode;
+                        return GlobalManager.GameManager.DeveloperMode;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.ToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.GameManager.Default;
+                        return GlobalManager.GameManager.Default;
                     }
             }
         }
@@ -92,36 +92,36 @@ namespace TCG.Game
             {
                 case ("Default"):
                     {
-                        return PlayerPackage.GameManager.Default;
+                        return GlobalManager.GameManager.Default;
                     }
                 case ("Paused"):
                     {
-                        return PlayerPackage.GameManager.Paused;
+                        return GlobalManager.GameManager.Paused;
                     }
                 case ("Inventory"):
                     {
-                        return PlayerPackage.GameManager.Inventory;
+                        return GlobalManager.GameManager.Inventory;
                     }
                 case ("Cutscene"):
                     {
-                        return PlayerPackage.GameManager.Cutscene;
+                        return GlobalManager.GameManager.Cutscene;
                     }
                 case ("Exiting"):
                     {
-                        return PlayerPackage.GameManager.Exiting;
+                        return GlobalManager.GameManager.Exiting;
                     }
                 case ("GameOver"):
                     {
-                        return PlayerPackage.GameManager.GameOver;
+                        return GlobalManager.GameManager.GameOver;
                     }
                 case ("DeveloperMode"):
                     {
-                        return PlayerPackage.GameManager.DeveloperMode;
+                        return GlobalManager.GameManager.DeveloperMode;
                     }
                 default:
                     {
                         Debug.LogWarning($"[StateTranslator.StringToBaseState]: No suitable case found for {state}.");
-                        return PlayerPackage.GameManager.Default;
+                        return GlobalManager.GameManager.Default;
                     }
             }
         }
@@ -129,8 +129,8 @@ namespace TCG.Game
         public static void DetermineStartingState(State state)
         {
             StateLineage.RecordState(ToBaseState(state));
-            StateLineage.GetCurrentState().EnterState(PlayerPackage.GameManager);
-            StateLineage.GetCurrentState().OnEnableState(PlayerPackage.GameManager);
+            StateLineage.GetCurrentState().EnterState(GlobalManager.GameManager);
+            StateLineage.GetCurrentState().OnEnableState(GlobalManager.GameManager);
         }
     }
 
