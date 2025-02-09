@@ -1,6 +1,5 @@
 namespace TCG.Scenes
 {
-    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.SceneManagement;
     using VDM;
