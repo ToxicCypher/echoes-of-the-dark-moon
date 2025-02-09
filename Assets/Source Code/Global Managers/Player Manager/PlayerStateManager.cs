@@ -55,7 +55,7 @@ namespace TCG.Player
 
             StateTranslator.DetermineStartingState(startingState);
 
-            /* Temporarily Subscribe to SceneLoaded Event. */
+            /* Subscribe to SceneLoaded Event. */
             SceneManager.sceneLoaded += SceneLoaded;
         }
 

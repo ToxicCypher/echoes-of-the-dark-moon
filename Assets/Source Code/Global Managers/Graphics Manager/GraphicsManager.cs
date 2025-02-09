@@ -1,7 +1,12 @@
 namespace TCG.Graphics
 {
+    using Autodesk.Fbx;
+    using TCG.Scenes;
+    using TCG.Timeline;
     using UnityEngine;
+    using UnityEngine.Rendering;
     using UnityEngine.Rendering.PostProcessing;
+    using UnityEngine.SceneManagement;
     using VDM;
 
     public class GraphicsManager : MonoBehaviour
@@ -24,6 +29,9 @@ namespace TCG.Graphics
 
             GlobalManager.UIManager.onScreenResolutionChanged -= UpdateScreenResolution;
             GlobalManager.UIManager.onScreenResolutionChanged += UpdateScreenResolution;
+
+            /* Subscribe to SceneLoaded Event. */
+            SceneManager.sceneLoaded += SceneLoaded;
         }
 
         private void Start()
@@ -63,5 +71,26 @@ namespace TCG.Graphics
             Screen.SetResolution(resolution.x, resolution.y, true);
             Vault.Data().resolution = resolution;
         }
-    } 
+
+        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            /* Search scene for metadata object. */
+            SceneMetadata sceneMetadata = SceneSearchUtils.FindSceneMetadata();
+
+            /* Set Graphical Settings per Scene. */
+            if (GlobalManager.CameraManager.Camera != null)
+            {
+                GlobalManager.CameraManager.Camera.clearFlags = sceneMetadata.clearFlag;
+                GlobalManager.CameraManager.Camera.backgroundColor = sceneMetadata.backgroundColor;
+            }
+
+            RenderSettings.ambientLight = sceneMetadata.ambientColor;
+            RenderSettings.skybox = sceneMetadata.skybox;
+
+            RenderSettings.fogColor = sceneMetadata.fogColor;
+            RenderSettings.fogStartDistance = sceneMetadata.fogStart;
+            RenderSettings.fogEndDistance = sceneMetadata.fogEnd;
+        }
+
+    }
 }

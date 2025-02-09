@@ -43,7 +43,7 @@ namespace TCG.Audio
             SetAmbienceVolume(Vault.Data().ambienceVolume);
             SetSFXVolume(Vault.Data().sfxVolume);
 
-            /* Temporarily Subscribe to SceneLoaded Event. */
+            /* Subscribe to SceneLoaded Event. */
             SceneManager.sceneLoaded += SceneLoaded;
         }
 
