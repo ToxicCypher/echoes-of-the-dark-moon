@@ -39,6 +39,8 @@ namespace TCG.Scenes
             /* Entering New World. */
             WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
 
+            /* Move Player to DontDestroyOnLoad Scene. */
+            DontDestroyOnLoad(GlobalManager.Player);
 
             /* Switch to Scene. */
             SceneManager.LoadScene(WorldLineage.GetCurrentState().GetScene(), WorldLineage.GetCurrentState().GetMode());

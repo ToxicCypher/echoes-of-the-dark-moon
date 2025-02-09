@@ -79,7 +79,8 @@ public class GlobalManager : MonoBehaviour
         CameraManager = CameraManagerRef;
 
         /* Prepare & Setup Player */
-        PlayerRef = Instantiate(PlayerRef, gameObject.transform.position, Quaternion.identity, gameObject.transform);
+        /* Set parent to null so the player is not in DoNotDestroyOnLoad. */
+        PlayerRef = Instantiate(PlayerRef, gameObject.transform.position, Quaternion.identity, null);
         PlayerRef.GetComponent<PlayerStateManager>().mainCamera = CameraManager.Camera;
         PlayerRef.GetComponent<PlayerStateManager>().thirdPersonCamera = CameraManager.CinemachineFreelookCamera;
         Player = PlayerRef.GetComponent<PlayerStateManager>();

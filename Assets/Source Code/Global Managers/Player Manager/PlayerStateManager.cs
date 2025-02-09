@@ -119,6 +119,9 @@ namespace TCG.Player
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            /* Move Player to New Active Scene. */
+            SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+
             /* Find Spawn Point in new Scene. */
             CutsceneTriggerHandler handler = SceneSearchUtils.FindTargetLoadingZone();
 
