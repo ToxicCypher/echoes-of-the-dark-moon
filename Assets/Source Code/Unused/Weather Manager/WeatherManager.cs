@@ -30,7 +30,7 @@ namespace TCG.Temporal
         private void Start()
         {
             /* Determine Initial Weather Condition from Save Data. */
-            TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
+            //TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
 
             /* Start is First Scene Start */
             SceneManager.sceneLoaded -= CalibrateOnSceneLoad; /* New Scene Start */
@@ -40,7 +40,7 @@ namespace TCG.Temporal
         private void CalibrateOnSceneLoad(Scene scene, LoadSceneMode mode)
         {
             /* Determine Initial Weather Condition from Save Data. */
-            TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
+            //TransitionWeatherSystem(WeatherConditionTranslator.StringToWeatherCondition(Vault.Data().currentWeatherCondition));
         }
 
         private void TransitionWeatherSystem(WeatherCondition? condition)

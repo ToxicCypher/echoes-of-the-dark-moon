@@ -95,7 +95,7 @@ namespace TCG.Temporal
             }
 
             /* Assign Current Weather. */
-            Vault.Data().currentWeatherCondition = WeatherConditionTranslator.WeatherConditionToString(condition);
+            //Vault.Data().currentWeatherCondition = WeatherConditionTranslator.WeatherConditionToString(condition);
         }
 
         public void Spawn(Transform parent, bool immediate = false)
