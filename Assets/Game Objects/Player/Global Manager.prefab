@@ -371,7 +371,7 @@ GameObject:
   - component: {fileID: 2575634427921740502}
   - component: {fileID: 534433001752034597}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: Game Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1241,7 +1241,7 @@ Transform:
   m_LocalRotation: {x: -0.023394711, y: 0.9126782, z: 0.05277515, w: 0.40458134}
   m_LocalPosition: {x: -0.47147855, y: 7.1007524, z: 16.1781}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2169520749697258962}
   - {fileID: 4414343374414140489}
