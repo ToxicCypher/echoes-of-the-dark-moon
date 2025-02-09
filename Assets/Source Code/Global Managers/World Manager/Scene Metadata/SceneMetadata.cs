@@ -11,4 +11,5 @@ public class SceneMetadata : MonoBehaviour
     [Tooltip("The initial song/track used in this scene.")]
     [SerializeField] public AudioClip track;
 
+    /* Add lighting and fog settings. */
 }
