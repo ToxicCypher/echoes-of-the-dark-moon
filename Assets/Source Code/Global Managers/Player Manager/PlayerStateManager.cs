@@ -1,7 +1,10 @@
 namespace TCG.Player
 {
     using Cinemachine;
+    using TCG.Scenes;
+    using TCG.Timeline;
     using UnityEngine;
+    using UnityEngine.SceneManagement;
 
     [RequireComponent(typeof(StateManagerConfig))]
     [RequireComponent(typeof(CharacterController))]
@@ -51,6 +54,9 @@ namespace TCG.Player
             GlobalManager.GameManager.Default.onDefault += () => disabled = false;
 
             StateTranslator.DetermineStartingState(startingState);
+
+            /* Temporarily Subscribe to SceneLoaded Event. */
+            SceneManager.sceneLoaded += SceneLoaded;
         }
 
         void Update()
@@ -110,6 +116,17 @@ namespace TCG.Player
             controller.enabled = true;
         }
 
+        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            /* Find Spawn Point in new Scene. */
+            CutsceneTriggerHandler handler = SceneSearchUtils.FindTargetLoadingZone();
+
+            /* Update the current World Metadata with the discovered spawn point so if we ever need to respawn, we know where to do so. */
+            WorldLineage.GetCurrentState().SetSpawnTransform(handler.spawnTransform);
+
+            /* Position the player at the discovered spawn location in the new scene. */
+            WarpPlayer(handler.spawnTransform.position, handler.spawnTransform.rotation);
+        }
     }
 }
 

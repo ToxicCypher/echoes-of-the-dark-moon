@@ -3,6 +3,9 @@ namespace TCG.Audio
     using UnityEngine;
     using VDM;
     using UnityEngine.Audio;
+    using Amplifi;
+    using TCG.Scenes;
+    using UnityEngine.SceneManagement;
 
     public class AudioManager : MonoBehaviour
     {
@@ -39,6 +42,9 @@ namespace TCG.Audio
             SetMusicVolume(Vault.Data().musicVolume);
             SetAmbienceVolume(Vault.Data().ambienceVolume);
             SetSFXVolume(Vault.Data().sfxVolume);
+
+            /* Temporarily Subscribe to SceneLoaded Event. */
+            SceneManager.sceneLoaded += SceneLoaded;
         }
 
         /* Get the specified AudioMixer. */
@@ -130,6 +136,17 @@ namespace TCG.Audio
                 mixer.SetFloat(sfxVolumeParameter, targetVolume);
             }
         }
+
+        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            /* Unlock Amplifi. */
+            AmplifiControlTower.UnBlockAudioSourceCreation();
+
+            /* Start scenes Audio Track. */
+            SceneMetadata sceneMetadata = SceneSearchUtils.FindSceneMetadata();
+            AmplifiEngine.Core.UpdateMusic(clip: sceneMetadata.track, duration: AmplifiEngine.Core.config.initialAudioEscalation, maintain: true, context: AmplifiEngine.Core.config.baseTrackContext, force: true);
+        }
+
     }
 
 }

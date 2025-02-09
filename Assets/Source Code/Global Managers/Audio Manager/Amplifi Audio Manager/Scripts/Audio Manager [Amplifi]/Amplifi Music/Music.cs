@@ -97,7 +97,7 @@ namespace Amplifi
             }
         }
 
-        public AudioClip TransitionTrack(AudioClip clip, float duration = 0.0f, bool maintain = false, AmplifiContext context = null)
+        public AudioClip TransitionTrack(AudioClip clip, float duration = 0.0f, bool maintain = false, AmplifiContext context = null, bool force = false)
         {
 
             /* If the current source is null, there is no need to perform a full transition. */
@@ -107,7 +107,7 @@ namespace Amplifi
             }
 
 
-            if (previous == clip)
+            if (previous == clip && force == false)
             {
                 return clip;
             }

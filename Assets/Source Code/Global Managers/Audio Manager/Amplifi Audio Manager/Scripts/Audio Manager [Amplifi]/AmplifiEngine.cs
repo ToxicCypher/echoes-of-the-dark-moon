@@ -162,12 +162,12 @@ namespace Amplifi
         /// <param name="context">The context in which the music will be played. Optional.</param>
         /// <returns>The previously playing audio clip, or null if the engine is refusing new audio sources.</returns>
         #endregion
-        public AudioClip UpdateMusic(AudioClip clip, float duration = 0.0f, bool maintain = false, AmplifiContext context = null)
+        public AudioClip UpdateMusic(AudioClip clip, float duration = 0.0f, bool maintain = false, AmplifiContext context = null, bool force = false)
         {
             if (AmplifiControlTower.IsLocked() == false)
             {
                 OnMusicTransition?.Invoke();
-                return music.TransitionTrack(clip, duration, maintain, context);
+                return music.TransitionTrack(clip, duration, maintain, context, force);
             } 
             else
             {

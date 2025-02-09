@@ -3,7 +3,8 @@ namespace TCG.Scenes
     using UnityEngine.SceneManagement;
     using System.Collections.Generic;
     using UnityEngine;
-    using Timeline; 
+    using Timeline;
+    using System.Linq;
 
     public static class SceneSearchUtils
     {
@@ -38,5 +39,24 @@ namespace TCG.Scenes
             }
             throw new System.Exception("Searched scene for loading zones, but no loading zones were found.");
         }
-    } 
-}
+
+        /* Find the target scenes metadata object. */
+        public static SceneMetadata FindSceneMetadata()
+        {
+            SceneMetadata[] metadatas = GameObject.FindObjectsOfType<SceneMetadata>();
+            if (metadatas.Length != 1)
+            {
+                if (metadatas.Length < 1)
+                {
+                    throw new System.Exception("Searched scene for Scene Metadata, but no Scene Metadata object was found.");
+                }
+                else
+                {
+                    throw new System.Exception("Searched scene for Scene Metadata, but the scene contained more than one Scene Metadata object.");
+                }
+            }
+            return metadatas[0];
+        }
+    }
+} 
+
