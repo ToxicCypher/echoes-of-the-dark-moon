@@ -21,7 +21,7 @@ namespace TCG.Scenes
             WorldTranslator.DetermineStartingState(World.Hubworld);
 
             /* Temporarily Subscribe to SceneLoaded Event. */
-        SceneManager.sceneLoaded += SceneLoaded;
+            SceneManager.sceneLoaded += SceneLoaded;
         }
 
         public void SwitchScene(WorldMetadata metadata)
