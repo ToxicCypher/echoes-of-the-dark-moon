@@ -83,9 +83,11 @@ namespace TCG.Graphics
             RenderSettings.ambientLight = sceneMetadata.ambientColor;
             RenderSettings.skybox = sceneMetadata.skybox;
 
+            RenderSettings.fogMode = sceneMetadata.fogMode;
             RenderSettings.fogColor = sceneMetadata.fogColor;
             RenderSettings.fogStartDistance = sceneMetadata.fogStart;
             RenderSettings.fogEndDistance = sceneMetadata.fogEnd;
+            RenderSettings.fogDensity = sceneMetadata.fogDensity;
         }
 
     }

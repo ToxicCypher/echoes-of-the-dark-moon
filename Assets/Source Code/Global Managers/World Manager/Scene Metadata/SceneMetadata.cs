@@ -22,12 +22,16 @@ public class SceneMetadata : MonoBehaviour
     [SerializeField] public Material skybox;
 
     [Header("Scene Ambience Configuration")]
+    [Tooltip("The method at which fog is presented.")]
+    [SerializeField] public FogMode fogMode;
     [Tooltip("The initial fog color used in this scene.")]
     [SerializeField] public Color fogColor;
     [Tooltip("The initial fog start distance used in this scene.")]
     [SerializeField] public float fogStart;
     [Tooltip("The initial fog end distance used in this scene.")]
     [SerializeField] public float fogEnd;
+    [Tooltip("The density of the fog used in this scene.")]
+    [SerializeField] public float fogDensity;
 
     /* Allow live updates in editor. */
     private void OnValidate()
@@ -42,9 +46,11 @@ public class SceneMetadata : MonoBehaviour
         RenderSettings.ambientLight = ambientColor;
         RenderSettings.skybox = skybox;
 
+        RenderSettings.fogMode = fogMode;
         RenderSettings.fogColor = fogColor;
         RenderSettings.fogStartDistance = fogStart;
         RenderSettings.fogEndDistance = fogEnd;
+        RenderSettings.fogDensity = fogDensity;
 
         UnityEditor.SceneView.RepaintAll();
 #endif

@@ -48,6 +48,9 @@ namespace TCG.Scenes
             /* Entering New World. */
             WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).EnterWorld(this);
 
+            /* Remove Player from Nested Hierarchy. */
+            GlobalManager.Player.transform.parent = null;
+
             /* Move Player to DontDestroyOnLoad Scene. */
             DontDestroyOnLoad(GlobalManager.Player);
 
