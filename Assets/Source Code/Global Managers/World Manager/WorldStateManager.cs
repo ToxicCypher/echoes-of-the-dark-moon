@@ -8,8 +8,9 @@ namespace TCG.Scenes
 
     public class WorldStateManager : MonoBehaviour
     {
-        /* Delegates - Grants More Control to Invoke Myself. */
-        public Action sceneLoaded;
+        /* Delegates */
+        public Action sceneLoaded; /* Grants More Control Over Sceene Loads. */ 
+        public Action<World> worldLoaded;
 
         [Header("World Definitions")]
         [SerializeField] public HubworldState Hubworld;
@@ -20,7 +21,7 @@ namespace TCG.Scenes
             WorldTranslator.DetermineStartingState(World.Hubworld);
 
             /* Temporarily Subscribe to SceneLoaded Event. */
-            SceneManager.sceneLoaded += SceneLoaded;
+        SceneManager.sceneLoaded += SceneLoaded;
         }
 
         public void SwitchScene(WorldMetadata metadata)
@@ -29,11 +30,14 @@ namespace TCG.Scenes
             if (WorldLineage.GetCurrentState() != null)
             {
 
-                /* Is the world is not the same? */
+                /* If the world is not the same? */
                 if (WorldLineage.GetCurrentState().GetWorld() != metadata.GetWorld())
                 {
                     /* If so Exit it. */
                     WorldTranslator.ToBaseWorld(WorldLineage.GetCurrentState().GetWorld()).ExitWorld(this);
+
+                    /* Fire Delegate on World Change. */
+                    worldLoaded?.Invoke(metadata.GetWorld());
                 }
 
             }
